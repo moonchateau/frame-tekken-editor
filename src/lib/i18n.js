@@ -9,13 +9,13 @@ const STRINGS = {
   en: {
     'note.tip': 'Tip', 'note.info': 'Info', 'note.warning': 'Careful', 'note.fact': 'Did you know',
     'note.question': 'Question', 'note.correction': 'Correction',
-    'framedata.chip': 'Frame Data', related: 'Related', intro: 'Intro',
+    'framedata.chip': 'Frame Data', related: 'Related', intro: 'Intro', 'clip.chip': 'Clip', 'clip.credit': 'Video: tekkendocs.com',
     'terms.title': 'Terms explained in this video',
   },
   id: {
     'note.tip': 'Tips', 'note.info': 'Info', 'note.warning': 'Hati-hati', 'note.fact': 'Tahukah kamu',
     'note.question': 'Pertanyaan', 'note.correction': 'Koreksi',
-    'framedata.chip': 'Frame Data', related: 'Terkait', intro: 'Intro',
+    'framedata.chip': 'Frame Data', related: 'Terkait', intro: 'Intro', 'clip.chip': 'Klip', 'clip.credit': 'Video: tekkendocs.com',
     'terms.title': 'Istilah yang dijelaskan di video ini',
   },
 };

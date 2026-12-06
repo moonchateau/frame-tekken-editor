@@ -71,6 +71,7 @@
     "chipBg": "rgba(255,255,255,0.16)", "chipFg": "#FFFFFF"
   },
   "highlight": { "color": null, "width": 4, "glow": 14, "shape": "brackets" },
+  "counter": { "tornadoColor": "#16A34A", "overColor": "#F59E0B" },
   "title": {
     "chapter": {},
     "lowerthird": {},

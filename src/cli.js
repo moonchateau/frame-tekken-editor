@@ -54,11 +54,26 @@ export function buildCli() {
   program.command('sheet <slug>').description('contact sheets of timestamped thumbnails (cheap way to look at the footage)')
     .option('--every <sec>', 'seconds between thumbnails', '20').option('--from <t>').option('--to <t>')
     .option('--cols <n>', '', '4').option('--rows <n>', '', '4').option('--width <px>', 'thumbnail width', '480')
+    .option('--crop <x,y,w,h>', 'zoom: only this part of the frame (fractions), e.g. the fighters 0.4,0.1,0.5,0.7')
     .action(wrap((s, o) => lazy('./commands/inspect.js', 'sheet')(s, o)));
   program.command('frame <slug>').description('extract one frame; --zones draws HUD/facecam zones + 10% grid')
     .requiredOption('--at <t>', 'time (seconds or m:ss)').option('--zones').option('--height <px>')
     .action(wrap((s, o) => lazy('./commands/inspect.js', 'frame')(s, o)));
 
+  program.command('hits <slug>').description('frame-exact hit times from the practice-mode HUD: candidates + HUD readout sheets (for counters)')
+    .option('--from <t>').option('--to <t>').option('--side <p1|p2>', 'side of the attacker (default p1 = left)')
+    .option('--every <sec>', 'HUD sheet step', '0.05').option('--threshold <n>', 'detection threshold (default 3; lower = more candidates)')
+    .option('--no-sheet', 'candidates only, no HUD sheet').option('--counter <id>', 'also print a counter overlay skeleton from the strong candidates')
+    .option('--weak', 'with --counter: include weak candidates too')
+    .option('--show-rois', 'draw the HUD regions on one frame (--at) to check them on new footage').option('--at <t>')
+    .action(wrap(lazy('./commands/hits.js', 'hits')));
+  program.command('sync-moves [characters...]').description('download/update Tekken 8 move lists (frame data, names, properties, clips) from TekkenDocs → knowledge/tekken8/moves/')
+    .option('--delay <ms>', 'pause between requests', '400')
+    .action(wrap((c, o) => lazy('./commands/moves.js', 'syncMoves')(c, o)));
+  program.command('move <character> [query...]').description('look up a move: startup, block, hit, CH, damage, properties, name, video (no query = list all)')
+    .option('--card', 'print framedata + notation overlays (moveRef) for edit.json').option('--video', 'download the move clip + a frame sheet (compare with the footage)')
+    .option('--json', 'raw JSON')
+    .action(wrap((c, q, o) => lazy('./commands/moves.js', 'move')(c, q, o)));
   program.command('scan <slug>').description('find glossary terms, characters, spoken notation, frame-data talk → work/scan.md')
     .action(wrap((s) => lazy('./commands/analyze.js', 'scan')(s)));
   program.command('draft <slug>').description('first-pass edit.json from scan (term + notation cards, all review:true)')

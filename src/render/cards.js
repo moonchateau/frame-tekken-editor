@@ -359,6 +359,39 @@ function framedataCard(ov, st, s) {
   ], { maxWidth: ov.width || st.widths.framedata, accent: st.categories?.['frame-data'] });
 }
 
+/**
+ * Move clip (picture in picture). The card is a frame with a dark "screen" where the video plays: the renderer
+ * returns its position as `video` ({x, y, w, h} in canvas px) and the compositor puts the clip there.
+ * Attached to a framedata card (env.matchWidth): only the screen and the credit line, as wide as that card (capped).
+ */
+function videoBlock(st, s, aspect, widthPx, out) {
+  return {
+    fullWidth: true,
+    measure(ctx, maxW) { const w = Math.min(maxW, widthPx); return { w, h: Math.round(w / aspect) }; },
+    draw(ctx, x, y, innerW, m) {
+      const vx = Math.round(x + (innerW - m.w) / 2), vy = Math.round(y), vw = Math.round(m.w), vh = m.h;
+      ctx.fillStyle = '#000'; // the video covers this rect exactly (square corners)
+      ctx.fillRect(vx, vy, vw, vh);
+      out.video = { x: vx, y: vy, w: vw - (vw % 2), h: vh - (vh % 2) };
+    },
+  };
+}
+
+function clipCard(ov, st, s, env) {
+  const aspect = env.clip?.aspect || 16 / 9;
+  const attached = !!ov.attach;
+  const width = Math.min(attached && env.matchWidth ? env.matchWidth / s : Infinity, ov.width || st.widths.clip || 440);
+  const C = st.card, padX = C.padding[1], barW = C.accentBar && /left|right/.test(C.accentBar.side || 'left') ? C.accentBar.width : 0;
+  const out = {};
+  const card = buildCard(st, s, [
+    attached ? null : chipsBlock(st, s, [{ text: tr('clip.chip'), bg: st.categories?.['frame-data'] || st.colors.accent, fg: st.colors.chipText }], ov.label),
+    !attached && ov.caption ? richBlock(st, s, ov.caption, { size: st.sizes.caption, color: st.colors.muted }) : null,
+    videoBlock(st, s, aspect, (width - padX * 2 - barW) * s, out),
+    ov.credit === false ? null : richBlock(st, s, ov.credit || tr('clip.credit'), { size: st.sizes.footer, color: st.colors.muted }),
+  ], { maxWidth: width, minWidth: width, accent: st.categories?.['frame-data'] });
+  return { ...card, video: out.video };
+}
+
 function titleCard(ov, st, s) {
   const variant = ov.variant || 'chapter';
   const T = st.title?.[variant] || {};
@@ -427,7 +460,7 @@ function highlightCard(ov, st, s, env) {
   return { canvas, w: cw - pad * 2, h: ch - pad * 2, pad, fixed: { x: r.x, y: r.y - extraTop } };
 }
 
-const RENDERERS = { term: termCard, note: noteCard, textbox: textboxCard, notation: notationCard, framedata: framedataCard, title: titleCard, highlight: highlightCard };
+const RENDERERS = { term: termCard, note: noteCard, textbox: textboxCard, notation: notationCard, framedata: framedataCard, clip: clipCard, title: titleCard, highlight: highlightCard };
 export const OVERLAY_TYPES = Object.keys(RENDERERS);
 
 /**

@@ -9,6 +9,8 @@ import { parseNotation, iconKeys } from './notation.js';
 import { planOverlays } from '../render/compose.js';
 import { iconStatus, prepareIcons } from '../render/icons.js';
 import { plainText } from '../render/richtext.js';
+import { counterProblems } from './counter.js';
+import { applyMoveRef, getMove, resolveCharacterId, loadCharacterMoves, firstStartup, levels } from './moves.js';
 
 let _validate = null;
 function schemaValidator() {
@@ -17,6 +19,30 @@ function schemaValidator() {
     _validate = ajv.compile(readJSON(path.join(P.schemas, 'edit.schema.json')));
   }
   return _validate;
+}
+
+/**
+ * Frame data must come from the video or the move list, never be invented.
+ * moveRef: must resolve. Typed-in numbers (framedata with character + input/moveRef) are compared with the move list.
+ */
+function checkFrameData(ov, errors, warnings) {
+  if (ov.moveRef) {
+    const r = applyMoveRef(ov);
+    if (r.error) { errors.push({ id: ov.id, msg: r.error }); return; }
+  }
+  if (ov.type !== 'framedata') return;
+  const charQ = ov.moveRef?.character || ov.character;
+  const inputQ = ov.moveRef?.input || ov.input || ov.move;
+  if (!charQ || !inputQ) return;
+  const charId = resolveCharacterId(charQ);
+  const doc = loadCharacterMoves(charId);
+  if (!doc) return;
+  const m = getMove(charId, inputQ);
+  if (!m) { warnings.push({ id: ov.id, msg: `${doc.character.name} "${inputQ}" is not in the move list: check the input (fe move ${charId} ${inputQ})` }); return; }
+  const norm = (v) => String(v ?? '').replace(/\s+/g, '').toLowerCase();
+  const want = { startup: firstStartup(m.startup), block: m.block, hit: m.hit, ch: m.counterHit || m.hit, level: levels(m.hitLevel) };
+  const diffs = Object.entries(want).filter(([k, v]) => ov[k] !== undefined && ov[k] !== '' && v && norm(ov[k]) !== norm(v)).map(([k, v]) => `${k} ${ov[k]} (move list: ${v})`);
+  if (diffs.length) warnings.push({ id: ov.id, msg: `frame data differs from the move list for ${doc.character.name} ${m.command}: ${diffs.join(', ')}. Use the move list (moveRef) unless the video shows other numbers (older patch?). Data from ${doc.fetchedAt.slice(0, 10)}.` });
 }
 
 export function readingSeconds(ov) {
@@ -67,7 +93,10 @@ export async function validateProject(ctx) {
       else errors.push({ id: ov.id, msg: `termId "${ov.termId}" not in glossary. Search: fe term <words>` });
     }
     const len = sp.end - sp.start;
-    if (ov.type !== 'highlight') {
+    if (ov.type === 'counter') {
+      for (const p of counterProblems(ov)) (p.warn ? warnings : errors).push({ id: ov.id, msg: p.msg });
+    }
+    if (ov.type !== 'highlight' && ov.type !== 'counter') {
       const need = readingSeconds(ov);
       if (len < need * 0.9) warnings.push({ id: ov.id, msg: `on screen ${len.toFixed(1)}s but needs ~${need.toFixed(1)}s to read. Extend it or shorten the text.` });
       if (len > 25) warnings.push({ id: ov.id, msg: `on screen ${len.toFixed(1)}s, unusually long` });
@@ -78,6 +107,7 @@ export async function validateProject(ctx) {
       if (!toks.length) warnings.push({ id: ov.id, msg: `empty notation "${raw}"` });
       for (const k of iconKeys(toks)) if (icons.missing.includes(k)) missingIcons.add(k);
     }
+    checkFrameData(ov, errors, warnings);
     if (ov.review) warnings.push({ id: ov.id, msg: 'still flagged review:true (auto-drafted, check wording/timing then remove the flag)' });
   }
   // protect zones (edit.json): areas kept clear while the character / UI is being talked about
@@ -88,9 +118,9 @@ export async function validateProject(ctx) {
     if (b <= a) errors.push({ id: name, msg: 'protect zone: end must be after start' });
     if (z.x + z.w > 1.001 || z.y + z.h > 1.001) warnings.push({ id: name, msg: 'protect zone reaches outside the frame (x+w or y+h > 1)' });
   });
-  // concurrency (highlights are boxes around what is discussed, not text: they don't count)
+  // concurrency (highlights and counters are boxes around what is discussed, not text: they don't count)
   const maxC = ctx.layout.maxConcurrent || 2;
-  const events = spans.filter((sp) => sp.type !== 'highlight').flatMap((s) => [[s.start, 1, s.id], [s.end, -1, s.id]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const events = spans.filter((sp) => sp.type !== 'highlight' && sp.type !== 'counter').flatMap((s) => [[s.start, 1, s.id], [s.end, -1, s.id]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   let live = 0; const flagged = new Set();
   const active = new Set();
   for (const [t, d, id] of events) {

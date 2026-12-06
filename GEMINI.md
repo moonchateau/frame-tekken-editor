@@ -14,3 +14,5 @@ for the workflow, rules and commands. Then read `knowledge/tekken8/README.md` an
 - Always ask the user before running `fe render` (AGENTS.md rule 9).
 - Never cover the characters; cover practice-mode panels only while nobody talks about them (rule 3, `protect` zones).
 - Box what the narrator talks about with a labelled `highlight` (rule 10). Inputs: commas inside a string in text, `>` between moves; notation icons hide the commas (rule 11).
+- Hit/wall-hit/splat counters: `counter` overlay, times from `fe hits` (read its HUD sheet) and `fe sheet --every 0.05`, never from the audio (rule 12).
+- Move names and frame data: `node bin/fe.js move <character> <input or name> --card`, then use `moveRef` in framedata/notation cards; never type frame data from memory (rule 13). `"clip": true` on a framedata card plays the move's clip under it.

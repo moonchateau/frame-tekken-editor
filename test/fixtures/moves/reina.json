@@ -1,0 +1,37 @@
+{
+  "character": {
+    "id": "reina",
+    "name": "Reina",
+    "wavuName": "Reina",
+    "aliases": [
+      "rei"
+    ]
+  },
+  "source": {
+    "name": "TekkenDocs",
+    "url": "https://tekkendocs.com",
+    "credit": "Frame data: tekkendocs.com and rbnorway.org (from wavu.wiki)",
+    "api": "https://tekkendocs.com/api/t8/reina/framedata",
+    "page": "https://tekkendocs.com/t8/reina"
+  },
+  "fetchedAt": "2026-01-01T00:00:00.000Z",
+  "stances": [
+    "H",
+    "ws",
+    "SS",
+    "SSH",
+    "FC",
+    "BT",
+    "SEN",
+    "UNS",
+    "WDS",
+    "WGS",
+    "WRA"
+  ],
+  "moves": [
+    {"id":"Reina-1+2","command":"1+2","name":"Demon Breath","hitLevel":"m","damage":"25","startup":"i12~13","block":"-10~-9","hit":"+24a (+14)","counterHit":"","recovery":"31","notes":"","video":{"file":"Reina-1+2.mp4","tekkendocs":"https://tekkendocs.b-cdn.net/t8/videos/reina/Reina-1+2.mp4","wavu":"https://wavu.wiki/t/Special:FilePath/Reina-1+2.mp4"}},
+    {"id":"Reina-df+1","command":"df+1","name":"Sentotsu","hitLevel":"m","damage":"8","startup":"i13~14","block":"-3","hit":"+4","counterHit":"","recovery":"20","notes":"* Transition to SEN r18 with F (-3/+4)\n* Cannot block up to i15 on empty transition on block","video":{"file":"Reina-df+1.mp4","tekkendocs":"https://tekkendocs.b-cdn.net/t8/videos/reina/Reina-df+1.mp4","wavu":"https://wavu.wiki/t/Special:FilePath/Reina-df+1.mp4"}},
+    {"id":"Reina-df+1,1","command":"df+1,1","name":"Muso Tensho","hitLevel":"m, h","damage":"8, 10","startup":"i13~14, i20","block":"-4","hit":"+7","counterHit":"","recovery":"23","notes":"* Combo from 1st hit with 4F delay\n* Move can be delayed by 5F\n* Input can be delayed by 7F","video":{"file":"Reina-df+1,1.mp4","tekkendocs":"https://tekkendocs.b-cdn.net/t8/videos/reina/Reina-df+1,1.mp4","wavu":"https://wavu.wiki/t/Special:FilePath/Reina-df+1,1.mp4"}},
+    {"id":"Reina-uf+3+4","command":"uf+3+4","name":"","hitLevel":"mm","damage":"10,10","startup":"i20,i4","block":"-10","hit":"-1","counterHit":"","recovery":"","notes":"* Low crush 9~","tags":{"js":"9~"},"video":{"file":"Reina-uf+3+4.mp4","tekkendocs":"https://tekkendocs.b-cdn.net/t8/videos/reina/Reina-uf+3+4.mp4","wavu":"https://wavu.wiki/t/Special:FilePath/Reina-uf+3+4.mp4"}}
+  ]
+}

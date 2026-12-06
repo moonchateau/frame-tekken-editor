@@ -29,7 +29,7 @@ Everything runs locally through one CLI: `node bin/fe.js <command>` (alias: `npm
 1. **Read before editing:** `knowledge/tekken8/README.md` (game context) and `docs/EDITING-GUIDE.md` (editorial
    rules). Read the project's `brief.md` if the creator filled it in; it overrides defaults.
 2. **Never invent facts.** No made-up frame data, damage, move names or patch details. Use the commentary, what is
-   visible on screen, `brief.md`, and `knowledge/tekken8/`. When unsure: skip, or ask in `notes.md` → *Open questions*.
+   visible on screen, `brief.md`, `knowledge/tekken8/` and the move list (`fe move`, rule 13). When unsure: skip, or ask in `notes.md` → *Open questions*.
 3. **Never cover the facecam, the HUD or the characters.** The layout engine enforces the facecam and HUD; fix every
    `zone-overlap` warning. Characters move, so check them in the QA stills, and add a `protect` zone around a
    character when a card would cover them (the card then moves to the other side). Covering the practice-mode
@@ -58,6 +58,20 @@ Everything runs locally through one CLI: `node bin/fe.js <command>` (alias: `npm
     df1,1,1,2). Plain text (titles, labels, bullets, notes) keeps the commas as written. Graphical notation
     (notation cards, inline `[...]` icons) hides the commas automatically and spaces the ">": don't strip them
     from `input` yourself.
+12. **Counters land on the hit frame, read from the footage, never from the audio.** When the narrator counts hits,
+    wall hits or splats, use a `counter` overlay (docs/EDIT-SCHEMA.md). Get the times with
+    `fe hits <slug> --from <t> --to <t>` and **read its HUD sheet**: a hit is the frame where the combo count or
+    the HEALTH number changes. The listed candidates are hints (about 85 % found, some extras). Splats and wall
+    contact don't change the HUD: find that frame with `fe sheet <slug> --from <t> --to <t> --every 0.05 --crop ...`.
+13. **Move names and frame data come from the move list.** `knowledge/tekken8/moves/` holds every character's moves
+    (TekkenDocs, current patch): input, name, startup, block, hit, counter hit, hit level, damage, properties, clip.
+    Look a move up with `fe move <character> <input or name>` (`--card` prints ready-made cards, `--video` downloads
+    the move's clip and a frame sheet to compare with the footage). In `framedata` and `notation` cards use
+    `"moveRef": { "character", "input" }` instead of typing numbers: the card is filled at render time. If the
+    narrator or the in-game panel shows different numbers (older patch?), keep what the video shows and add it to
+    `notes.md` → *Open questions*; `fe validate` warns about every number that differs from the move list.
+    Add `"clip": true` to a framedata card to play the move's TekkenDocs clip in a small window under it (good when
+    the footage doesn't show the move clearly); check its placement in the QA stills.
 
 ## Pipeline (per video)
 
@@ -68,6 +82,9 @@ node bin/fe.js transcribe <slug>             # → transcript/transcript.txt (re
 node bin/fe.js sheet <slug> --every 20       # contact sheets → work/sheets/*.jpg (look at them)
 node bin/fe.js frame <slug> --at 30 --zones  # check facecam/HUD zones; fix project.json "layout" if off
 node bin/fe.js scan <slug>                   # → work/scan.md: glossary terms, characters, spoken notation, frame talk
+node bin/fe.js hits <slug> --from 1:02 --to 1:06   # hit frames for counters: candidates + HUD sheet → work/hits/ (READ IT)
+node bin/fe.js sheet <slug> --from 8:50 --to 8:52 --every 0.05 --crop 0.4,0.1,0.5,0.7   # frame-level strip (splat contact)
+node bin/fe.js move reina df1,1 --card       # move list: name + frame data + ready framedata/notation cards (rule 13)
 #   write notes.md: summary, outline/chapters, terms to explain, open questions
 node bin/fe.js draft <slug>                  # optional first pass: term + notation cards, all "review": true
 #   curate edit.json by hand (add chapters, notes, framedata, highlights; delete weak cards; fix timing;
@@ -80,7 +97,9 @@ node bin/fe.js render <slug>                 # → output/<title>_edited.mp4 + .
 ```
 
 Helpers: `fe term <words>` (find glossary ids and on-screen text), `fe chars [name]` (roster, stances, aliases),
-`fe notation "df1,2"` (preview an input string), `fe styles`, `fe gallery`, `fe list`, `fe doctor`.
+`fe notation "df1,2"` (preview an input string), `fe move <char> [input|name] [--card|--video|--json]` (move list),
+`fe sync-moves [chars...]` (update the move list from TekkenDocs after a patch), `fe styles`, `fe gallery`, `fe list`,
+`fe doctor`.
 
 The creator puts footage in `projects/<slug>/footage/` (any common video format; the largest video file is used, or
 set `"source"` in `project.json`). `projects/_demo` is a complete worked example on synthetic footage. Copy its
@@ -134,7 +153,8 @@ must keep clear of for a time span (the character, or a panel while it is discus
 - [ ] `notes.md` has a summary, an outline, a term plan and open questions
 - [ ] All on-screen text is Bahasa Indonesia with Tekken terms in English (no English sentences on screen)
 - [ ] Every important mechanic/jargon term gets a card at its **first** mention (per brief and audience)
-- [ ] Inputs and frame numbers that are discussed get notation/framedata cards (spoken/visible numbers only)
+- [ ] Moves that are discussed get notation/framedata cards with `moveRef` (numbers from the move list, or from the
+      video when it shows different ones; every `fe validate` frame-data warning explained in `notes.md`)
 - [ ] Chapter titles at topic changes (if the video has sections)
 - [ ] `fe validate`: 0 errors, warnings resolved or consciously accepted
 - [ ] No `"review": true` left

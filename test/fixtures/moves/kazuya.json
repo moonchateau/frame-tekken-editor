@@ -1,0 +1,32 @@
+{
+  "character": {
+    "id": "kazuya",
+    "name": "Kazuya",
+    "wavuName": "Kazuya",
+    "aliases": [
+      "kaz",
+      "masku"
+    ]
+  },
+  "source": {
+    "name": "TekkenDocs",
+    "url": "https://tekkendocs.com",
+    "credit": "Frame data: tekkendocs.com and rbnorway.org (from wavu.wiki)",
+    "api": "https://tekkendocs.com/api/t8/kazuya/framedata",
+    "page": "https://tekkendocs.com/t8/kazuya"
+  },
+  "fetchedAt": "2026-01-01T00:00:00.000Z",
+  "stances": [
+    "H",
+    "DVK",
+    "ws",
+    "SS",
+    "FC",
+    "BT",
+    "hFC"
+  ],
+  "moves": [
+    {"id":"Kazuya-df+3+4,1,2","command":"df+3+4,1,2","name":"Kyogeki Goutsuiken","hitLevel":"m,h, m, M,M","damage":"7,9, 15, 14,25","startup":"i18, i13~14, ,i20~21, i7~9","block":"-19","hit":"+7a (-10)","counterHit":"","recovery":"41","notes":"* Balcony Break\n* Projectile\n* Combo from 3rd hit\n* Interrupt with i1 from 2nd block\n* 7 chip damage on block\n* +5a (-4) on wall hit","tags":{"bbr":"","intr":"1","chp":"7"},"video":{"file":"t8-p2-kazuya-df+3+4,1,2.mp4","tekkendocs":"https://tekkendocs.b-cdn.net/t8/videos/kazuya/t8-p2-kazuya-df+3+4,1,2-426.mp4","wavu":"https://wavu.wiki/t/Special:FilePath/t8-p2-kazuya-df+3+4,1,2.mp4"}},
+    {"id":"Kazuya-f,n,d,df+2","command":"f,n,d,df+2","name":"Wind God Fist","hitLevel":"h","damage":"20","startup":"i11~12","block":"-10","hit":"+39a (+29)","counterHit":"","recovery":"28","notes":"Becomes Electric Wind God Fist during Heat (Consumes 60F of remaining Heat Time)","video":{"file":"t8-p2-kazuya-f,n,d,df+2.mp4","tekkendocs":"https://tekkendocs.b-cdn.net/t8/videos/kazuya/t8-p2-kazuya-f,n,d,df+2-426.mp4","wavu":"https://wavu.wiki/t/Special:FilePath/t8-p2-kazuya-f,n,d,df+2.mp4"}}
+  ]
+}

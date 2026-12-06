@@ -12,10 +12,12 @@ experienced viewer isn't annoyed by clutter. Overlays explain; they never compet
 |---|---|---|---|
 | `term` | First mention of a mechanic / jargon (Heat Burst, KBD, launch punish). Text comes from `glossary.json`. | mid-left | 4–8 s |
 | `notation` | An input that is spoken or demonstrated ("bawah depan satu dua", "df one two"). Optional `label` (move name) and `caption`. | mid-right | 3–6 s |
-| `framedata` | When frame numbers are discussed ("minus dua belas", "startup-nya i15", "aman kalau diblok"). Only spoken/visible numbers. | mid-right | 5–8 s |
+| `framedata` | When frame numbers are discussed ("minus dua belas", "startup-nya i15", "aman kalau diblok") or a key move is shown. Use `moveRef` (numbers from the move list, `fe move`); set fields yourself only when the video shows other numbers. | mid-right | 5–8 s |
+| `clip` | The move's clip (TekkenDocs) in a small window: usually `"clip": true` on a framedata card, or alone when a move is named but not shown clearly. Not on every card: 1–3 per video where seeing the move helps. | under its card / mid-right | as its card |
 | `note` | Tips, clarifications, corrections, fun facts, questions to the viewer. Variants: `tip`, `info`, `warning`, `fact`, `question`, `correction`. | mid-right | 4–8 s |
 | `textbox` | Lists and summaries ("Tiga cara masuk Heat"), multi-point explanations, patch change lists. `title` + `text` and/or `bullets`. | top-left | 5–12 s |
 | `title` | `chapter` = big section title at topic changes; `lowerthird` = matchup / player / rank; `banner` = short top label ("Ronde 3"). | center / bottom-left / top-center | 2.5–4 s |
+| `counter` | The narrator counts hits / wall hits / splats in a demo. One focus box per counted moment, label "Wall Hit 1, 2…", Tornado green, over-limit hits marked Drop. Times from `fe hits`. See 3c. | (rect) | the demo |
 | `highlight` | The "focus" box: **every time** the narrator talks about a character's animation/state or a UI element (combo counter, frame data, damage, Heat gauge). `rect` in frame fractions + short `label`. See 3b. | (rect) | 1.5–4 s |
 
 ## 2. Timing rules
@@ -63,6 +65,26 @@ How:
 - Cards keep clear of an active highlight automatically; highlights don't count toward the 2-overlays limit.
 - Don't box something the narrator isn't talking about.
 
+## 3c. Counters (frame-exact)
+
+When a demo is about **how many** hits / wall hits / splats happen, use one `counter` overlay instead of many
+highlights. Every step must appear **on the frame the hit lands**, not when the narrator says the number.
+
+1. `node bin/fe.js hits <slug> --from <t> --to <t>` over the demo (3-15 s). It prints hit candidates and writes HUD
+   sheets to `work/hits/hud_*.jpg`: the combo counter and the defender's HEALTH every 0.05 s, time on each tile,
+   candidates outlined. **Read the sheet**: a hit is the first tile where the combo count or HEALTH changes.
+   The list finds about 85 % of hits and adds some extras (camera moves, health refilled after a combo, damage ticks
+   without a new hit), so confirm every step on the sheet. `--counter <id>` prints a skeleton with the times.
+2. Splats, wall contact and Tornado spins don't change the HUD. Find them on a frame strip:
+   `node bin/fe.js sheet <slug> --from <t> --to <t+1.5> --every 0.05 --crop 0.4,0.1,0.5,0.7` (labels in hundredths).
+3. Decide what the narrator counts (e.g. wall hits only: Tornado keeps the count) and write the counter:
+   `kind: "tornado"` keeps the count and turns green, `limit: 3` marks hit 4 as Drop, `kind: "total"` ends with the
+   total. Put a `rect` on a step when the character moves out of the box.
+4. Check every step with `fe still <slug> --cues` (one still per step).
+
+The attacker is on the left by default; for a right-side attacker add `--side p2`. On footage with a different HUD,
+check the regions with `fe hits <slug> --show-rois --at <t>` and set `"hits": { "hud": {...} }` in project.json.
+
 ## 4. Writing rules
 
 - **Bahasa Indonesia on screen, Tekken terms in English.** Semi-casual, "kamu" (not "Anda"). Hyphenate Indonesian
@@ -75,6 +97,9 @@ How:
 - **Inputs: commas inside one string, " > " between moves of a sequence.** In plain text (titles, labels, bullets,
   notes) write `df3+4,1,2` and the combo route `df1,1 > 1+2` (not df1,1,1,2). Notation cards and inline `[...]`
   icons hide the commas automatically, so keep standard notation in `input` too.
+- **Move names and frame data come from the move list** (`fe move <character> <input or name>`, AGENTS.md rule 13):
+  use `moveRef` on framedata and notation cards. Not sure which move the footage shows? `fe move ... --video` gets the
+  move's clip and a frame sheet; compare the animation.
 - **Never invent facts**: no made-up frame data, damage, move names, patch details. If you are unsure, skip the card
   or turn it into a `question` note for the creator (and list it in `notes.md` → Open questions).
 - Corrections (`note` variant `correction`) only when certain and the creator would agree. Be polite and brief.

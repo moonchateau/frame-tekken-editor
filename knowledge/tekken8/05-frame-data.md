@@ -36,8 +36,12 @@ The renderer colors values automatically: positive = green, 0 = neutral, -1..-9 
 
 ## Rules for the editor agent
 
-1. Use only frame data that is **spoken in the video, visible in the footage (Practice mode frame display),
-   or given in brief.md**. Never fill a framedata card from memory.
-2. If the commentator gives a single number ("that's minus twelve") put only that field (`block: "-12"`).
-   Unknown fields are left out, not guessed.
+1. Use frame data that is **spoken in the video, visible in the footage (Practice mode frame display), given in
+   brief.md, or in the move list** (`moves/`, TekkenDocs, current patch). Never fill a framedata card from memory.
+   Look the move up with `fe move <character> <input or name>` and use `"moveRef": { "character", "input" }` on
+   the card: the name and numbers are filled from the move list at render time.
+2. If the commentator focuses on one number ("that's minus twelve"), show that field: `moveRef` with
+   `"fields": ["block"]`, or the full card. If the video's number differs from the move list (older patch,
+   commentator's mistake), show the video's number (set the field yourself, it overrides the move list) and add it
+   to notes.md → *Open questions*; `fe validate` warns about every such difference.
 3. Write numbers the community way: `"-12"`, `"+8"`, `"i15"`, `"+31a"`, `"KND"`.

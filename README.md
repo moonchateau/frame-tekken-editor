@@ -56,7 +56,9 @@ footage ─► ffprobe ─► audio ─► faster-whisper medium, language=id (w
 | `models --fw medium` / `--ggml small` | Pre-download speech models into `.cache/` (multilingual only) |
 | `new <slug>` / `list` / `probe <slug>` / `status <slug>` | Project management |
 | `transcribe <slug>` / `import-transcript <slug> <file>` | Speech-to-text |
-| `sheet <slug>` / `frame <slug> --at t [--zones]` | Look at the footage |
+| `sheet <slug> [--every 0.05 --crop x,y,w,h]` / `frame <slug> --at t [--zones]` | Look at the footage (down to single frames) |
+| `hits <slug> --from t --to t` | Hit frames from the practice-mode HUD (candidates + HUD readout sheet) for `counter` overlays |
+| `move <char> [input|name] [--card|--video]` / `sync-moves [chars]` | Move list (TekkenDocs): names, frame data, properties, clips; ready cards (`moveRef`) / update after a patch |
 | `scan <slug>` / `draft <slug>` | Find what to annotate / first-pass edit |
 | `validate <slug>` | Schema, timing, glossary, readability, collisions |
 | `still <slug> --cues` / `--at t` | Composited QA stills |

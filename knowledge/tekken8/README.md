@@ -25,13 +25,17 @@ Machine-readable data used by the tools:
   `short`/`long` are English reference text for you; aliases (English + Indonesian, e.g. "darah putih", "nempel
   tembok") for transcript matching; related terms. Look terms up with `node bin/fe.js term <words>`.
 - [characters.json](characters.json): 43 roster entries with aliases, styles and stances (`node bin/fe.js chars [name]`).
+- [moves/](moves/README.md): the full move list of every character from TekkenDocs (current patch): input, move
+  name, startup, block, hit, counter hit, hit level, damage, properties and a video clip per move. Look moves up with
+  `node bin/fe.js move <character> <input or name>`; update after a patch with `node bin/fe.js sync-moves`.
 
 ## Accuracy rules
 
 1. **The footage and the commentary are the ground truth.** If the commentator says a move is -14, that is what
    the video discusses. Only "correct" them with a `note` (variant `correction`) when you are sure.
-2. **Never invent frame data, damage numbers or move names.** Use only numbers that are spoken in the video,
-   visible on screen (Practice mode frame display), or provided in `brief.md`.
+2. **Never invent frame data, damage numbers or move names.** Use numbers that are spoken in the video, visible on
+   screen (Practice mode frame display), provided in `brief.md`, or taken from the move list (`moves/`, via
+   `fe move` and `moveRef`). Never from memory.
 3. Facts marked *(verify)* came from secondary sources or are patch-dependent. Don't put them on screen unless
    the video itself confirms them.
 4. Game knowledge here reflects patches up to v3.03 (late 2026). Balance changes every season. System-level

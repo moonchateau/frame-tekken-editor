@@ -25,7 +25,7 @@ English.**
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string, unique | Stable, readable: `term-heat-burst`, `note-punish-1`, `ch-intro`. |
-| `type` | `term` `note` `textbox` `notation` `framedata` `title` `highlight` | |
+| `type` | `term` `note` `textbox` `notation` `framedata` `clip` `title` `highlight` `counter` | |
 | `start` | seconds or `"m:ss.s"` / `"h:mm:ss.s"` | Time in the **raw footage**. |
 | `end` **or** `duration` | same | Default 5 s if both are missing. |
 | `anchor` | `top-left` `top-center` `top-right` `mid-left` `center` `mid-right` `bottom-left` `bottom-center` `bottom-right` or `{ "x": 0.05, "y": 0.3 }` | `{x,y}` = top-left corner as frame fractions. Stacking/collision avoidance still applies. |
@@ -76,13 +76,44 @@ Needs at least one of `title`, `text`, `bullets`.
 ```
 `iconSize` (px at 1080p) to scale icons. Test strings with `fe notation "<input>"`.
 
+With `"moveRef": { "character": "alisa", "input": "uf3+4" }` the card fills `input`, `caption` (move name) and
+`label` ("Alisa uf3+4") from the move list; fields you set yourself win.
+
 ### framedata
 ```json
 { "id": "fd-1", "type": "framedata", "start": 40, "end": 47, "character": "Kazuya", "move": "Electric", "input": "f,n,d,df:2",
   "startup": "i14", "block": "+5", "hit": "+31a", "level": "h", "notes": "Sesuai yang diucapkan di komentar" }
 ```
 Any of `startup` `block` `hit` `ch` `level` may be omitted; `extra: [{ "label": "Damage", "value": 25 }]` adds cells.
-`level` is a comma list: `"h,m"`. **Only use numbers from the video.**
+`level` is a comma list: `"h,m"`.
+
+**Numbers come from the move list or the video, never from memory.** Prefer `moveRef`:
+```json
+{ "id": "fd-2", "type": "framedata", "start": 226.6, "end": 233, "moveRef": { "character": "reina", "input": "df1,1" } }
+```
+At render time this becomes Reina · Muso Tensho · startup i13~14 · block -4 · hit +7 · level m,h (TekkenDocs,
+`knowledge/tekken8/moves/`). `character` takes an id, a name or an alias ("dvj"); `input` takes any spelling
+(`df1,1`, `df+1,1`) or a move name. `fields` picks the cells (default `["startup","block","hit","ch","level"]`, add
+`"damage"` for a Damage cell); `ch` only shows when counter hit differs from hit. Any field you set yourself (for
+example `"hit": "+8"` because the video is from an older patch) overrides the move list. `fe validate` fails on a
+`moveRef` it can't find and warns when typed-in numbers differ from the move list. `fe move <char> <input> --card`
+prints both cards ready to paste.
+
+**Move clip under the card:** add `"clip": true` to a framedata card and the move's clip (TekkenDocs, ~2 s, looped)
+plays in a small window attached to the card, with a "Video: tekkendocs.com" credit line. It is downloaded once to
+`.cache/moves/`. Options: `"clip": { "speed": 0.5, "position": "above", "width": 380, "credit": false }`;
+`position` is tried first (`below` default, `above`, `beside`), then the others; with no room the layout warns.
+The card needs `moveRef` (or `character` + `input`), or give `"src"` for your own clip.
+
+### clip
+```json
+{ "id": "clip-1", "type": "clip", "start": 320, "end": 325, "anchor": "mid-left", "moveRef": { "character": "alisa", "input": "uf3+4" }, "speed": 0.5 }
+{ "id": "clip-2", "type": "clip", "start": 400, "end": 405, "src": "clips/my-setup.mp4", "label": "Setup", "credit": false }
+```
+A move clip on its own (picture in picture): header chip "Klip" + `label` (default "Alisa uf3+4"), `caption` (move
+name), the video, a credit line. `speed` 0.1–2 (0.5 = slow motion), `width` px at 1080p (default 440), `src` a video
+file relative to the project folder (set `credit` to your own text or `false` for your own clips). The clip starts
+with the overlay and loops. Prefer `"clip": true` on a framedata card when the numbers are shown too.
 
 ### title
 ```json
@@ -99,6 +130,29 @@ Chapter titles also generate `output/<name>_edited.chapters.txt` (YouTube chapte
 `shape`: `brackets` (default) `box` `ellipse`. Measure `rect` on `fe frame <slug> --at <t> --zones` (10% grid).
 Use one whenever the narrator talks about a character's animation/state or a UI element (docs/EDITING-GUIDE.md §3b).
 Cards keep clear of an active highlight automatically, and highlights don't count toward `maxConcurrent`.
+
+### counter
+```json
+{ "id": "kaz-wall", "type": "counter", "rect": { "x": 0.52, "y": 0.18, "w": 0.24, "h": 0.55 },
+  "labels": { "hit": "Wall Hit {n}" }, "limit": 3,
+  "steps": [
+    { "at": 62.50, "kind": "tornado", "label": "Tornado (0 Hit)" },
+    { "at": 63.25 }, { "at": 63.65 }, { "at": 64.25 },
+    { "at": 64.90, "kind": "total" }
+  ],
+  "end": 66 }
+```
+A hit counter: one focus box per step, each shown from its `at` until the next step (the last until `end`, or `hold`
+seconds, default 1). No `start` needed. Steps appear instantly (frame-exact); `animation` only applies to the first.
+- `kind`: `hit` (default, adds 1), `tornado` (keeps the count, green), `total`, `note` (needs `label`). `count`
+  forces adding 1 or not.
+- `labels` templates, `{n}` = count: `hit` "Hit {n}", `tornado` "Tornado ({n} Hit)", `total` "Total {n} Hit",
+  `over` "{label} (Drop)". A step's own `label` wins.
+- `limit`: hits above it use the `over` label and color (amber). `from`: count before the first step.
+- Per step: `rect` (follow the character), `color`, `shape`. Colors: `colors: { tornado, over }`, or the style's
+  `counter` block.
+Times: `fe hits` + its HUD sheet (docs/EDITING-GUIDE.md §3c). Counters, like highlights, don't count toward
+`maxConcurrent`, and `fe still --cues` makes one still per step.
 
 ## protect (top level, optional)
 

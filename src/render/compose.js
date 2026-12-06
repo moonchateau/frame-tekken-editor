@@ -6,17 +6,48 @@ import { config } from '../lib/paths.js';
 import { ensureDir, writeText, log } from '../lib/util.js';
 import { overlaySpan, fmtShort } from '../lib/time.js';
 import { placeAll, anchorSide, zonesPx, protectPx, ANCHORS } from '../lib/layout.js';
-import { runFfmpegWithProgress, extractFrame, ffmpegMajorVersion } from '../lib/ffmpeg.js';
+import { runFfmpegWithProgress, extractFrame, ffmpegMajorVersion, ffprobe, mediaInfo } from '../lib/ffmpeg.js';
 import { getToolchain } from '../lib/toolchain.js';
 import { ensureFonts, fontString } from './fonts.js';
 import { prepareIcons } from './icons.js';
 import { loadStyle } from './styles.js';
 import { renderOverlay } from './cards.js';
+import { expandCounter } from '../lib/counter.js';
+import { applyMoveRef, ensureClip } from '../lib/moves.js';
 
 const DEFAULT_ANCHOR = {
-  term: 'mid-left', note: 'mid-right', textbox: 'top-left', notation: 'mid-right', framedata: 'mid-right',
+  term: 'mid-left', note: 'mid-right', textbox: 'top-left', notation: 'mid-right', framedata: 'mid-right', clip: 'mid-right',
   title: { chapter: 'center', lowerthird: 'bottom-left', banner: 'top-center' },
 };
+
+/**
+ * A framedata card with "clip" gets a move clip overlay attached under it (same time, same anchor).
+ * clip: true | { speed, position, width, src, credit }
+ */
+export function clipForFramedata(ov) {
+  const o = typeof ov.clip === 'object' && ov.clip ? ov.clip : {};
+  const ref = ov.moveRef ? { character: ov.moveRef.character, input: ov.moveRef.input } : (ov.character && ov.input ? { character: ov.character, input: ov.input } : null);
+  const c = { id: `${ov.id}#clip`, type: 'clip', start: ov.start, attach: ov.id, ...o };
+  for (const k of ['end', 'duration', 'anchor', 'animation', 'style']) if (ov[k] !== undefined && c[k] === undefined) c[k] = ov[k];
+  if (!c.src) c.moveRef = ref;
+  return c;
+}
+
+const probeCache = new Map();
+/** Resolve the video file of a clip overlay (downloads a move clip once) and probe it. */
+async function resolveClip(ov, ctx) {
+  let file;
+  if (ov.src) {
+    file = path.resolve(ctx.dir, ov.src);
+    if (!fs.existsSync(file)) throw new Error(`clip src not found: ${ov.src}`);
+  } else if (ov.moveVideo) {
+    file = await ensureClip(ov.charId, ov.moveVideo);
+  } else throw new Error('clip needs "moveRef" (character + input) or "src" (a video file in the project)');
+  if (!probeCache.has(file)) probeCache.set(file, mediaInfo(await ffprobe(file)));
+  const m = probeCache.get(file);
+  if (!m.width || !m.duration) throw new Error(`clip has no video: ${file}`);
+  return { file, aspect: m.width / m.height, duration: m.duration };
+}
 
 export function defaultAnchor(ov, edit) {
   const pick = (a) => (a && typeof a === 'object' && !('x' in a) ? a[ov.variant || 'chapter'] : a);
@@ -35,16 +66,45 @@ export async function planOverlays(ctx, { W, H, from = 0, to = Infinity, write =
   setLocale(edit.locale);
   const style = loadStyle(edit.style || config().defaultStyle);
   const items = [], errors = [];
-  for (const ov of edit.overlays || []) {
+  // counters expand into frame-exact highlight steps (one focus box per counted moment)
+  const counterColors = { tornado: style.counter?.tornadoColor, over: style.counter?.overColor };
+  const expanded = [];
+  for (const ov0 of edit.overlays || []) {
+    // framedata "clip": the move's clip plays in a small window attached to the card
+    const group = !ov0.disabled && ov0.type === 'framedata' && ov0.clip ? [ov0, clipForFramedata(ov0)] : [ov0];
+    for (let ov of group) {
+      if (!ov.disabled && ov.moveRef) { // fill frame data / move name from the move list (knowledge/tekken8/moves)
+        const r = applyMoveRef(ov);
+        if (r.error) { errors.push({ id: ov.id, msg: r.error }); continue; }
+        ov = r.ov;
+      }
+      if (!ov.disabled && ov.type === 'clip') {
+        try { ov = { ...ov, _clip: await resolveClip(ov, ctx) }; } catch (e) { errors.push({ id: ov.id, msg: e.message }); continue; }
+      }
+      expanded.push(ov);
+    }
+  }
+  const expanded0 = expanded.splice(0);
+  for (const ov of expanded0) {
+    if (ov.disabled || ov.type !== 'counter') { expanded.push(ov); continue; }
+    try { expanded.push(...expandCounter(ov, Object.fromEntries(Object.entries(counterColors).filter(([, v]) => v)))); }
+    catch (e) { errors.push({ id: ov.id, msg: e.message }); }
+  }
+  const cardW = new Map();
+  for (const ov of expanded) {
     if (ov.disabled) continue;
     let span;
     try { span = overlaySpan(ov); } catch (e) { errors.push({ id: ov.id, msg: e.message }); continue; }
     if (span.end <= from || span.start >= to) continue;
     let card;
-    try { card = renderOverlay(ov, { style, W, H }); } catch (e) { errors.push({ id: ov.id, msg: e.message }); continue; }
+    const env = { style, W, H, clip: ov._clip, matchWidth: ov.attach ? cardW.get(ov.attach) : undefined };
+    try { card = renderOverlay(ov, env); } catch (e) { errors.push({ id: ov.id, msg: e.message }); continue; }
+    cardW.set(ov.id, card.w);
     items.push({
       id: ov.id, ov, start: span.start, end: span.end, w: card.w, h: card.h,
       anchor: ov.anchor || defaultAnchor(ov, edit), fixed: card.fixed, allowHud: ov.allowHud || ov.type === 'highlight', card,
+      attach: ov.attach, position: ov.position,
+      video: ov._clip && card.video ? { ...card.video, file: ov._clip.file, duration: ov._clip.duration, speed: Number(ov.speed) || 1 } : null,
     });
   }
   const timed = protectPx(edit.protect, W, H).filter((z) => z.end > from && z.start < to);
@@ -65,12 +125,14 @@ function animOf(it, edit, style) {
   return it.ov.animation || edit?.defaults?.animation || style.animation?.default || 'fade';
 }
 
-/** Build the ffmpeg filtergraph text. Inputs: 0 = footage, 1..N = card PNGs (same order as items). */
+/** Build the ffmpeg filtergraph text. Inputs: 0 = footage, 1..N = card PNGs (same order as items), then the clip
+ * videos (N+1.., same order as the items that have one). */
 export function buildGraph(plan, { from = 0, s = 1, baseFilter = null, finalFormat = 'yuv420p', edit }) {
   const lines = [];
   let cur = '[0:v]';
   if (baseFilter) { lines.push(`[0:v]${baseFilter}[base]`); cur = '[base]'; }
   const A = plan.style.animation || {};
+  let nextVideo = plan.items.length + 1;
   plan.items.forEach((it, i) => {
     const idx = i + 1;
     const S = Math.max(0, it.start - from), E = it.end - from, dur = E - S;
@@ -97,6 +159,16 @@ export function buildGraph(plan, { from = 0, s = 1, baseFilter = null, finalForm
     const out = `[v${idx}]`;
     lines.push(`${cur}[c${idx}]overlay=x='${xe}':y='${ye}':eval=frame:eof_action=pass:enable='between(t,${S.toFixed(3)},${E.toFixed(3)})'${out}`);
     cur = out;
+    if (it.video) { // the move clip plays in the card's screen, looped, with the card's fades
+      const v = it.video, vi = nextVideo++;
+      let vc = `[${vi}:v]setpts=(PTS-STARTPTS)/${v.speed},scale=${v.w}:${v.h}:flags=bicubic,format=yuva420p`;
+      if (fi > 0 && entering) vc += `,fade=t=in:st=0:d=${fi.toFixed(3)}:alpha=1`;
+      if (fo > 0) vc += `,fade=t=out:st=${(dur - fo).toFixed(3)}:d=${fo.toFixed(3)}:alpha=1`;
+      vc += `,setpts=PTS+${S.toFixed(3)}/TB[m${idx}]`;
+      lines.push(vc);
+      lines.push(`${cur}[m${idx}]overlay=x='(${xe})+${v.x}':y='(${ye})+${v.y}':eval=frame:eof_action=pass:enable='between(t,${S.toFixed(3)},${E.toFixed(3)})'[w${idx}]`);
+      cur = `[w${idx}]`;
+    }
   });
   lines.push(`${cur}format=${finalFormat}[vout]`);
   return lines.join(';\n') + '\n';
@@ -162,6 +234,10 @@ export async function renderVideo(ctx, opts = {}) {
   for (const it of plan.items) {
     const dur = it.end - Math.max(it.start, from);
     args.push('-loop', '1', '-framerate', fps, '-t', dur.toFixed(3), '-i', rel(it.png));
+  }
+  for (const it of plan.items.filter((x) => x.video)) {
+    const dur = it.end - Math.max(it.start, from);
+    args.push('-stream_loop', '-1', '-t', (dur / it.video.speed + 0.1).toFixed(3), '-i', rel(it.video.file));
   }
   const major = await ffmpegMajorVersion();
   args.push(...(major >= 7 ? ['-/filter_complex', rel(graphFile)] : ['-filter_complex_script', rel(graphFile)]));
@@ -241,7 +317,17 @@ export async function renderStills(ctx, times, { height = 1080, zones = false, o
     const c = canvas.getContext('2d');
     c.drawImage(img, 0, 0, W, H);
     const active = plan.items.filter((it) => it.start <= t && it.end > t);
-    for (const it of active) c.drawImage(it.card.canvas, it.x - it.card.pad, it.y - it.card.pad);
+    for (const it of active) {
+      c.drawImage(it.card.canvas, it.x - it.card.pad, it.y - it.card.pad);
+      if (it.video) { // the clip frame playing at time t (looped)
+        const v = it.video;
+        const off = Math.min(((t - it.start) * v.speed) % v.duration, Math.max(0, v.duration - 0.05));
+        const vf = path.join(outDir, `_clip_${i}.png`);
+        await extractFrame(v.file, off, vf, { width: v.w });
+        c.drawImage(await loadImage(vf), it.x - it.card.pad + v.x, it.y - it.card.pad + v.y, v.w, v.h);
+        fs.unlinkSync(vf);
+      }
+    }
     if (zones) drawZones(c, ctx.layout, W, H, active, (plan.zones?.timed || []).filter((z) => z.start <= t && z.end > t));
     const s = H / 1080;
     c.font = fontString({ family: ['Consolas', 'Inter'], weight: 700 }, 22 * s);

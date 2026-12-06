@@ -52,10 +52,11 @@ export async function ffmpegMajorVersion() {
   return m ? Number(m[1]) : 0;
 }
 
-/** Extract one frame at time t (seconds). width: optional downscale. */
-export async function extractFrame(src, t, out, { width = null, height = null } = {}) {
+/** Extract one frame at time t (seconds). width: optional downscale. crop: {x,y,w,h} fractions, applied first. */
+export async function extractFrame(src, t, out, { width = null, height = null, crop = null } = {}) {
   ensureDir(path.dirname(out));
   const vf = [];
+  if (crop) vf.push(`crop=trunc(iw*${crop.w}/2)*2:trunc(ih*${crop.h}/2)*2:trunc(iw*${crop.x}):trunc(ih*${crop.y})`);
   if (width) vf.push(`scale=${width}:-2:flags=lanczos`);
   else if (height) vf.push(`scale=-2:${height}:flags=lanczos`);
   const args = ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(Math.max(0, t)), '-i', src, '-frames:v', '1'];

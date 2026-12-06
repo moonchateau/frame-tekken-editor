@@ -67,10 +67,10 @@
     },
     "overlay": {
       "type": "object",
-      "required": ["id", "type", "start"],
+      "required": ["id", "type"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
-        "type": { "enum": ["term", "note", "textbox", "notation", "framedata", "title", "highlight"] },
+        "type": { "enum": ["term", "note", "textbox", "notation", "framedata", "clip", "title", "highlight", "counter"] },
         "start": { "$ref": "#/definitions/time" },
         "end": { "$ref": "#/definitions/time" },
         "duration": { "$ref": "#/definitions/time" },
@@ -110,17 +110,71 @@
         "kicker": { "type": "string" },
         "rect": { "$ref": "#/definitions/rect" },
         "shape": { "enum": ["brackets", "box", "ellipse"] },
-        "color": { "type": "string" }
+        "color": { "type": "string" },
+
+        "steps": {
+          "type": "array", "minItems": 1,
+          "description": "counter: one entry per counted moment, in time order. Each step shows until the next one.",
+          "items": {
+            "type": "object", "required": ["at"], "additionalProperties": false,
+            "properties": {
+              "at": { "$ref": "#/definitions/time" },
+              "kind": { "enum": ["hit", "tornado", "total", "note"], "description": "hit (default) adds 1; tornado/total/note keep the count." },
+              "label": { "type": "string", "description": "Override the label; {n} = current count." },
+              "count": { "type": "boolean", "description": "Force this step to add 1 (true) or not (false)." },
+              "rect": { "$ref": "#/definitions/rect" },
+              "color": { "type": "string" },
+              "shape": { "enum": ["brackets", "box", "ellipse"] }
+            }
+          }
+        },
+        "labels": {
+          "type": "object", "additionalProperties": false,
+          "description": "counter label templates ({n} = count): hit, tornado, total, note, over ({label} = the normal label).",
+          "properties": { "hit": { "type": "string" }, "tornado": { "type": "string" }, "total": { "type": "string" }, "note": { "type": "string" }, "over": { "type": "string" } }
+        },
+        "limit": { "type": "integer", "minimum": 0, "description": "counter: hits above this number get the 'over' label and color (e.g. 3 wall hits)." },
+        "from": { "type": "integer", "minimum": 0, "description": "counter: count already reached before the first step (default 0)." },
+        "hold": { "type": "number", "exclusiveMinimum": 0, "description": "counter: seconds the last step stays when there is no end (default 1)." },
+        "colors": { "type": "object", "additionalProperties": false, "properties": { "tornado": { "type": "string" }, "over": { "type": "string" } } },
+        "clip": {
+          "description": "framedata: play the move's clip (TekkenDocs) in a small window attached to the card. true, or options.",
+          "oneOf": [
+            { "type": "boolean" },
+            { "type": "object", "additionalProperties": false, "properties": {
+              "speed": { "type": "number", "minimum": 0.1, "maximum": 2 },
+              "position": { "enum": ["below", "above", "beside"] },
+              "width": { "type": "number", "minimum": 160, "maximum": 1200 },
+              "src": { "type": "string" },
+              "credit": { "type": ["string", "boolean"] }
+            } }
+          ]
+        },
+        "speed": { "type": "number", "minimum": 0.1, "maximum": 2, "description": "clip: playback speed (0.5 = slow motion). Default 1." },
+        "src": { "type": "string", "description": "clip: your own video file (path relative to the project folder) instead of the move list clip." },
+        "position": { "enum": ["below", "above", "beside"], "description": "clip attached to a card: where it goes first (default below)." },
+        "credit": { "type": ["string", "boolean"], "description": "clip: credit line under the video (default \"Video: tekkendocs.com\"); false hides it." },
+        "moveRef": {
+          "type": "object", "required": ["character", "input"], "additionalProperties": false,
+          "description": "framedata/notation/clip: fill frame data, move name, input and clip from the move list (fe move). Fields set on the overlay win.",
+          "properties": {
+            "character": { "type": "string", "description": "Character id or name, e.g. reina, devil-jin" },
+            "input": { "type": "string", "description": "Move input (any notation style) or exact move name" },
+            "fields": { "type": "array", "items": { "enum": ["startup", "block", "hit", "ch", "level", "damage"] }, "description": "framedata cells to fill (default startup, block, hit, ch, level)" }
+          }
+        }
       },
       "additionalProperties": false,
       "allOf": [
         { "if": { "properties": { "type": { "const": "term" } } }, "then": { "anyOf": [{ "required": ["termId"] }, { "required": ["title", "text"] }] } },
         { "if": { "properties": { "type": { "const": "note" } } }, "then": { "required": ["text"], "properties": { "variant": { "enum": ["tip", "info", "warning", "fact", "question", "correction"] } } } },
         { "if": { "properties": { "type": { "const": "textbox" } } }, "then": { "anyOf": [{ "required": ["text"] }, { "required": ["bullets"] }, { "required": ["title"] }] } },
-        { "if": { "properties": { "type": { "const": "notation" } } }, "then": { "required": ["input"] } },
-        { "if": { "properties": { "type": { "const": "framedata" } } }, "then": { "anyOf": [{ "required": ["move"] }, { "required": ["input"] }] } },
+        { "if": { "properties": { "type": { "const": "notation" } } }, "then": { "anyOf": [{ "required": ["input"] }, { "required": ["moveRef"] }] } },
+        { "if": { "properties": { "type": { "const": "framedata" } } }, "then": { "anyOf": [{ "required": ["move"] }, { "required": ["input"] }, { "required": ["moveRef"] }] } },
+        { "if": { "properties": { "type": { "const": "clip" } } }, "then": { "anyOf": [{ "required": ["moveRef"] }, { "required": ["src"] }] } },
         { "if": { "properties": { "type": { "const": "title" } } }, "then": { "required": ["text"], "properties": { "variant": { "enum": ["chapter", "lowerthird", "banner"] } } } },
-        { "if": { "properties": { "type": { "const": "highlight" } } }, "then": { "required": ["rect"] } }
+        { "if": { "properties": { "type": { "const": "highlight" } } }, "then": { "required": ["rect"] } },
+        { "if": { "properties": { "type": { "const": "counter" } } }, "then": { "required": ["steps"] }, "else": { "required": ["start"] } }
       ]
     }
   }

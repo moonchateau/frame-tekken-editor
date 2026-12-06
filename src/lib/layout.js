@@ -82,14 +82,24 @@ const overlapsTime = (a, b) => a.start < b.end - 0.05 && a.end > b.start + 0.05;
  * Fixed items (highlights) are placed first, so every card avoids a highlight that is on screen at the same time:
  * the highlight marks what the narrator is talking about.
  * Cards that overlap in time with the same screen area are stacked (top/mid anchors downward,
- * bottom anchors upward). Returns { placed: [{...item, x, y}], warnings: [] }.
+ * bottom anchors upward).
+ * Items with `attach: <id>` (a move clip under its framedata card) go right against that card: `position` below
+ * (default), above or beside, then the other two; if none fits they are placed like any card.
+ * Returns { placed: [{...item, x, y}], warnings: [] }.
  */
 export function placeAll(items, W, H, L, timed = []) {
   const Z = zonesPx(L, W, H);
   const gap = (L.gap ?? 0.012) * H;
   const placed = [];
   const warnings = [];
-  const sorted = items.slice().sort((a, b) => a.start - b.start);
+  const sorted0 = items.slice().sort((a, b) => a.start - b.start);
+  // attached items right after their card, so nothing else takes the slot next to it
+  const sorted = sorted0.filter((it) => !it.attach || !sorted0.some((p) => p.id === it.attach));
+  for (const it of sorted0) {
+    if (!it.attach) continue;
+    const k = sorted.findIndex((p) => p.id === it.attach);
+    if (k >= 0) sorted.splice(k + 1 + sorted.slice(k + 1).filter((p) => p.attach === it.attach).length, 0, it);
+  }
   for (const it of sorted) {
     if (it.fixed) placed.push({ ...it, x: Math.round(it.fixed.x), y: Math.round(it.fixed.y) });
   }
@@ -116,7 +126,26 @@ export function placeAll(items, W, H, L, timed = []) {
       }
       return null;
     };
-    let chosen = search(base, it.anchor);
+    let chosen = null;
+    const parent = it.attach ? placed.find((p) => p.id === it.attach) : null;
+    if (parent) {
+      const right = parent.x + parent.w / 2 > W / 2;
+      const ax = right ? parent.x + parent.w - it.w : parent.x; // aligned to the card's outer edge
+      const slots = {
+        below: { x: ax, y: parent.y + parent.h + gap },
+        above: { x: ax, y: parent.y - gap - it.h },
+        beside: { x: right ? parent.x - gap - it.w : parent.x + parent.w + gap, y: parent.y },
+      };
+      const order = [it.position || 'below', 'below', 'above', 'beside'].filter((v, i, a) => slots[v] && a.indexOf(v) === i);
+      for (const k of order) {
+        const cand = { ...slots[k], w: it.w, h: it.h };
+        if (cand.x < 0 || cand.y < 0 || cand.x + cand.w > W || cand.y + cand.h > H) continue;
+        if (forbidden.some((z) => intersects(cand, z))) continue;
+        if (concurrent.some((p) => p.id !== parent.id && intersects(cand, p, gap * 0.5))) continue;
+        chosen = cand; break;
+      }
+    }
+    if (!chosen) chosen = search(base, it.anchor);
     // side blocked (e.g. a protect zone or highlight around the character): try the other side of the frame
     if (!chosen && typeof it.anchor === 'string') {
       for (const alt of MIRROR[it.anchor] || []) {
@@ -129,7 +158,8 @@ export function placeAll(items, W, H, L, timed = []) {
       const hitsZone = forbidden.find((z) => intersects({ ...chosen, w: it.w, h: it.h }, z));
       const hitsCard = concurrent.find((p) => intersects({ ...chosen, w: it.w, h: it.h }, p));
       if (hitsZone) warnings.push({ id: it.id, code: 'zone-overlap', msg: `${it.id} overlaps the ${hitsZone.name} area at anchor ${JSON.stringify(it.anchor)} (card ${Math.round(it.w)}x${Math.round(it.h)}px). Shorten text, set a smaller "width", or move it.` });
-      if (hitsCard) warnings.push({ id: it.id, code: 'card-overlap', msg: hitsCard.ov?.type === 'highlight'
+      if (hitsCard && it.attach) warnings.push({ id: it.id, code: 'card-overlap', msg: `the clip of ${it.attach} has no room next to its card (below, above or beside) and overlaps ${hitsCard.id}. Set "clip": { "position": ... } or a smaller "width", move or shorten the other cards, or drop the clip.` });
+      else if (hitsCard) warnings.push({ id: it.id, code: 'card-overlap', msg: hitsCard.ov?.type === 'highlight'
         ? `${it.id} covers highlight ${hitsCard.id} (what the narrator is talking about). Change anchor, width or timing.`
         : `${it.id} overlaps ${hitsCard.id} on screen while both are visible. Change anchor or timing.` });
     }

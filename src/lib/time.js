@@ -35,6 +35,14 @@ export function fmtShort(sec) {
   return h ? `${h}:${pad(m)}:${ss}` : `${m}:${ss}`;
 }
 
+/** 1:05.25 — two decimals (or `d`), for frame-level timing (hits, counters, dense sheets) */
+export function fmtPrecise(sec, d = 2) {
+  sec = Math.max(0, sec);
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  const ss = s.toFixed(d).padStart(d + 3, '0');
+  return h ? `${h}:${pad(m)}:${ss}` : `${m}:${ss}`;
+}
+
 /** YouTube chapter style: 1:05 / 1:01:05 */
 export function fmtChapter(sec) {
   sec = Math.floor(Math.max(0, sec));
@@ -45,8 +53,16 @@ export function fmtChapter(sec) {
 /** 00:01:05,200 (SRT) */
 export function fmtSrt(sec) { return fmtTime(sec).replace('.', ','); }
 
-/** Resolve start/end of an overlay (end or duration). */
+/** Resolve start/end of an overlay (end or duration; counters: from their steps). */
 export function overlaySpan(ov) {
+  if (ov.type === 'counter' && Array.isArray(ov.steps)) {
+    // counter: from its first step (or start) to end (or last step + hold, default 1 s)
+    const ats = ov.steps.map((s, i) => parseTime(s.at, `steps[${i}].at of ${ov.id}`));
+    if (!ats.length) throw new Error(`${ov.id}: counter needs at least one step`);
+    const start = ov.start !== undefined ? parseTime(ov.start, `start of ${ov.id}`) : Math.min(...ats);
+    const end = ov.end !== undefined ? parseTime(ov.end, `end of ${ov.id}`) : Math.max(...ats) + (ov.hold ?? 1.0);
+    return { start, end };
+  }
   const start = parseTime(ov.start, `start of ${ov.id}`);
   let end;
   if (ov.end !== undefined) end = parseTime(ov.end, `end of ${ov.id}`);

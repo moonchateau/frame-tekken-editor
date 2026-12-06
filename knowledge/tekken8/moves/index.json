@@ -1,0 +1,459 @@
+{
+  "source": {
+    "name": "TekkenDocs",
+    "url": "https://tekkendocs.com",
+    "credit": "Frame data: tekkendocs.com and rbnorway.org (from wavu.wiki)"
+  },
+  "syncedAt": "2026-12-06T09:11:51.541Z",
+  "characters": [
+    {
+      "id": "alisa",
+      "displayName": "Alisa",
+      "wavuName": "Alisa",
+      "aliasList": [
+        "ali",
+        "als"
+      ],
+      "moves": 188,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "anna",
+      "displayName": "Anna",
+      "wavuName": "Anna",
+      "aliasList": [
+        "ana",
+        "an"
+      ],
+      "moves": 165,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "armor-king",
+      "displayName": "Armor King",
+      "wavuName": "Armor King",
+      "aliasList": [
+        "ak"
+      ],
+      "moves": 173,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "asuka",
+      "displayName": "Asuka",
+      "wavuName": "Asuka",
+      "aliasList": [
+        "oscar",
+        "oskar",
+        "aska"
+      ],
+      "moves": 146,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "azucena",
+      "displayName": "Azucena",
+      "wavuName": "Azucena",
+      "aliasList": [
+        "azu"
+      ],
+      "moves": 149,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "bob",
+      "displayName": "Bob",
+      "wavuName": "Bob",
+      "aliasList": [
+        "slim"
+      ],
+      "moves": 161,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "bryan",
+      "displayName": "Bryan",
+      "wavuName": "Bryan",
+      "aliasList": [
+        "bry",
+        "byron"
+      ],
+      "moves": 168,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "claudio",
+      "displayName": "Claudio",
+      "wavuName": "Claudio",
+      "aliasList": [
+        "cld",
+        "cla",
+        "claud"
+      ],
+      "moves": 99,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "clive",
+      "displayName": "Clive",
+      "wavuName": "Clive",
+      "aliasList": [
+        "cli",
+        "clv"
+      ],
+      "moves": 122,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "devil-jin",
+      "displayName": "Devil Jin",
+      "wavuName": "Devil Jin",
+      "aliasList": [
+        "dvj",
+        "dj",
+        "deviljin",
+        "djin"
+      ],
+      "moves": 141,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "dragunov",
+      "displayName": "Dragunov",
+      "wavuName": "Dragunov",
+      "aliasList": [
+        "dra",
+        "drag",
+        "dragu",
+        "sergei"
+      ],
+      "moves": 141,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "eddy",
+      "displayName": "Eddy",
+      "wavuName": "Eddy",
+      "aliasList": [
+        "ed",
+        "capo"
+      ],
+      "moves": 152,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "fahkumram",
+      "displayName": "Fahkumram",
+      "wavuName": "Fahkumram",
+      "aliasList": [
+        "fahk",
+        "fak",
+        "fah"
+      ],
+      "moves": 150,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "feng",
+      "displayName": "Feng",
+      "wavuName": "Feng",
+      "aliasList": [
+        "fen"
+      ],
+      "moves": 149,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "hwoarang",
+      "displayName": "Hwoarang",
+      "wavuName": "Hwoarang",
+      "aliasList": [
+        "hwo"
+      ],
+      "moves": 209,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "heihachi",
+      "displayName": "Heihachi",
+      "wavuName": "Heihachi",
+      "aliasList": [
+        "hei",
+        "hachi"
+      ],
+      "moves": 145,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "jack-8",
+      "displayName": "Jack-8",
+      "wavuName": "Jack-8",
+      "aliasList": [
+        "jack",
+        "j8",
+        "jack8"
+      ],
+      "moves": 199,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "jin",
+      "displayName": "Jin",
+      "wavuName": "Jin",
+      "aliasList": [
+        "jim"
+      ],
+      "moves": 128,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "jun",
+      "displayName": "Jun",
+      "wavuName": "Jun",
+      "aliasList": [],
+      "moves": 149,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "kazuya",
+      "displayName": "Kazuya",
+      "wavuName": "Kazuya",
+      "aliasList": [
+        "kaz",
+        "masku"
+      ],
+      "moves": 135,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "king",
+      "displayName": "King",
+      "wavuName": "King",
+      "aliasList": [],
+      "moves": 215,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "kuma",
+      "displayName": "Kuma",
+      "wavuName": "Kuma",
+      "aliasList": [
+        "bear"
+      ],
+      "moves": 142,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "kunimitsu",
+      "displayName": "Kunimitsu",
+      "wavuName": "Kunimitsu",
+      "aliasList": [
+        "kuni"
+      ],
+      "moves": 167,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "lars",
+      "displayName": "Lars",
+      "wavuName": "Lars",
+      "aliasList": [],
+      "moves": 121,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "law",
+      "displayName": "Law",
+      "wavuName": "Law",
+      "aliasList": [
+        "marshall"
+      ],
+      "moves": 162,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "lee",
+      "displayName": "Lee",
+      "wavuName": "Lee",
+      "aliasList": [
+        "violet"
+      ],
+      "moves": 156,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "leo",
+      "displayName": "Leo",
+      "wavuName": "Leo",
+      "aliasList": [],
+      "moves": 142,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "leroy",
+      "displayName": "Leroy",
+      "wavuName": "Leroy",
+      "aliasList": [
+        "ler",
+        "roy"
+      ],
+      "moves": 130,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "lidia",
+      "displayName": "Lidia",
+      "wavuName": "Lidia",
+      "aliasList": [
+        "lid",
+        "pm"
+      ],
+      "moves": 167,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "lili",
+      "displayName": "Lili",
+      "wavuName": "Lili",
+      "aliasList": [
+        "lil",
+        "riri"
+      ],
+      "moves": 148,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "miary-zo",
+      "displayName": "Miary Zo",
+      "wavuName": "Miary Zo",
+      "aliasList": [
+        "miary",
+        "zo",
+        "mz"
+      ],
+      "moves": 122,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "nina",
+      "displayName": "Nina",
+      "wavuName": "Nina",
+      "aliasList": [],
+      "moves": 191,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "panda",
+      "displayName": "Panda",
+      "wavuName": "Panda",
+      "aliasList": [
+        "pan"
+      ],
+      "moves": 132,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "paul",
+      "displayName": "Paul",
+      "wavuName": "Paul",
+      "aliasList": [],
+      "moves": 143,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "raven",
+      "displayName": "Raven",
+      "wavuName": "Raven",
+      "aliasList": [
+        "maven",
+        "masterraven",
+        "mrv"
+      ],
+      "moves": 177,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "reina",
+      "displayName": "Reina",
+      "wavuName": "Reina",
+      "aliasList": [
+        "rei"
+      ],
+      "moves": 150,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "roger-jr",
+      "displayName": "Roger Jr.",
+      "wavuName": "Roger Jr.",
+      "aliasList": [
+        "roger",
+        "kangaroo"
+      ],
+      "moves": 131,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "shaheen",
+      "displayName": "Shaheen",
+      "wavuName": "Shaheen",
+      "aliasList": [
+        "sha",
+        "heen"
+      ],
+      "moves": 90,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "steve",
+      "displayName": "Steve",
+      "wavuName": "Steve",
+      "aliasList": [
+        "stv",
+        "fox"
+      ],
+      "moves": 171,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "victor",
+      "displayName": "Victor",
+      "wavuName": "Victor",
+      "aliasList": [
+        "vic"
+      ],
+      "moves": 122,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "xiaoyu",
+      "displayName": "Xiaoyu",
+      "wavuName": "Xiaoyu",
+      "aliasList": [
+        "ling"
+      ],
+      "moves": 175,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "yoshimitsu",
+      "displayName": "Yoshimitsu",
+      "wavuName": "Yoshimitsu",
+      "aliasList": [
+        "yoshi"
+      ],
+      "moves": 312,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    },
+    {
+      "id": "zafina",
+      "displayName": "Zafina",
+      "wavuName": "Zafina",
+      "aliasList": [
+        "zaf"
+      ],
+      "moves": 146,
+      "fetchedAt": "2026-12-06T09:11:51.541Z"
+    }
+  ]
+}

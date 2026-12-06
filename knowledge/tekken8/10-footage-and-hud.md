@@ -26,6 +26,10 @@ y=1.00 └─────────────────────┴─�
 - **Heat gauge**: thin bar under each health bar. Full = Heat available; draining = Heat active; empty/greyed = used.
 - **Timer**: top center (60 s rounds). **Round win markers** sit near the health bars.
 - **Combo counter / damage** text appears on the attacker's side during combos ("4 HITS", damage numbers).
+- **Practice mode HUD numbers change on the exact frame a hit lands**: "N Hit Combo", "NN Damage (last hit)" and the
+  defender's "HEALTH 135 (14)". That makes them the reference for hit timing (`fe hits`). Notes: the combo counter
+  appears from the 2nd hit; a damage tick can change HEALTH without a new hit (e.g. wall impact); HEALTH refills after
+  the combo ends; wall splats and Tornado spins themselves don't change these numbers.
 - On-screen callouts: "COUNTER", "HEAT", "RAGE", "TORNADO"-style effects, "K.O.", "PERFECT", "GREAT", "TIME".
 - The **facecam** box is at the bottom center. Its exact size differs per creator: confirm it on a frame
   (`fe frame <slug> --at 30 --zones`) and adjust `layout.facecam` in `project.json`.

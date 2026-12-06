@@ -1,0 +1,31 @@
+{
+  "source": {
+    "name": "TekkenDocs",
+    "url": "https://tekkendocs.com",
+    "credit": "Frame data: tekkendocs.com and rbnorway.org (from wavu.wiki)"
+  },
+  "syncedAt": "2026-01-01T00:00:00.000Z",
+  "characters": [
+    {
+      "id": "kazuya",
+      "displayName": "Kazuya",
+      "wavuName": "Kazuya",
+      "aliasList": [
+        "kaz",
+        "masku"
+      ],
+      "moves": 2,
+      "fetchedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "reina",
+      "displayName": "Reina",
+      "wavuName": "Reina",
+      "aliasList": [
+        "rei"
+      ],
+      "moves": 4,
+      "fetchedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ]
+}

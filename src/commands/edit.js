@@ -9,6 +9,7 @@ import { validateProject } from '../lib/validate.js';
 import { fmtShort, fmtChapter, parseTime, overlaySpan } from '../lib/time.js';
 import { renderStills, renderVideo } from '../render/compose.js';
 import { getTerm } from '../lib/glossary.js';
+import { expandCounter } from '../lib/counter.js';
 
 export async function validate(slug, { quiet = false } = {}) {
   const ctx = await loadProject(slug);
@@ -27,7 +28,7 @@ export async function validate(slug, { quiet = false } = {}) {
 /**
  * Composite preview stills.
  *  --at 75.2[,90,1:32]  specific times
- *  --cues               one still per overlay (at 60% of its duration) + a QA grid
+ *  --cues               one still per overlay (at 60% of its duration; counters: one per step) + a QA grid
  */
 export async function still(slug, opts = {}) {
   const ctx = await loadProject(slug);
@@ -36,6 +37,13 @@ export async function still(slug, opts = {}) {
     const ids = opts.ids ? String(opts.ids).split(',') : null;
     for (const ov of ctx.edit?.overlays || []) {
       if (ov.disabled || (ids && !ids.includes(ov.id))) continue;
+      if (ov.type === 'counter') { // one still per step, so every label and box position gets checked
+        for (const st of expandCounter(ov)) {
+          times.push(Math.min(st.start + (st.end - st.start) * 0.5, ctx.media.duration - 0.05));
+          names.push(`cue_${st.id.replace(/[^\w.-]/g, '_')}.png`);
+        }
+        continue;
+      }
       const sp = overlaySpan(ov);
       times.push(Math.min(sp.start + (sp.end - sp.start) * 0.6, ctx.media.duration - 0.05));
       names.push(`cue_${ov.id.replace(/[^\w.-]/g, '_')}.png`);
