@@ -1,0 +1,21 @@
+node_modules/
+.cache/
+work/
+config/toolchain.json
+config/local.json
+
+# creator projects stay local; only the demo project and the projects README are tracked
+projects/*
+!projects/README.md
+!projects/_demo/
+
+# per-project generated/large files
+projects/*/footage/*
+projects/*/work/
+projects/*/output/
+!projects/_demo/footage/
+!projects/_demo/footage/raw_test.mp4
+
+*.log
+.DS_Store
+Thumbs.db

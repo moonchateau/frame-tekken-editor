@@ -1,0 +1,679 @@
+{
+ "engine": "faster-whisper",
+ "model": "small.en",
+ "language": "en",
+ "duration": 42.9028125,
+ "elapsed": 21.4,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 14.27,
+   "text": "Welcome back. Today we are looking at Jin vs Kazuya in Ranked. First, notice how Jin uses Heat Burst to break the pressure. Heat Burst is 2 plus 3, and it absorbs attacks like a Power Crush.",
+   "words": [
+    {
+     "w": "Welcome",
+     "start": 0.0,
+     "end": 0.46,
+     "p": 0.837
+    },
+    {
+     "w": "back.",
+     "start": 0.46,
+     "end": 0.92,
+     "p": 0.635
+    },
+    {
+     "w": "Today",
+     "start": 1.9,
+     "end": 2.04,
+     "p": 0.979
+    },
+    {
+     "w": "we",
+     "start": 2.04,
+     "end": 2.22,
+     "p": 0.978
+    },
+    {
+     "w": "are",
+     "start": 2.22,
+     "end": 2.42,
+     "p": 0.98
+    },
+    {
+     "w": "looking",
+     "start": 2.42,
+     "end": 2.62,
+     "p": 0.996
+    },
+    {
+     "w": "at",
+     "start": 2.62,
+     "end": 2.92,
+     "p": 0.997
+    },
+    {
+     "w": "Jin",
+     "start": 2.92,
+     "end": 3.06,
+     "p": 0.839
+    },
+    {
+     "w": "vs",
+     "start": 3.06,
+     "end": 3.46,
+     "p": 0.546
+    },
+    {
+     "w": "Kazuya",
+     "start": 3.46,
+     "end": 4.04,
+     "p": 0.711
+    },
+    {
+     "w": "in",
+     "start": 4.04,
+     "end": 4.24,
+     "p": 0.991
+    },
+    {
+     "w": "Ranked.",
+     "start": 4.24,
+     "end": 4.52,
+     "p": 0.82
+    },
+    {
+     "w": "First,",
+     "start": 5.6,
+     "end": 5.92,
+     "p": 0.967
+    },
+    {
+     "w": "notice",
+     "start": 6.54,
+     "end": 6.74,
+     "p": 0.973
+    },
+    {
+     "w": "how",
+     "start": 6.74,
+     "end": 7.08,
+     "p": 0.999
+    },
+    {
+     "w": "Jin",
+     "start": 7.08,
+     "end": 7.28,
+     "p": 0.991
+    },
+    {
+     "w": "uses",
+     "start": 7.28,
+     "end": 7.64,
+     "p": 0.994
+    },
+    {
+     "w": "Heat",
+     "start": 7.64,
+     "end": 7.9,
+     "p": 0.725
+    },
+    {
+     "w": "Burst",
+     "start": 7.9,
+     "end": 8.1,
+     "p": 0.837
+    },
+    {
+     "w": "to",
+     "start": 8.1,
+     "end": 8.36,
+     "p": 0.996
+    },
+    {
+     "w": "break",
+     "start": 8.36,
+     "end": 8.56,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 8.56,
+     "end": 8.78,
+     "p": 0.999
+    },
+    {
+     "w": "pressure.",
+     "start": 8.78,
+     "end": 9.1,
+     "p": 0.902
+    },
+    {
+     "w": "Heat",
+     "start": 10.15,
+     "end": 10.25,
+     "p": 0.986
+    },
+    {
+     "w": "Burst",
+     "start": 10.25,
+     "end": 10.51,
+     "p": 0.735
+    },
+    {
+     "w": "is",
+     "start": 10.51,
+     "end": 10.71,
+     "p": 0.998
+    },
+    {
+     "w": "2",
+     "start": 10.71,
+     "end": 10.99,
+     "p": 0.981
+    },
+    {
+     "w": "plus",
+     "start": 10.99,
+     "end": 11.19,
+     "p": 0.098
+    },
+    {
+     "w": "3,",
+     "start": 11.19,
+     "end": 11.61,
+     "p": 0.99
+    },
+    {
+     "w": "and",
+     "start": 12.01,
+     "end": 12.23,
+     "p": 0.997
+    },
+    {
+     "w": "it",
+     "start": 12.23,
+     "end": 12.37,
+     "p": 0.997
+    },
+    {
+     "w": "absorbs",
+     "start": 12.37,
+     "end": 12.71,
+     "p": 0.992
+    },
+    {
+     "w": "attacks",
+     "start": 12.71,
+     "end": 13.17,
+     "p": 0.971
+    },
+    {
+     "w": "like",
+     "start": 13.17,
+     "end": 13.51,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 13.51,
+     "end": 13.69,
+     "p": 1.0
+    },
+    {
+     "w": "Power",
+     "start": 13.69,
+     "end": 13.95,
+     "p": 0.16
+    },
+    {
+     "w": "Crush.",
+     "start": 13.95,
+     "end": 14.27,
+     "p": 0.982
+    }
+   ]
+  },
+  {
+   "start": 15.38,
+   "end": 21.98,
+   "text": "Now Kazuya is doing a Wavedash into the Hellsweep. If you block the Hellsweep, it is Launch Punishable.",
+   "words": [
+    {
+     "w": "Now",
+     "start": 15.38,
+     "end": 15.54,
+     "p": 0.997
+    },
+    {
+     "w": "Kazuya",
+     "start": 15.54,
+     "end": 16.02,
+     "p": 0.996
+    },
+    {
+     "w": "is",
+     "start": 16.02,
+     "end": 16.24,
+     "p": 0.999
+    },
+    {
+     "w": "doing",
+     "start": 16.24,
+     "end": 16.48,
+     "p": 0.998
+    },
+    {
+     "w": "a",
+     "start": 16.48,
+     "end": 16.68,
+     "p": 0.998
+    },
+    {
+     "w": "Wavedash",
+     "start": 16.68,
+     "end": 17.16,
+     "p": 0.545
+    },
+    {
+     "w": "into",
+     "start": 17.16,
+     "end": 17.46,
+     "p": 0.992
+    },
+    {
+     "w": "the",
+     "start": 17.46,
+     "end": 17.66,
+     "p": 0.996
+    },
+    {
+     "w": "Hellsweep.",
+     "start": 17.66,
+     "end": 18.22,
+     "p": 0.705
+    },
+    {
+     "w": "If",
+     "start": 19.12,
+     "end": 19.26,
+     "p": 0.992
+    },
+    {
+     "w": "you",
+     "start": 19.26,
+     "end": 19.44,
+     "p": 0.999
+    },
+    {
+     "w": "block",
+     "start": 19.44,
+     "end": 19.68,
+     "p": 0.971
+    },
+    {
+     "w": "the",
+     "start": 19.68,
+     "end": 19.9,
+     "p": 0.999
+    },
+    {
+     "w": "Hellsweep,",
+     "start": 19.9,
+     "end": 20.48,
+     "p": 0.97
+    },
+    {
+     "w": "it",
+     "start": 20.86,
+     "end": 21.04,
+     "p": 0.994
+    },
+    {
+     "w": "is",
+     "start": 21.04,
+     "end": 21.2,
+     "p": 0.999
+    },
+    {
+     "w": "Launch",
+     "start": 21.2,
+     "end": 21.52,
+     "p": 0.701
+    },
+    {
+     "w": "Punishable.",
+     "start": 21.52,
+     "end": 21.98,
+     "p": 0.812
+    }
+   ]
+  },
+  {
+   "start": 22.89,
+   "end": 31.7,
+   "text": "Jin punishes with Down Forward 1 too. Then he goes for a Heat Engager into Heat Dash, and carries Kazuya to the wall for a Wall Splat.",
+   "words": [
+    {
+     "w": "Jin",
+     "start": 22.89,
+     "end": 23.17,
+     "p": 0.047
+    },
+    {
+     "w": "punishes",
+     "start": 23.17,
+     "end": 23.67,
+     "p": 0.973
+    },
+    {
+     "w": "with",
+     "start": 23.67,
+     "end": 23.93,
+     "p": 0.982
+    },
+    {
+     "w": "Down",
+     "start": 23.93,
+     "end": 24.25,
+     "p": 0.11
+    },
+    {
+     "w": "Forward",
+     "start": 24.25,
+     "end": 24.57,
+     "p": 0.48
+    },
+    {
+     "w": "1",
+     "start": 24.57,
+     "end": 24.87,
+     "p": 0.698
+    },
+    {
+     "w": "too.",
+     "start": 24.87,
+     "end": 25.15,
+     "p": 0.719
+    },
+    {
+     "w": "Then",
+     "start": 26.14,
+     "end": 26.26,
+     "p": 0.979
+    },
+    {
+     "w": "he",
+     "start": 26.26,
+     "end": 26.42,
+     "p": 0.998
+    },
+    {
+     "w": "goes",
+     "start": 26.42,
+     "end": 26.62,
+     "p": 1.0
+    },
+    {
+     "w": "for",
+     "start": 26.62,
+     "end": 26.9,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 26.9,
+     "end": 27.02,
+     "p": 0.999
+    },
+    {
+     "w": "Heat",
+     "start": 27.02,
+     "end": 27.16,
+     "p": 0.756
+    },
+    {
+     "w": "Engager",
+     "start": 27.16,
+     "end": 27.64,
+     "p": 0.969
+    },
+    {
+     "w": "into",
+     "start": 27.64,
+     "end": 27.92,
+     "p": 0.983
+    },
+    {
+     "w": "Heat",
+     "start": 27.92,
+     "end": 28.2,
+     "p": 0.964
+    },
+    {
+     "w": "Dash,",
+     "start": 28.2,
+     "end": 28.52,
+     "p": 0.897
+    },
+    {
+     "w": "and",
+     "start": 28.98,
+     "end": 29.24,
+     "p": 0.995
+    },
+    {
+     "w": "carries",
+     "start": 29.24,
+     "end": 29.64,
+     "p": 0.998
+    },
+    {
+     "w": "Kazuya",
+     "start": 29.64,
+     "end": 30.12,
+     "p": 0.666
+    },
+    {
+     "w": "to",
+     "start": 30.12,
+     "end": 30.32,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 30.32,
+     "end": 30.46,
+     "p": 0.996
+    },
+    {
+     "w": "wall",
+     "start": 30.46,
+     "end": 30.66,
+     "p": 0.965
+    },
+    {
+     "w": "for",
+     "start": 30.66,
+     "end": 30.88,
+     "p": 0.999
+    },
+    {
+     "w": "a",
+     "start": 30.88,
+     "end": 31.04,
+     "p": 0.999
+    },
+    {
+     "w": "Wall",
+     "start": 31.04,
+     "end": 31.24,
+     "p": 0.516
+    },
+    {
+     "w": "Splat.",
+     "start": 31.24,
+     "end": 31.7,
+     "p": 0.963
+    }
+   ]
+  },
+  {
+   "start": 32.79,
+   "end": 42.08,
+   "text": "Finally, watch the Korean Backdash here, he makes Kazuya whiff and gets a whiff punish. That electric was minus 12 on block, by the way.",
+   "words": [
+    {
+     "w": "Finally,",
+     "start": 32.79,
+     "end": 33.11,
+     "p": 0.993
+    },
+    {
+     "w": "watch",
+     "start": 33.67,
+     "end": 33.85,
+     "p": 0.979
+    },
+    {
+     "w": "the",
+     "start": 33.85,
+     "end": 34.05,
+     "p": 0.997
+    },
+    {
+     "w": "Korean",
+     "start": 34.05,
+     "end": 34.35,
+     "p": 0.975
+    },
+    {
+     "w": "Backdash",
+     "start": 34.35,
+     "end": 34.89,
+     "p": 0.669
+    },
+    {
+     "w": "here,",
+     "start": 34.89,
+     "end": 35.25,
+     "p": 0.993
+    },
+    {
+     "w": "he",
+     "start": 35.71,
+     "end": 35.89,
+     "p": 0.986
+    },
+    {
+     "w": "makes",
+     "start": 35.89,
+     "end": 36.11,
+     "p": 0.998
+    },
+    {
+     "w": "Kazuya",
+     "start": 36.11,
+     "end": 36.65,
+     "p": 0.996
+    },
+    {
+     "w": "whiff",
+     "start": 36.65,
+     "end": 36.81,
+     "p": 0.757
+    },
+    {
+     "w": "and",
+     "start": 36.81,
+     "end": 37.05,
+     "p": 0.99
+    },
+    {
+     "w": "gets",
+     "start": 37.05,
+     "end": 37.23,
+     "p": 0.992
+    },
+    {
+     "w": "a",
+     "start": 37.23,
+     "end": 37.41,
+     "p": 0.998
+    },
+    {
+     "w": "whiff",
+     "start": 37.41,
+     "end": 37.57,
+     "p": 0.909
+    },
+    {
+     "w": "punish.",
+     "start": 37.57,
+     "end": 37.91,
+     "p": 0.98
+    },
+    {
+     "w": "That",
+     "start": 38.98,
+     "end": 39.14,
+     "p": 0.977
+    },
+    {
+     "w": "electric",
+     "start": 39.14,
+     "end": 39.58,
+     "p": 0.653
+    },
+    {
+     "w": "was",
+     "start": 39.58,
+     "end": 39.82,
+     "p": 0.999
+    },
+    {
+     "w": "minus",
+     "start": 39.82,
+     "end": 40.12,
+     "p": 0.427
+    },
+    {
+     "w": "12",
+     "start": 40.12,
+     "end": 40.5,
+     "p": 0.92
+    },
+    {
+     "w": "on",
+     "start": 40.5,
+     "end": 40.76,
+     "p": 0.929
+    },
+    {
+     "w": "block,",
+     "start": 40.76,
+     "end": 41.04,
+     "p": 0.754
+    },
+    {
+     "w": "by",
+     "start": 41.58,
+     "end": 41.74,
+     "p": 0.892
+    },
+    {
+     "w": "the",
+     "start": 41.74,
+     "end": 41.86,
+     "p": 0.999
+    },
+    {
+     "w": "way.",
+     "start": 41.86,
+     "end": 42.08,
+     "p": 0.999
+    }
+   ]
+  }
+ ]
+}

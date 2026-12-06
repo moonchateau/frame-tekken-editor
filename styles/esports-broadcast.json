@@ -1,0 +1,46 @@
+{
+  "label": "Esports Broadcast",
+  "description": "Clean light panels with a deep navy title strip and slanted edges, like a tournament broadcast package. Very readable over busy stages.",
+  "bestFor": "Tournament VOD reviews, match analysis, sponsor-friendly content.",
+  "fonts": {
+    "heading": { "family": ["Barlow Condensed", "Bahnschrift", "Segoe UI"], "weight": 700 },
+    "title": { "family": ["Barlow Condensed", "Bahnschrift"], "weight": 700 },
+    "body": { "family": ["Inter", "Barlow", "Segoe UI"], "weight": 500 },
+    "bodyBold": { "family": ["Inter", "Barlow", "Segoe UI"], "weight": 700 },
+    "label": { "family": ["Barlow Condensed", "Bahnschrift"], "weight": 700 },
+    "mono": { "family": ["Barlow Condensed", "Bahnschrift"], "weight": 700 }
+  },
+  "text": { "headingTransform": "uppercase" },
+  "sizes": { "heading": 42, "body": 25, "title": 76 },
+  "card": {
+    "shape": "slant",
+    "cut": 20,
+    "padding": [18, 34],
+    "background": "rgba(246,247,250,0.96)",
+    "border": null,
+    "shadow": { "blur": 18, "color": "rgba(0,0,0,0.45)", "x": 0, "y": 6 },
+    "accentBar": { "side": "top", "width": 6, "color": "accent" },
+    "accentFromCategory": true
+  },
+  "chip": { "radius": 3 },
+  "colors": {
+    "text": "#1C2333", "heading": "#0B1F4B", "muted": "#5B6478", "accent": "#1E5EFF", "highlight": "#D6336C",
+    "chipText": "#FFFFFF", "positive": "#0CA678", "neutral": "#495057", "warn": "#E67700", "negative": "#E03131"
+  },
+  "categories": { "heat": "#E8590C", "rage": "#C92A2A", "offense": "#E67700", "defense": "#1E5EFF", "movement": "#0CA678", "frame-data": "#2B8A3E", "notation": "#7048E8", "system": "#495057", "combo": "#D9480F", "community": "#9C36B5", "stage": "#C2255C", "character": "#C2255C", "modes": "#1098AD", "ranked": "#9C36B5", "throw": "#087F5B" },
+  "levelColors": { "h": "#F59F00", "m": "#E03131", "l": "#1971C2", "sm": "#7048E8", "t": "#0CA678" },
+  "notation": {
+    "dirBg": "#0B1F4B", "dirRing": "#0B1F4B", "dirFg": "#FFFFFF",
+    "heldBg": "#D6336C", "heldRing": "#D6336C", "heldFg": "#FFFFFF",
+    "btnBg": "#0B1F4B", "btnRing": "#0B1F4B", "btnDotOn": "#FFD43B", "btnDotOff": "rgba(255,255,255,0.25)",
+    "sepColor": "#D6336C", "plusColor": "#0B1F4B", "opColor": "#D6336C", "chipBg": "#0B1F4B", "chipFg": "#FFFFFF"
+  },
+  "grid": { "cellBg": "rgba(11,31,75,0.07)", "radius": 3 },
+  "title": {
+    "chapter": { "style": { "card": { "background": "rgba(11,31,75,0.95)", "accentBar": { "side": "bottom", "width": 8 } }, "colors": { "heading": "#FFFFFF", "muted": "#C5D0E6", "text": "#FFFFFF" } } },
+    "lowerthird": { "style": { "card": { "background": "rgba(11,31,75,0.95)", "accentBar": { "side": "left", "width": 10 } }, "colors": { "heading": "#FFFFFF", "muted": "#C5D0E6", "text": "#FFFFFF" } } },
+    "banner": { "style": { "card": { "background": "rgba(11,31,75,0.95)" }, "colors": { "heading": "#FFFFFF", "muted": "#C5D0E6" } } }
+  },
+  "highlight": { "color": "#FFD43B" },
+  "animation": { "default": "slide", "in": 0.24 }
+}

@@ -1,0 +1,3143 @@
+{
+  "version": 1,
+  "game": "TEKKEN 8 (Bandai Namco, 2024)",
+  "updated": "2026-12-05",
+  "_comment": "Machine-readable glossary. 'i18n.id.short' is the on-screen card text in Bahasa Indonesia (keep <= ~130 chars, Tekken terms in English). 'short' is the English version and 'long' is English context for the agent. 'aliases' are matched against the transcript (lowercase, include common speech-to-text spellings). autoDraft:false = too common in normal speech to auto-create a card; still listed by `fe scan`. asrHint:true = added to the speech-recognition vocabulary prompt. Inputs assume the character faces right and the default (Arcade) control scheme.",
+  "categories": {
+    "heat": {
+      "label": "Heat System",
+      "i18n": {
+        "id": {
+          "label": "Heat System"
+        }
+      }
+    },
+    "rage": {
+      "label": "Rage",
+      "i18n": {
+        "id": {
+          "label": "Rage"
+        }
+      }
+    },
+    "offense": {
+      "label": "Offense",
+      "i18n": {
+        "id": {
+          "label": "Menyerang"
+        }
+      }
+    },
+    "defense": {
+      "label": "Defense",
+      "i18n": {
+        "id": {
+          "label": "Bertahan"
+        }
+      }
+    },
+    "movement": {
+      "label": "Movement",
+      "i18n": {
+        "id": {
+          "label": "Pergerakan"
+        }
+      }
+    },
+    "frame-data": {
+      "label": "Frame Data",
+      "i18n": {
+        "id": {
+          "label": "Frame Data"
+        }
+      }
+    },
+    "notation": {
+      "label": "Notation",
+      "i18n": {
+        "id": {
+          "label": "Notasi"
+        }
+      }
+    },
+    "combo": {
+      "label": "Combos",
+      "i18n": {
+        "id": {
+          "label": "Combo"
+        }
+      }
+    },
+    "stage": {
+      "label": "Stage",
+      "i18n": {
+        "id": {
+          "label": "Stage"
+        }
+      }
+    },
+    "throw": {
+      "label": "Throws",
+      "i18n": {
+        "id": {
+          "label": "Throw"
+        }
+      }
+    },
+    "system": {
+      "label": "Game System",
+      "i18n": {
+        "id": {
+          "label": "Sistem Game"
+        }
+      }
+    },
+    "community": {
+      "label": "Community Term",
+      "i18n": {
+        "id": {
+          "label": "Istilah Komunitas"
+        }
+      }
+    },
+    "modes": {
+      "label": "Game Mode",
+      "i18n": {
+        "id": {
+          "label": "Mode Game"
+        }
+      }
+    },
+    "ranked": {
+      "label": "Ranked",
+      "i18n": {
+        "id": {
+          "label": "Ranked"
+        }
+      }
+    }
+  },
+  "terms": [
+    {
+      "id": "heat",
+      "term": "Heat",
+      "category": "heat",
+      "aliases": [
+        "heat system",
+        "heat mode",
+        "heat state",
+        "in heat"
+      ],
+      "short": "A once-per-round powered-up state: stronger moves, chip damage on block, and access to Heat Dash and Heat Smash.",
+      "i18n": {
+        "id": {
+          "short": "Mode power-up sekali per ronde: serangan lebih kuat, chip damage saat diblok, dan bisa pakai Heat Dash & Heat Smash."
+        }
+      },
+      "long": "Tekken 8's signature mechanic. Every round each player has one Heat activation (the Heat gauge under the health bar). Heat is entered with Heat Burst or by landing/getting blocked with a Heat Engager move. While in Heat the gauge drains; attacks deal chip damage on block, many characters gain enhanced moves or properties, and the player can spend the remaining Heat on a Heat Dash or Heat Smash. Heat ends when the gauge is empty or is spent.",
+      "related": [
+        "heat-burst",
+        "heat-engager",
+        "heat-dash",
+        "heat-smash",
+        "heat-gauge",
+        "chip-damage"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "heat-gauge",
+      "term": "Heat Gauge",
+      "category": "heat",
+      "aliases": [
+        "heat bar",
+        "heat meter",
+        "heat timer",
+        "bar heat",
+        "heat bar nya"
+      ],
+      "short": "The bar under each health bar. Full = Heat available this round; while active it drains until Heat ends.",
+      "i18n": {
+        "id": {
+          "short": "Bar di bawah health bar. Penuh = Heat siap dipakai ronde ini; saat aktif, bar berkurang sampai Heat habis."
+        }
+      },
+      "long": "Shows whether Heat is still available this round and, while active, how much Heat time remains. It refills at the start of every round. Some moves and actions affect how fast it drains (patch-dependent).",
+      "related": [
+        "heat",
+        "heat-burst"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "heat-burst",
+      "term": "Heat Burst",
+      "category": "heat",
+      "aliases": [
+        "heat bursts",
+        "heat burst activation",
+        "heat burster"
+      ],
+      "input": "2+3",
+      "short": "Universal Heat activation (2+3). Absorbs attacks like a Power Crush, pushes the opponent back and puts you in Heat.",
+      "i18n": {
+        "id": {
+          "short": "Aktivasi Heat universal (2+3). Menyerap serangan seperti Power Crush, mendorong lawan, lalu kamu masuk Heat."
+        }
+      },
+      "long": "The universal way to enter Heat: 2+3 (or the dedicated Heat button). It has armor that absorbs high and mid attacks, causes a brief cinematic freeze and leaves the user at advantage. It is often used mid-combo as a combo extender, or defensively to break opponent pressure. Only available if Heat has not been used yet this round.",
+      "related": [
+        "heat",
+        "heat-engager",
+        "power-crush"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "heat-engager",
+      "term": "Heat Engager",
+      "category": "heat",
+      "aliases": [
+        "heat engagers",
+        "heat engage",
+        "heat engager move",
+        "engager"
+      ],
+      "short": "Character-specific moves that activate Heat when they connect, usually followed by a forward Heat Dash.",
+      "i18n": {
+        "id": {
+          "short": "Move khusus tiap karakter yang mengaktifkan Heat saat kena, biasanya langsung lanjut Heat Dash."
+        }
+      },
+      "long": "Each character has several Heat Engager moves (marked in the command list). When one hits (or is blocked, depending on the move) it activates Heat and lets the player immediately Heat Dash forward to continue the combo or keep pressure. Heat Engager rewards were adjusted several times in patches (e.g. v2.00.02 reduced their advantage).",
+      "related": [
+        "heat",
+        "heat-dash",
+        "heat-burst"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "heat-dash",
+      "term": "Heat Dash",
+      "category": "heat",
+      "aliases": [
+        "heat dashes",
+        "heat dashing"
+      ],
+      "short": "A fast forward dash that spends your remaining Heat. Extends combos on hit, keeps you at advantage on block.",
+      "i18n": {
+        "id": {
+          "short": "Dash maju cepat yang memakai sisa Heat. Memperpanjang combo saat kena, tetap untung frame saat diblok."
+        }
+      },
+      "long": "Consumes the remaining Heat gauge for a quick forward rush. After a Heat Engager it continues the combo; it can also be used on block to keep your turn. Its damage and combo scaling were reduced in Season 2/3 patches.",
+      "related": [
+        "heat",
+        "heat-engager",
+        "heat-smash"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "heat-smash",
+      "term": "Heat Smash",
+      "category": "heat",
+      "aliases": [
+        "heat smashes",
+        "heat smash attack"
+      ],
+      "input": "H.2+3",
+      "short": "A powerful, character-specific attack that spends the remaining Heat (2+3 while in Heat). Deals chip damage on block.",
+      "i18n": {
+        "id": {
+          "short": "Serangan kuat khas tiap karakter yang memakai sisa Heat (2+3 saat Heat). Memberi chip damage saat diblok."
+        }
+      },
+      "long": "A cinematic, high-damage move performed with 2+3 during Heat, consuming the rest of the gauge. Many Heat Smashes have armor or tracking and deal chip damage even when blocked. Since Season 3 (v3.00) Heat Smash no longer causes a wall splat on hit.",
+      "related": [
+        "heat",
+        "heat-dash",
+        "chip-damage"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "chip-damage",
+      "term": "Chip Damage",
+      "category": "heat",
+      "aliases": [
+        "chip",
+        "chipping",
+        "chip damage on block"
+      ],
+      "short": "Small damage taken even while blocking, mainly from attacks during Heat and from Heat Smashes.",
+      "i18n": {
+        "id": {
+          "short": "Damage kecil yang tetap masuk walau sedang block, terutama dari serangan saat Heat dan Heat Smash."
+        }
+      },
+      "long": "In Tekken 8, Heat-powered attacks inflict a small amount of damage through block. This rewards aggression while in Heat. The amount was reduced in Season 2 patches (v2.00.02).",
+      "related": [
+        "heat",
+        "recoverable-health"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "recoverable-health",
+      "term": "Recoverable Health",
+      "category": "system",
+      "aliases": [
+        "recoverable damage",
+        "grey health",
+        "gray health",
+        "white health",
+        "recoverable life",
+        "recovery health",
+        "darah putih",
+        "darah abu abu",
+        "darah abu",
+        "health putih"
+      ],
+      "short": "Part of the damage you take stays recoverable (lighter bar). Win it back by attacking; lose it if you get hit.",
+      "i18n": {
+        "id": {
+          "short": "Sebagian damage bisa dipulihkan (bar lebih terang). Pulihkan dengan menyerang; hilang kalau kamu kena hit."
+        }
+      },
+      "long": "New in Tekken 8. Some damage (notably chip damage and damage taken during power crush armor or from certain hits) is shown as a recoverable segment of the health bar. The player regains it by landing attacks, which pushes defensive players to take their turn. Getting hit removes it.",
+      "related": [
+        "chip-damage",
+        "heat"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "rage",
+      "term": "Rage",
+      "category": "rage",
+      "aliases": [
+        "rage mode",
+        "in rage",
+        "rage state",
+        "darah merah"
+      ],
+      "short": "Triggered at low health (red glow). Unlocks one Rage Art for the rest of the round.",
+      "i18n": {
+        "id": {
+          "short": "Aktif saat health rendah (aura merah). Membuka satu Rage Art untuk sisa ronde."
+        }
+      },
+      "long": "When a character's health falls low, they enter Rage (the character and health bar glow red). Rage stays until the round ends or it is spent on a Rage Art. Tekken 8 removed Tekken 7's Rage Drive; Rage is spent only on Rage Art.",
+      "related": [
+        "rage-art"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "rage-art",
+      "term": "Rage Art",
+      "category": "rage",
+      "aliases": [
+        "rage arts",
+        "rage art super",
+        "rageart"
+      ],
+      "input": "df+1+2",
+      "short": "A cinematic super attack usable once while in Rage (df+1+2). Has armor; very punishable if blocked.",
+      "i18n": {
+        "id": {
+          "short": "Super attack sinematik, sekali pakai saat Rage (df+1+2). Punya armor; sangat mudah di-punish kalau diblok."
+        }
+      },
+      "long": "Consumes Rage. Has power-crush style armor during startup, so it is used to interrupt pressure or to finish combos. It is heavily punishable on block. Default input df+1+2 (also mapped to a shortcut button).",
+      "related": [
+        "rage",
+        "power-crush"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "power-crush",
+      "term": "Power Crush",
+      "category": "offense",
+      "aliases": [
+        "power crushes",
+        "armor move",
+        "armored move"
+      ],
+      "short": "A move with armor: it absorbs high and mid hits and keeps going. Lows and throws still beat it.",
+      "i18n": {
+        "id": {
+          "short": "Move dengan armor: menyerap serangan high dan mid lalu tetap jalan. Tetap kalah oleh low dan throw."
+        }
+      },
+      "long": "Power Crush moves (marked in the command list) absorb high and mid attacks during their armor frames; the user still takes damage but the move continues. They lose to lows, throws and being blocked/sidestepped. Used to break pressure and frame traps.",
+      "related": [
+        "heat-burst",
+        "rage-art",
+        "frame-trap"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "homing",
+      "term": "Homing Attack",
+      "category": "offense",
+      "aliases": [
+        "homing",
+        "homing move",
+        "homing moves",
+        "homing attacks"
+      ],
+      "short": "An attack that tracks sidesteps and sidewalks in both directions. Marked in the command list.",
+      "i18n": {
+        "id": {
+          "short": "Serangan yang mengejar sidestep dan sidewalk ke dua arah. Ditandai di command list."
+        }
+      },
+      "long": "Homing moves cannot be sidestepped or sidewalked. They are the standard answer to an opponent who moves laterally a lot, but they are often slow or punishable.",
+      "related": [
+        "sidestep",
+        "tracking"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "tracking",
+      "term": "Tracking",
+      "category": "offense",
+      "aliases": [
+        "tracks",
+        "tracks left",
+        "tracks right",
+        "linear"
+      ],
+      "short": "How well an attack follows a sidestep. 'Linear' moves can be stepped; tracking moves cover one or both sides.",
+      "i18n": {
+        "id": {
+          "short": "Seberapa baik serangan mengikuti sidestep. Move 'linear' bisa di-step; move tracking menutup satu/dua sisi."
+        }
+      },
+      "long": "Every move tracks differently. 'Tracks left/right' means it catches a sidestep to the player's left/right. 'Linear' moves are easy to sidestep. Knowing which side a character's key moves fail to cover is a core intermediate skill.",
+      "related": [
+        "homing",
+        "sidestep",
+        "sidewalk"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "tornado",
+      "term": "Tornado",
+      "category": "combo",
+      "aliases": [
+        "tornado move",
+        "tornado hit",
+        "tornadoes",
+        "tornado property",
+        "t!"
+      ],
+      "short": "A combo extender: hitting an airborne opponent with a Tornado move spins them so the combo can continue. Once per combo.",
+      "i18n": {
+        "id": {
+          "short": "Combo extender: lawan di udara yang kena move Tornado akan berputar agar combo bisa lanjut. Sekali per combo."
+        }
+      },
+      "long": "Tekken 8's version of Tekken 7's Screw (Tailspin). Moves with the Tornado property spin a juggled opponent, giving time to dash and continue, often into a wall carry. Only one Tornado per combo.",
+      "related": [
+        "juggle",
+        "launcher",
+        "combo-scaling",
+        "screw"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "screw",
+      "term": "Screw (Tekken 7)",
+      "category": "combo",
+      "aliases": [
+        "screw",
+        "tailspin",
+        "bound"
+      ],
+      "short": "Tekken 7 combo extenders (Screw/Tailspin, Bound). In Tekken 8 the equivalent is Tornado.",
+      "i18n": {
+        "id": {
+          "short": "Combo extender Tekken 7 (Screw/Tailspin, Bound). Di Tekken 8 penggantinya adalah Tornado."
+        }
+      },
+      "long": "Historical terms commentators still use. Bound (Tekken 6) slammed a juggled opponent into the floor; Screw/Tailspin (Tekken 7) spun them. Tekken 8 uses Tornado.",
+      "related": [
+        "tornado"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "launcher",
+      "term": "Launcher",
+      "category": "combo",
+      "aliases": [
+        "launchers",
+        "launch",
+        "launches",
+        "launching move"
+      ],
+      "short": "A move that knocks the opponent into the air, starting a juggle combo.",
+      "i18n": {
+        "id": {
+          "short": "Move yang melambungkan lawan ke udara untuk memulai juggle combo."
+        }
+      },
+      "long": "Launchers include hopkicks, uppercuts, electrics, counter-hit launchers and certain lows. Most launchers are punishable on block, which defines risk vs reward.",
+      "related": [
+        "juggle",
+        "launch-punish",
+        "hopkick"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "juggle",
+      "term": "Juggle",
+      "category": "combo",
+      "aliases": [
+        "juggles",
+        "juggle combo",
+        "air combo",
+        "aerial combo",
+        "jugel",
+        "jugling"
+      ],
+      "short": "Hitting an airborne opponent repeatedly before they land. Most big damage in Tekken comes from juggles.",
+      "i18n": {
+        "id": {
+          "short": "Memukul lawan berulang kali selagi masih di udara. Damage besar di Tekken kebanyakan datang dari juggle."
+        }
+      },
+      "long": "After a launcher, the opponent can be hit in the air; a juggle typically ends with a Tornado, a wall carry, or a combo ender for okizeme. Damage scaling reduces the damage of each later hit.",
+      "related": [
+        "launcher",
+        "tornado",
+        "combo-scaling",
+        "wall-carry"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "combo-scaling",
+      "term": "Damage Scaling",
+      "category": "combo",
+      "aliases": [
+        "combo scaling",
+        "scaling",
+        "damage scaling",
+        "damage reduction in combos"
+      ],
+      "short": "Later hits in a combo deal reduced damage, so long combos aren't proportionally stronger.",
+      "i18n": {
+        "id": {
+          "short": "Hit berikutnya dalam combo makin kecil damage-nya, jadi combo panjang tidak otomatis jauh lebih sakit."
+        }
+      },
+      "long": "Each hit in a juggle is scaled down. Tekken 8 Season 3 (v3.00) reworked air-combo scaling and aligned Heat Dash with standard scaling.",
+      "related": [
+        "juggle",
+        "heat-dash"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "combo-ender",
+      "term": "Combo Ender",
+      "category": "combo",
+      "aliases": [
+        "ender",
+        "combo enders",
+        "wall ender"
+      ],
+      "short": "The last hit of a combo, chosen for damage, wall carry, or good okizeme afterwards.",
+      "i18n": {
+        "id": {
+          "short": "Hit terakhir combo, dipilih untuk damage, wall carry, atau okizeme yang bagus setelahnya."
+        }
+      },
+      "long": "Players choose enders to maximize damage, carry to the wall, set up a wall/floor break, or leave the opponent in a favorable knockdown for okizeme.",
+      "related": [
+        "juggle",
+        "okizeme",
+        "wall-carry"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "wall-carry",
+      "term": "Wall Carry",
+      "category": "combo",
+      "aliases": [
+        "wall carries",
+        "carry to the wall",
+        "carry them to the wall",
+        "bawa ke tembok",
+        "dorong ke tembok",
+        "carry ke tembok"
+      ],
+      "short": "Combo routes that push the opponent across the stage toward a wall for extra damage.",
+      "i18n": {
+        "id": {
+          "short": "Rute combo yang mendorong lawan melintasi stage ke arah tembok untuk damage tambahan."
+        }
+      },
+      "long": "Since wall hits allow extra combos, many combos are built to carry the opponent to the wall. Tornado moves and dash-heavy routes give the most carry.",
+      "related": [
+        "wall-splat",
+        "tornado",
+        "wall-combo"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "wall-splat",
+      "term": "Wall Splat",
+      "category": "stage",
+      "aliases": [
+        "wall splats",
+        "splat",
+        "splats",
+        "wall splatted",
+        "wallsplat",
+        "nempel tembok",
+        "nempel di tembok",
+        "kena tembok"
+      ],
+      "short": "Hitting the opponent into a wall so they stick to it briefly, allowing a follow-up wall combo.",
+      "i18n": {
+        "id": {
+          "short": "Memukul lawan ke tembok hingga menempel sesaat, membuka kesempatan wall combo."
+        }
+      },
+      "long": "Certain moves splat on wall contact, leaving the opponent stuck and open to a wall combo. Since Season 3, Heat Smash no longer causes a wall splat.",
+      "related": [
+        "wall-combo",
+        "wall-break",
+        "wall-carry"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "wall-combo",
+      "term": "Wall Combo",
+      "category": "combo",
+      "aliases": [
+        "wall combos",
+        "wall combo damage",
+        "wall game"
+      ],
+      "short": "A follow-up combo on an opponent stuck to the wall after a splat.",
+      "i18n": {
+        "id": {
+          "short": "Combo lanjutan saat lawan menempel di tembok setelah wall splat."
+        }
+      },
+      "long": "After a wall splat the attacker gets a few more hits, usually ending with a wall break, a balcony break, or a strong knockdown for okizeme. 'Wall game' means pressure and mixups near a wall.",
+      "related": [
+        "wall-splat",
+        "wall-break"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "wall-break",
+      "term": "Wall Break",
+      "category": "stage",
+      "aliases": [
+        "wall breaks",
+        "break the wall",
+        "breakable wall",
+        "wall broke",
+        "tembok pecah",
+        "pecah tembok",
+        "tembok jebol",
+        "jebol tembok"
+      ],
+      "short": "Some walls shatter when hit hard enough, sending the opponent through into a new area with a follow-up.",
+      "i18n": {
+        "id": {
+          "short": "Beberapa tembok hancur kalau dipukul cukup keras, melempar lawan ke area baru dengan follow-up."
+        }
+      },
+      "long": "Breakable walls (stage-specific) give the attacker extra combo opportunities and move the fight to a new area. Some breaks leave the opponent in a guaranteed follow-up situation.",
+      "related": [
+        "wall-splat",
+        "floor-break",
+        "balcony-break",
+        "stage-transition"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "floor-break",
+      "term": "Floor Break",
+      "category": "stage",
+      "aliases": [
+        "floor breaks",
+        "break the floor",
+        "breakable floor",
+        "lantai pecah",
+        "pecah lantai",
+        "lantai jebol",
+        "jebol lantai"
+      ],
+      "short": "Breakable floor sections collapse under a heavy hit, dropping both fighters to a lower area with a combo extension.",
+      "i18n": {
+        "id": {
+          "short": "Lantai tertentu jebol oleh hit berat, menjatuhkan kedua fighter ke area bawah dengan combo lanjutan."
+        }
+      },
+      "long": "A stage-specific transition. Hitting the opponent into a breakable floor with a qualifying move lets the attacker continue the combo after the fall.",
+      "related": [
+        "wall-break",
+        "balcony-break",
+        "stage-transition"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "balcony-break",
+      "term": "Balcony Break",
+      "category": "stage",
+      "aliases": [
+        "balcony breaks",
+        "balcony",
+        "balkon"
+      ],
+      "short": "Knocking the opponent over a breakable ledge to a lower level, where the combo continues.",
+      "i18n": {
+        "id": {
+          "short": "Melempar lawan melewati tepian yang bisa pecah ke level bawah, lalu combo berlanjut."
+        }
+      },
+      "long": "On stages with balconies, a qualifying hit at the edge sends the opponent down to a lower area; the attacker follows and continues the combo.",
+      "related": [
+        "wall-break",
+        "floor-break"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "stage-transition",
+      "term": "Wall / Floor Blast",
+      "category": "stage",
+      "aliases": [
+        "wall blast",
+        "floor blast",
+        "stage transition",
+        "stage transitions"
+      ],
+      "short": "Big stage transitions (blasting through a wall or floor into a new area) triggered by strong hits on certain stages.",
+      "i18n": {
+        "id": {
+          "short": "Transisi stage besar (menembus tembok atau lantai ke area baru) dari hit kuat di stage tertentu."
+        }
+      },
+      "long": "Tekken 8 adds dramatic stage transitions on certain stages, triggered by powerful attacks such as Heat Smashes or Rage Arts at specific spots. They move the fight to a new area and are mostly cinematic with a combo follow-up.",
+      "related": [
+        "wall-break",
+        "floor-break"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "counter-hit",
+      "term": "Counter Hit",
+      "category": "offense",
+      "aliases": [
+        "counter hits",
+        "counterhit",
+        "ch",
+        "counter-hit",
+        "kena counter"
+      ],
+      "short": "Hitting the opponent while they are starting or recovering from an attack. More damage and advantage; some moves launch.",
+      "i18n": {
+        "id": {
+          "short": "Memukul lawan saat dia memulai atau recovery dari serangan. Damage dan frame lebih besar; beberapa move jadi launch."
+        }
+      },
+      "long": "When an attack lands during the opponent's attack startup or recovery it counts as a Counter Hit (shown on screen). Counter hits deal extra damage and many moves gain special properties (launch, crumple, stun) on CH.",
+      "related": [
+        "frame-trap",
+        "whiff-punish",
+        "frame-advantage"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "punish",
+      "term": "Punish",
+      "category": "frame-data",
+      "aliases": [
+        "punishing",
+        "punished",
+        "punishes",
+        "punisher",
+        "punishers"
+      ],
+      "short": "Hitting the opponent with a guaranteed attack after they use a move that is unsafe on block.",
+      "i18n": {
+        "id": {
+          "short": "Membalas dengan serangan yang pasti kena setelah lawan memakai move yang unsafe saat diblok."
+        }
+      },
+      "long": "If a move leaves its user at -10 or worse on block, the defender can hit back with an attack fast enough to be guaranteed. Knowing punishers (i10 jab, i12, i15 launch) is fundamental.",
+      "related": [
+        "unsafe",
+        "launch-punish",
+        "frame-advantage",
+        "startup"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "guarantee",
+      "term": "Guarantee",
+      "category": "offense",
+      "aliases": [
+        "guaranteed",
+        "guarantees",
+        "guaranteed damage",
+        "guaranteed hit",
+        "garansi",
+        "garanti",
+        "digaransi",
+        "dijamin"
+      ],
+      "short": "A follow-up the opponent cannot block, evade or escape, e.g. after certain knockdowns, spikes or on punish.",
+      "i18n": {
+        "id": {
+          "short": "Serangan lanjutan yang pasti kena: lawan tidak bisa block, menghindar atau kabur. Contoh: setelah spike tertentu atau saat punish."
+        }
+      },
+      "long": "Used for any hit the defender has no answer to: punishes on unsafe moves, follow-ups after knockdowns or heavy spikes where the opponent cannot get up in time, and some okizeme situations. Indonesian players often say \"garansi\" or \"garanti\".",
+      "related": [
+        "punish",
+        "okizeme",
+        "knockdown"
+      ],
+      "asrHint": true,
+      "autoDraft": false
+    },
+    {
+      "id": "launch-punish",
+      "term": "Launch Punish",
+      "category": "frame-data",
+      "aliases": [
+        "launch punishable",
+        "launch punisher",
+        "launch punishment",
+        "launch punishing"
+      ],
+      "short": "Moves around -15 or worse on block can be punished with a launcher for a full combo.",
+      "i18n": {
+        "id": {
+          "short": "Move sekitar -15 atau lebih buruk saat diblok bisa di-punish dengan launcher untuk full combo."
+        }
+      },
+      "long": "Most characters have a standing i15 launcher (often uf+4 hopkick) and crouching while-standing launchers (ws). Getting launch-punished is the biggest risk of using very unsafe moves.",
+      "related": [
+        "punish",
+        "launcher",
+        "hopkick"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "whiff-punish",
+      "term": "Whiff Punish",
+      "category": "offense",
+      "aliases": [
+        "whiff punishing",
+        "whiff punished",
+        "whiff punishes"
+      ],
+      "short": "Hitting the opponent while they recover from an attack that missed.",
+      "i18n": {
+        "id": {
+          "short": "Memukul lawan saat dia recovery dari serangan yang meleset."
+        }
+      },
+      "long": "Requires spacing: stay just outside the opponent's range, make them miss (whiff), then hit them during recovery, often with long-range or counter-hit launchers.",
+      "related": [
+        "whiff",
+        "spacing",
+        "backdash"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "whiff",
+      "term": "Whiff",
+      "category": "community",
+      "aliases": [
+        "whiffs",
+        "whiffed",
+        "whiffing"
+      ],
+      "short": "An attack that misses completely.",
+      "i18n": {
+        "id": {
+          "short": "Serangan yang meleset total."
+        }
+      },
+      "long": "A whiffed move leaves its user vulnerable during recovery (see whiff punish).",
+      "related": [
+        "whiff-punish"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "frame",
+      "term": "Frame",
+      "category": "frame-data",
+      "aliases": [
+        "frames"
+      ],
+      "short": "Tekken runs at 60 frames per second: 1 frame = 1/60 s. Move speed and advantage are measured in frames.",
+      "i18n": {
+        "id": {
+          "short": "Tekken berjalan di 60 frame per detik: 1 frame = 1/60 detik. Kecepatan move dan advantage diukur dalam frame."
+        }
+      },
+      "long": "All frame data (startup, advantage, recovery) uses 60 fps frames.",
+      "related": [
+        "startup",
+        "frame-advantage"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "frame-data",
+      "term": "Frame Data",
+      "category": "frame-data",
+      "aliases": [
+        "framedata",
+        "the frame data"
+      ],
+      "short": "Numbers describing a move: startup, advantage on block/hit/counter hit, hit level. In-game in Practice mode.",
+      "i18n": {
+        "id": {
+          "short": "Angka yang menjelaskan sebuah move: startup, advantage saat block/hit/counter hit, dan hit level. Ada di Practice mode."
+        }
+      },
+      "long": "Frame data tells you how fast a move is (startup, e.g. i13) and who acts first afterwards (e.g. -12 on block). Tekken 8 shows frame data in Practice mode and the command list.",
+      "related": [
+        "startup",
+        "frame-advantage",
+        "plus-on-block",
+        "minus-on-block"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "startup",
+      "term": "Startup",
+      "category": "frame-data",
+      "aliases": [
+        "start up",
+        "startup frames",
+        "i10",
+        "i11",
+        "i12",
+        "i13",
+        "i14",
+        "i15",
+        "i16",
+        "impact frames"
+      ],
+      "short": "How many frames a move takes to hit. Written i10, i13, etc. Lower = faster.",
+      "i18n": {
+        "id": {
+          "short": "Berapa frame yang dibutuhkan move untuk kena. Ditulis i10, i13, dst. Makin kecil = makin cepat."
+        }
+      },
+      "long": "The 'i' stands for impact. Jabs are typically i10; standard punishers i10–i12; most standing launch punishers i15.",
+      "related": [
+        "frame",
+        "punish",
+        "jab"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "frame-advantage",
+      "term": "Frame Advantage",
+      "category": "frame-data",
+      "aliases": [
+        "advantage",
+        "frame disadvantage",
+        "disadvantage",
+        "frame advantage on block",
+        "keuntungan frame",
+        "untung frame"
+      ],
+      "short": "Who recovers first after a move. +4 = you act 4 frames earlier; -12 = the opponent can punish.",
+      "i18n": {
+        "id": {
+          "short": "Siapa yang pulih duluan setelah sebuah move. +4 = kamu gerak 4 frame lebih dulu; -12 = lawan bisa punish."
+        }
+      },
+      "long": "Listed separately for block, hit and counter hit. Plus frames let you keep pressure; minus frames mean it's the opponent's turn; -10 or worse is usually punishable.",
+      "related": [
+        "plus-on-block",
+        "minus-on-block",
+        "punish"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "plus-on-block",
+      "term": "Plus on Block",
+      "category": "frame-data",
+      "aliases": [
+        "plus frames",
+        "plus on block",
+        "plus on hit",
+        "positive frames"
+      ],
+      "short": "The attacker recovers first even though the move was blocked, so they keep their turn.",
+      "i18n": {
+        "id": {
+          "short": "Penyerang pulih lebih dulu walau move-nya diblok, jadi giliran menyerang tetap miliknya."
+        }
+      },
+      "long": "Plus-on-block moves (e.g. +1 to +5) are pressure tools. Heat Dash and some Heat moves are plus on block.",
+      "related": [
+        "frame-advantage",
+        "pressure",
+        "minus-on-block"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "minus-on-block",
+      "term": "Minus on Block",
+      "category": "frame-data",
+      "aliases": [
+        "minus frames",
+        "minus on block",
+        "negative on block"
+      ],
+      "short": "The defender recovers first after blocking. -1 to -9 is safe but gives up the turn; -10 or worse is punishable.",
+      "i18n": {
+        "id": {
+          "short": "Yang block pulih lebih dulu. -1 s/d -9 aman tapi kehilangan giliran; -10 atau lebih buruk bisa di-punish."
+        }
+      },
+      "long": "Being minus means you should usually stop attacking or use evasive/armored options.",
+      "related": [
+        "frame-advantage",
+        "unsafe",
+        "safe"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "safe",
+      "term": "Safe",
+      "category": "frame-data",
+      "aliases": [
+        "safe on block",
+        "it's safe"
+      ],
+      "short": "A move that cannot be punished when blocked (usually -9 or better).",
+      "i18n": {
+        "id": {
+          "short": "Move yang tidak bisa di-punish saat diblok (biasanya -9 atau lebih baik)."
+        }
+      },
+      "long": "Safe moves can be used without risking a guaranteed punish, though they may still give the opponent the turn.",
+      "related": [
+        "unsafe",
+        "minus-on-block"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "unsafe",
+      "term": "Unsafe",
+      "category": "frame-data",
+      "aliases": [
+        "unsafe on block",
+        "punishable",
+        "punishable on block"
+      ],
+      "short": "A move that can be punished when blocked (usually -10 or worse).",
+      "i18n": {
+        "id": {
+          "short": "Move yang bisa di-punish saat diblok (biasanya -10 atau lebih buruk)."
+        }
+      },
+      "long": "Using unsafe moves is a calculated risk; the defender must actually know and execute the punish.",
+      "related": [
+        "safe",
+        "punish",
+        "launch-punish"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "hit-level",
+      "term": "Hit Level",
+      "category": "defense",
+      "aliases": [
+        "hit levels",
+        "hitlevel"
+      ],
+      "short": "Where an attack hits: High (duckable), Mid (block standing), Low (block crouching), or Throw.",
+      "i18n": {
+        "id": {
+          "short": "Posisi kena serangan: High (bisa di-duck), Mid (block berdiri), Low (block jongkok), atau Throw."
+        }
+      },
+      "long": "Standing guard blocks highs and mids; crouching guard blocks lows and ducks highs and most throws but loses to mids. Special mids can also be blocked crouching.",
+      "related": [
+        "high",
+        "mid",
+        "low",
+        "throw"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "high",
+      "term": "High Attack",
+      "category": "defense",
+      "aliases": [
+        "high",
+        "highs",
+        "high attack",
+        "high attacks",
+        "serangan atas"
+      ],
+      "short": "Hits standing opponents; whiffs over crouching ones (can be ducked and punished).",
+      "i18n": {
+        "id": {
+          "short": "Kena lawan yang berdiri; meleset di atas lawan yang jongkok (bisa di-duck lalu di-punish)."
+        }
+      },
+      "long": "Jabs and many fast strings are high. Ducking a high attack often allows a while-standing punish.",
+      "related": [
+        "hit-level",
+        "duck",
+        "mid",
+        "low"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "mid",
+      "term": "Mid Attack",
+      "category": "defense",
+      "aliases": [
+        "mid",
+        "mids",
+        "mid attack",
+        "mid attacks",
+        "serangan tengah"
+      ],
+      "short": "Must be blocked standing. Hits crouching opponents, so mids beat ducking.",
+      "i18n": {
+        "id": {
+          "short": "Harus diblok sambil berdiri. Kena lawan yang jongkok, jadi mid mengalahkan duck."
+        }
+      },
+      "long": "Mids are the backbone of offense because they cannot be ducked. Special mids (sm) can be blocked either standing or crouching.",
+      "related": [
+        "hit-level",
+        "high",
+        "low",
+        "special-mid"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "low",
+      "term": "Low Attack",
+      "category": "defense",
+      "aliases": [
+        "low",
+        "lows",
+        "low attack",
+        "low attacks",
+        "serangan bawah"
+      ],
+      "short": "Must be blocked crouching. Usually punishable on block or with a low parry.",
+      "i18n": {
+        "id": {
+          "short": "Harus diblok sambil jongkok. Biasanya bisa di-punish saat diblok atau dengan low parry."
+        }
+      },
+      "long": "Lows open up opponents who only block standing. Big lows (e.g. hellsweeps) are typically launch punishable when blocked.",
+      "related": [
+        "hit-level",
+        "mid",
+        "low-parry",
+        "mixup"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "special-mid",
+      "term": "Special Mid",
+      "category": "defense",
+      "aliases": [
+        "special mids",
+        "sm"
+      ],
+      "short": "A mid that can be blocked both standing and crouching (often elbows/knees and some kicks).",
+      "i18n": {
+        "id": {
+          "short": "Mid yang bisa diblok berdiri maupun jongkok (sering siku/lutut dan beberapa tendangan)."
+        }
+      },
+      "long": "Shown as sm in frame data. Note: most throws and lows are not special mids.",
+      "related": [
+        "mid",
+        "hit-level"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "duck",
+      "term": "Duck / Crouch",
+      "category": "defense",
+      "aliases": [
+        "duck",
+        "ducking",
+        "ducked",
+        "crouch",
+        "crouching",
+        "crouch block",
+        "full crouch",
+        "jongkok",
+        "nunduk",
+        "menunduk"
+      ],
+      "short": "Crouching blocks lows and avoids highs and most throws, but loses to mids.",
+      "i18n": {
+        "id": {
+          "short": "Jongkok memblok low dan menghindari high serta kebanyakan throw, tapi kalah oleh mid."
+        }
+      },
+      "long": "Holding d or d/b crouches. FC (full crouch) is the notation for being fully crouched. Many moves are only available from crouch (ws = rising from crouch).",
+      "related": [
+        "high",
+        "low",
+        "while-standing",
+        "full-crouch"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "block",
+      "term": "Block / Guard",
+      "category": "defense",
+      "aliases": [
+        "guard",
+        "blocking",
+        "blocked",
+        "block",
+        "blok",
+        "ngeblok",
+        "diblok",
+        "keblok"
+      ],
+      "short": "Hold back (or stay neutral) to guard highs and mids; crouch to guard lows.",
+      "i18n": {
+        "id": {
+          "short": "Tahan belakang (atau netral) untuk block high dan mid; jongkok untuk block low."
+        }
+      },
+      "long": "Tekken has no block button: standing still or holding back guards highs/mids, holding down-back guards lows. Blocking does not stop throws or unblockables.",
+      "related": [
+        "hit-level",
+        "duck",
+        "throw"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "low-parry",
+      "term": "Low Parry",
+      "category": "defense",
+      "aliases": [
+        "low parries",
+        "low parried",
+        "parry the low",
+        "parry lows"
+      ],
+      "short": "Timed df just as a low attack lands: deflects it and gives a free follow-up.",
+      "i18n": {
+        "id": {
+          "short": "Tekan df tepat saat serangan low mendarat: low-nya terpental dan kamu dapat follow-up gratis."
+        }
+      },
+      "long": "A universal timed defensive input (df at the moment of impact) against most lows. Rewards reading low attacks. Not every low can be parried.",
+      "related": [
+        "low",
+        "parry"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "parry",
+      "term": "Parry / Reversal",
+      "category": "defense",
+      "aliases": [
+        "parry",
+        "parries",
+        "parried",
+        "reversal",
+        "reversals",
+        "sabaki",
+        "counter move"
+      ],
+      "short": "Defensive moves that catch an incoming attack and turn it into an advantage or a counter-attack.",
+      "i18n": {
+        "id": {
+          "short": "Move bertahan yang menangkap serangan lawan dan mengubahnya jadi keuntungan atau serangan balik."
+        }
+      },
+      "long": "Some characters have parries (deflect then act first), reversals (catch and counter with damage) or sabakis (attacks with built-in parry frames). Each has specific hit-level and timing rules.",
+      "related": [
+        "low-parry",
+        "power-crush"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "throw",
+      "term": "Throw",
+      "category": "throw",
+      "aliases": [
+        "throws",
+        "grab",
+        "grabs",
+        "grabbed",
+        "throwing",
+        "lempar",
+        "lemparan",
+        "bantingan",
+        "banting",
+        "dibanting"
+      ],
+      "short": "An unblockable grab. Break it with the right button (1, 2 or 1+2) or duck it (most throws are high).",
+      "i18n": {
+        "id": {
+          "short": "Grab yang tidak bisa diblok. Lepaskan dengan tombol yang tepat (1, 2 atau 1+2) atau duck (kebanyakan throw itu high)."
+        }
+      },
+      "long": "Generic throws are 1+3 (break with 1) and 2+4 (break with 2). Command throws vary (many break with 1+2). Side throws break with the button matching the side; back throws can't be broken. Most throws are high, so crouching avoids them.",
+      "related": [
+        "throw-break",
+        "command-throw",
+        "chain-throw"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "throw-break",
+      "term": "Throw Break",
+      "category": "throw",
+      "aliases": [
+        "throw breaks",
+        "break the throw",
+        "broke the throw",
+        "tech the throw",
+        "throw tech",
+        "break throws"
+      ],
+      "short": "Escape a throw by pressing the matching button right as it grabs: 1, 2, or 1+2.",
+      "i18n": {
+        "id": {
+          "short": "Lepas dari throw dengan menekan tombol yang sesuai tepat saat di-grab: 1, 2, atau 1+2."
+        }
+      },
+      "long": "Look at which arm the grab leads with: left-arm grab = 1, right-arm grab = 2, both arms = 1+2 (typical, but some command throws differ). The break window is short, so players often react to the throw animation.",
+      "related": [
+        "throw",
+        "command-throw"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "command-throw",
+      "term": "Command Throw",
+      "category": "throw",
+      "aliases": [
+        "command throws",
+        "command grab",
+        "command grabs"
+      ],
+      "short": "A character-specific throw with a special input, often with unique break rules and bigger reward.",
+      "i18n": {
+        "id": {
+          "short": "Throw khusus karakter dengan input spesial, sering punya aturan break sendiri dan reward lebih besar."
+        }
+      },
+      "long": "King, Armor King, Nina, Dragunov and others have many command throws. Some lead to chain throws or wall situations.",
+      "related": [
+        "throw",
+        "chain-throw",
+        "throw-break"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "chain-throw",
+      "term": "Chain Throw",
+      "category": "throw",
+      "aliases": [
+        "chain throws",
+        "chain grab",
+        "chain grabs"
+      ],
+      "short": "A throw that continues into more throws if the defender fails each break.",
+      "i18n": {
+        "id": {
+          "short": "Throw yang berlanjut ke throw berikutnya kalau yang bertahan gagal break di tiap tahap."
+        }
+      },
+      "long": "Famous for King and Armor King (and Nina). Each link has its own break input.",
+      "related": [
+        "command-throw",
+        "throw-break"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "sidestep",
+      "term": "Sidestep",
+      "category": "movement",
+      "aliases": [
+        "sidesteps",
+        "side step",
+        "side stepped",
+        "sidestepping",
+        "ssl",
+        "ssr",
+        "step left",
+        "step right",
+        "langkah samping",
+        "nyamping"
+      ],
+      "short": "Tap up or down to step into or out of the background, dodging linear attacks.",
+      "i18n": {
+        "id": {
+          "short": "Tap atas atau bawah untuk melangkah ke dalam/luar layar, menghindari serangan linear."
+        }
+      },
+      "long": "u = sidestep to the background (left for P1 side), d = to the foreground. SSL / SSR denote sidestep left/right from the character's perspective. Stepping the weak side of a move makes it whiff.",
+      "related": [
+        "sidewalk",
+        "tracking",
+        "homing"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "sidewalk",
+      "term": "Sidewalk",
+      "category": "movement",
+      "aliases": [
+        "sidewalking",
+        "side walk",
+        "swl",
+        "swr"
+      ],
+      "short": "Hold up or down after a sidestep to keep circling. Beats more linear moves, but homing moves catch it.",
+      "i18n": {
+        "id": {
+          "short": "Tahan atas atau bawah setelah sidestep untuk terus memutar. Mengalahkan move linear, tapi kena move homing."
+        }
+      },
+      "long": "Sidewalking covers more angle than a single step at the cost of time. Homing attacks and moves that track the walked side stop it.",
+      "related": [
+        "sidestep",
+        "homing"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "backdash",
+      "term": "Backdash",
+      "category": "movement",
+      "aliases": [
+        "backdashing",
+        "back dash",
+        "back dashes",
+        "backdashes",
+        "dash mundur"
+      ],
+      "short": "Double-tap back to hop away. Used for spacing and making attacks whiff.",
+      "i18n": {
+        "id": {
+          "short": "Tap belakang dua kali untuk melompat mundur. Dipakai untuk atur jarak dan membuat serangan lawan meleset."
+        }
+      },
+      "long": "A basic backdash covers a little distance; chaining it with a crouch cancel (Korean backdash) moves much faster.",
+      "related": [
+        "korean-backdash",
+        "spacing",
+        "whiff-punish"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "korean-backdash",
+      "term": "Korean Backdash",
+      "category": "movement",
+      "aliases": [
+        "kbd",
+        "korean backdash",
+        "korean back dash",
+        "korean backdashing",
+        "k b d",
+        "kbding"
+      ],
+      "short": "Cancel each backdash with db,b to retreat fast and stay safe: b,b,db,b,db,b…",
+      "i18n": {
+        "id": {
+          "short": "Cancel tiap backdash dengan db,b untuk mundur cepat dan tetap aman: b,b,db,b,db,b…"
+        }
+      },
+      "long": "An advanced movement technique that chains backdashes by canceling into down-back. Essential for spacing and whiff punishing at high level.",
+      "related": [
+        "backdash",
+        "spacing",
+        "wavedash"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "wavedash",
+      "term": "Wavedash",
+      "category": "movement",
+      "aliases": [
+        "wave dash",
+        "wavedashing",
+        "wavedashes",
+        "wave dashing"
+      ],
+      "input": "f,n,d,df",
+      "short": "Repeated crouch dashes (f,n,d,df) to move forward low and fast, with crouch-dash moves ready (Mishimas).",
+      "i18n": {
+        "id": {
+          "short": "Crouch dash berulang (f,n,d,df) untuk maju rendah dan cepat, siap dengan move crouch dash (Mishima)."
+        }
+      },
+      "long": "Mainly a Mishima-style technique (Kazuya, Heihachi, Devil Jin, Reina, Jin). Each crouch dash can be canceled into another or into moves like the electric or hellsweep.",
+      "related": [
+        "crouch-dash",
+        "electric",
+        "hellsweep",
+        "mishima"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "crouch-dash",
+      "term": "Crouch Dash",
+      "category": "movement",
+      "aliases": [
+        "crouch dash",
+        "cd",
+        "crouchdash",
+        "crouch dashing"
+      ],
+      "input": "f,n,d,df",
+      "short": "Input f,n,d,df to dash forward in a crouching posture (CD). Mishima characters have special moves from it.",
+      "i18n": {
+        "id": {
+          "short": "Input f,n,d,df untuk dash maju dalam posisi jongkok (CD). Karakter Mishima punya move khusus dari sini."
+        }
+      },
+      "long": "Notated CD or f,n,d,df. Moves from crouch dash include electrics (EWGF), hellsweeps and others depending on the character.",
+      "related": [
+        "wavedash",
+        "electric"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "dash",
+      "term": "Dash / Run",
+      "category": "movement",
+      "aliases": [
+        "forward dash",
+        "dashing",
+        "run",
+        "running",
+        "ff",
+        "dash maju"
+      ],
+      "short": "Double-tap forward to dash; hold it to run. Running attacks are notated WR.",
+      "i18n": {
+        "id": {
+          "short": "Tap depan dua kali untuk dash; tahan untuk lari. Serangan sambil lari dinotasikan WR."
+        }
+      },
+      "long": "f,f = dash. f,f,f or holding forward from distance = run. Run-up attacks (wr) and tackles come from running.",
+      "related": [
+        "while-running",
+        "backdash"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "electric",
+      "term": "Electric (EWGF)",
+      "category": "offense",
+      "aliases": [
+        "electric",
+        "electrics",
+        "ewgf",
+        "electric wind god fist",
+        "wind god fist",
+        "e w g f",
+        "wgf",
+        "ewhf",
+        "electric wind hook fist"
+      ],
+      "input": "f,n,d,df:2",
+      "short": "Mishima just-frame uppercut (f,n,d,df:2). Fast, plus on block, launches on hit, with blue lightning.",
+      "i18n": {
+        "id": {
+          "short": "Uppercut just frame Mishima (f,n,d,df:2). Cepat, plus saat diblok, launch saat kena, dengan petir biru."
+        }
+      },
+      "long": "The Electric Wind God Fist requires pressing 2 on the exact frame df is entered. Electrics are faster and safer than the regular Wind God Fist, making them a premier punisher/pressure tool for Mishima characters. Heihachi's version is the Electric Wind Hook Fist (EWHF).",
+      "related": [
+        "wavedash",
+        "just-frame",
+        "mishima"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "hellsweep",
+      "term": "Hellsweep",
+      "category": "offense",
+      "aliases": [
+        "hell sweep",
+        "hellsweeps",
+        "spinning demon"
+      ],
+      "input": "f,n,d,df+4",
+      "short": "Mishima crouch-dash low sweep that knocks down and leads to a combo. Very punishable if blocked.",
+      "i18n": {
+        "id": {
+          "short": "Sapuan low Mishima dari crouch dash yang menjatuhkan lawan lalu lanjut combo. Sangat bisa di-punish kalau diblok."
+        }
+      },
+      "long": "Kazuya, Heihachi and other Mishimas use it as the low option of their crouch-dash mixup (electric/mid vs hellsweep/low). Heihachi's follows into Spinning Demon kicks.",
+      "related": [
+        "wavedash",
+        "electric",
+        "mixup",
+        "low"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "mishima",
+      "term": "Mishima Style",
+      "category": "community",
+      "aliases": [
+        "mishimas",
+        "mishima",
+        "mishima style",
+        "mishima character"
+      ],
+      "short": "Characters using Mishima-style karate (Kazuya, Heihachi, Devil Jin, Reina, Jin): crouch dash, electrics, hellsweep.",
+      "i18n": {
+        "id": {
+          "short": "Karakter dengan karate gaya Mishima (Kazuya, Heihachi, Devil Jin, Reina, Jin): crouch dash, electric, hellsweep."
+        }
+      },
+      "long": "Mishima characters are known for high execution (wavedash, electrics) and a strong crouch-dash mixup.",
+      "related": [
+        "electric",
+        "wavedash",
+        "hellsweep"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "just-frame",
+      "term": "Just Frame",
+      "category": "notation",
+      "aliases": [
+        "just frame",
+        "just frames",
+        "jf",
+        "just-frame input"
+      ],
+      "short": "An input that must be pressed on one exact frame (notated with ':'), e.g. f,n,d,df:2.",
+      "i18n": {
+        "id": {
+          "short": "Input yang harus ditekan tepat di satu frame (dinotasikan ':'), contoh f,n,d,df:2."
+        }
+      },
+      "long": "Just-frame moves give better properties than their normal versions (electrics, Paul's/Law's just-frame moves, King's JF inputs).",
+      "related": [
+        "electric",
+        "notation"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "hopkick",
+      "term": "Hopkick",
+      "category": "offense",
+      "aliases": [
+        "hop kick",
+        "hopkicks",
+        "uf4",
+        "uf 4",
+        "up forward four"
+      ],
+      "input": "uf+4",
+      "short": "A jumping knee/kick (usually uf+4, i15) that launches and goes over lows. The classic launch punisher.",
+      "i18n": {
+        "id": {
+          "short": "Lompatan lutut/tendangan (biasanya uf+4, i15) yang launch dan melewati low. Launch punisher klasik."
+        }
+      },
+      "long": "Most characters have a hopkick-style launcher. It is airborne early, so it can beat lows, and it's usually punishable on block.",
+      "related": [
+        "launcher",
+        "launch-punish",
+        "jump"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "jab",
+      "term": "Jab",
+      "category": "offense",
+      "aliases": [
+        "jabs",
+        "jab punish",
+        "one two",
+        "1,2"
+      ],
+      "input": "1",
+      "short": "The fastest attack (1, i10, high). Jab strings like 1,2 are the basic punish and turn-stealer.",
+      "i18n": {
+        "id": {
+          "short": "Serangan tercepat (1, i10, high). String jab seperti 1,2 adalah punish dasar dan alat curi giliran."
+        }
+      },
+      "long": "Jabs are high, so they can be ducked, but their speed makes them the default response at small frame disadvantage gaps.",
+      "related": [
+        "startup",
+        "punish",
+        "high"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "poke",
+      "term": "Poke",
+      "category": "offense",
+      "aliases": [
+        "pokes",
+        "poking"
+      ],
+      "short": "A fast, safe, low-commitment attack used to interrupt and keep pressure.",
+      "i18n": {
+        "id": {
+          "short": "Serangan cepat, aman, dan minim risiko untuk interupsi dan menjaga tekanan."
+        }
+      },
+      "long": "Pokes include jabs, quick mids like df+1, and fast lows like d+4. They chip life and keep the opponent cautious.",
+      "related": [
+        "jab",
+        "pressure"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "string",
+      "term": "String",
+      "category": "offense",
+      "aliases": [
+        "strings",
+        "attack string",
+        "move string"
+      ],
+      "short": "A preset sequence of attacks from one starting move, written with commas (e.g. 1,2,4).",
+      "i18n": {
+        "id": {
+          "short": "Rangkaian serangan tetap dari satu move awal, ditulis dengan koma (contoh 1,2,4)."
+        }
+      },
+      "long": "Some strings are natural combos (all hits guaranteed on hit), others can be blocked or interrupted partway. Delayable strings let the attacker vary timing to catch opponents who try to interrupt.",
+      "related": [
+        "natural-combo",
+        "delayable-string",
+        "frame-trap"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "natural-combo",
+      "term": "Natural Combo",
+      "category": "offense",
+      "aliases": [
+        "natural combos",
+        "nc",
+        "ncc",
+        "natural combo on counter hit"
+      ],
+      "short": "A string where every hit is guaranteed once the first one lands (NC). NCc = natural combo on counter hit.",
+      "i18n": {
+        "id": {
+          "short": "String yang semua hit-nya pasti kena begitu hit pertama masuk (NC). NCc = natural combo saat counter hit."
+        }
+      },
+      "long": "Shown as NC in frame data. Strings that are only guaranteed on counter hit are marked NCc.",
+      "related": [
+        "string",
+        "counter-hit"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "delayable-string",
+      "term": "Delayable String",
+      "category": "offense",
+      "aliases": [
+        "delay",
+        "delayed",
+        "delayable",
+        "delay the string",
+        "delayed string"
+      ],
+      "short": "A string whose next hit can be delayed to catch opponents who press buttons in between.",
+      "i18n": {
+        "id": {
+          "short": "String yang hit berikutnya bisa ditunda untuk menjebak lawan yang menekan tombol di sela-selanya."
+        }
+      },
+      "long": "Delays create frame traps and confuse the opponent's timing for interrupts or ducks.",
+      "related": [
+        "string",
+        "frame-trap"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "frame-trap",
+      "term": "Frame Trap",
+      "category": "offense",
+      "aliases": [
+        "frame traps",
+        "frametrap",
+        "frametraps"
+      ],
+      "short": "Leaving a small gap between attacks so the opponent's button press gets counter-hit.",
+      "i18n": {
+        "id": {
+          "short": "Menyisakan celah kecil antar serangan agar tombol yang ditekan lawan kena counter hit."
+        }
+      },
+      "long": "After a plus or slightly minus move, a fast follow-up beats the opponent's attempt to take their turn, often for a counter-hit reward.",
+      "related": [
+        "counter-hit",
+        "plus-on-block",
+        "pressure"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "mixup",
+      "term": "Mixup",
+      "category": "offense",
+      "aliases": [
+        "mix up",
+        "mixups",
+        "mix-up",
+        "mixing up",
+        "50/50",
+        "fifty fifty",
+        "50 50"
+      ],
+      "short": "Forcing a guess between options (e.g. mid or low). A true 50/50 can't be reacted to.",
+      "i18n": {
+        "id": {
+          "short": "Memaksa lawan menebak antar pilihan (misal mid atau low). 50/50 sejati tidak bisa direaksi."
+        }
+      },
+      "long": "Mixups combine hit levels, throws and timing. Strong mixups have high reward on both sides (e.g. electric vs hellsweep).",
+      "related": [
+        "low",
+        "mid",
+        "throw",
+        "okizeme"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "pressure",
+      "term": "Pressure",
+      "category": "offense",
+      "aliases": [
+        "offense",
+        "pressuring",
+        "keep pressure",
+        "plus frames pressure"
+      ],
+      "short": "Staying on offense with safe or plus moves so the opponent has to guess or take risks.",
+      "i18n": {
+        "id": {
+          "short": "Terus menyerang dengan move yang aman atau plus sehingga lawan harus menebak atau ambil risiko."
+        }
+      },
+      "long": "Pressure relies on frame advantage, frame traps and mixups. Heat strongly increases pressure through chip damage and plus moves.",
+      "related": [
+        "frame-trap",
+        "plus-on-block",
+        "mixup"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "turn",
+      "term": "Turn",
+      "category": "community",
+      "aliases": [
+        "your turn",
+        "my turn",
+        "take your turn",
+        "taking turns",
+        "steal the turn"
+      ],
+      "short": "Who is supposed to attack next, decided by frame advantage. Pressing when it's not your turn risks a counter hit.",
+      "i18n": {
+        "id": {
+          "short": "Siapa yang seharusnya menyerang berikutnya, ditentukan frame advantage. Menekan saat bukan giliranmu berisiko kena counter hit."
+        }
+      },
+      "long": "Tekken is often described as turn-based: plus frames = your turn; minus = theirs. Interrupts, power crushes and evasion are ways to 'steal' a turn.",
+      "related": [
+        "frame-advantage",
+        "pressure"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "okizeme",
+      "term": "Okizeme",
+      "category": "offense",
+      "aliases": [
+        "oki",
+        "wake up pressure",
+        "wakeup pressure",
+        "okizemi"
+      ],
+      "short": "Pressure on a knocked-down opponent as they get up, guessing their wake-up option.",
+      "i18n": {
+        "id": {
+          "short": "Tekanan pada lawan yang jatuh saat dia bangun, menebak pilihan wake-up-nya."
+        }
+      },
+      "long": "From Japanese 'rising attack'. After a combo ender, the attacker covers options like staying down, rolling, getting up, or wake-up kicks.",
+      "related": [
+        "knockdown",
+        "tech-roll",
+        "wake-up",
+        "combo-ender"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "knockdown",
+      "term": "Knockdown",
+      "category": "combo",
+      "aliases": [
+        "knock down",
+        "knockdowns",
+        "knd",
+        "knocked down"
+      ],
+      "short": "The opponent lands on the ground (KND). Grounded opponents can only be hit by moves that hit grounded.",
+      "i18n": {
+        "id": {
+          "short": "Lawan jatuh ke lantai (KND). Lawan di lantai hanya bisa dipukul oleh move yang bisa kena lawan di lantai."
+        }
+      },
+      "long": "Knockdowns lead to okizeme. Some knockdowns are 'forced' (no tech possible).",
+      "related": [
+        "okizeme",
+        "tech-roll",
+        "ground-hit"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "tech-roll",
+      "term": "Tech Roll",
+      "category": "defense",
+      "aliases": [
+        "tech roll",
+        "ukemi",
+        "quick recovery",
+        "tech rolled"
+      ],
+      "short": "Pressing a button as you land after certain knockdowns to roll away quickly instead of staying grounded.",
+      "i18n": {
+        "id": {
+          "short": "Tekan tombol saat mendarat setelah knockdown tertentu untuk berguling cepat, tidak diam di lantai."
+        }
+      },
+      "long": "Not every knockdown can be teched. Staying down vs teching is a guessing game the attacker exploits with okizeme.",
+      "related": [
+        "okizeme",
+        "knockdown",
+        "wake-up"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "wake-up",
+      "term": "Wake-up Options",
+      "category": "defense",
+      "aliases": [
+        "wake up",
+        "wakeup",
+        "wake-up",
+        "get up",
+        "getup",
+        "rising",
+        "wake up kick",
+        "spring kick"
+      ],
+      "short": "Ways to get up from the floor: stand, roll back or sideways, or attack with a wake-up kick.",
+      "i18n": {
+        "id": {
+          "short": "Cara bangun dari lantai: berdiri, berguling ke belakang/samping, atau menyerang dengan wake-up kick."
+        }
+      },
+      "long": "Each option loses to different okizeme. Staying down is safe from some attacks but eats ground hits.",
+      "related": [
+        "okizeme",
+        "tech-roll"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "ground-hit",
+      "term": "Ground Hit",
+      "category": "combo",
+      "aliases": [
+        "ground hits",
+        "hits grounded",
+        "otg"
+      ],
+      "short": "A move that can hit an opponent lying on the floor.",
+      "i18n": {
+        "id": {
+          "short": "Move yang bisa kena lawan yang sedang terbaring di lantai."
+        }
+      },
+      "long": "Used to punish opponents who stay down after a knockdown.",
+      "related": [
+        "knockdown",
+        "okizeme"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "crumple",
+      "term": "Crumple / Stun",
+      "category": "combo",
+      "aliases": [
+        "crumple",
+        "crumples",
+        "crumple stun",
+        "stun",
+        "stunned",
+        "double over",
+        "fall back"
+      ],
+      "short": "A stagger state (often on counter hit) that gives the attacker a guaranteed follow-up or combo.",
+      "i18n": {
+        "id": {
+          "short": "Kondisi limbung (sering saat counter hit) yang memberi penyerang follow-up atau combo yang pasti kena."
+        }
+      },
+      "long": "Different stuns exist: crumple (collapse), double-over, fall-back. Some can be escaped, many are guaranteed launches.",
+      "related": [
+        "counter-hit",
+        "launcher"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "low-crush",
+      "term": "Low Crush",
+      "category": "defense",
+      "aliases": [
+        "low crush",
+        "low crushes",
+        "jumps over lows",
+        "airborne"
+      ],
+      "short": "Moves that go airborne and avoid low attacks (e.g. hopkicks). Notated as jump/airborne properties.",
+      "i18n": {
+        "id": {
+          "short": "Move yang melayang dan menghindari serangan low (contoh hopkick). Ditandai sebagai properti jump/airborne."
+        }
+      },
+      "long": "Low-crushing moves beat lows on reaction or read, often launching.",
+      "related": [
+        "hopkick",
+        "high-crush",
+        "low"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "high-crush",
+      "term": "High Crush",
+      "category": "defense",
+      "aliases": [
+        "high crush",
+        "high crushes",
+        "crouch frames",
+        "crushes highs",
+        "evasive"
+      ],
+      "short": "Moves that duck under high attacks while attacking (crouching state).",
+      "i18n": {
+        "id": {
+          "short": "Move yang menunduk di bawah serangan high sambil menyerang (posisi jongkok)."
+        }
+      },
+      "long": "Most crouching attacks and many ws moves have high-crush frames; stance moves can also evade highs.",
+      "related": [
+        "low-crush",
+        "high",
+        "duck"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "spacing",
+      "term": "Spacing / Footsies",
+      "category": "movement",
+      "aliases": [
+        "spacing",
+        "footsies",
+        "neutral",
+        "range",
+        "distance game",
+        "the neutral"
+      ],
+      "short": "Controlling distance with movement so the opponent whiffs and you get the first clean hit.",
+      "i18n": {
+        "id": {
+          "short": "Mengatur jarak dengan gerakan agar serangan lawan meleset dan kamu dapat hit bersih pertama."
+        }
+      },
+      "long": "The 'neutral' game in Tekken revolves around backdashing, sidestepping, and stepping in and out of range.",
+      "related": [
+        "korean-backdash",
+        "whiff-punish",
+        "sidestep"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "stance",
+      "term": "Stance",
+      "category": "offense",
+      "aliases": [
+        "stances",
+        "stance transition",
+        "stance transitions",
+        "stance character"
+      ],
+      "short": "A special posture (e.g. Hitman, Flamingo, Libertador) with its own move set and properties.",
+      "i18n": {
+        "id": {
+          "short": "Posisi khusus (misal Hitman, Flamingo, Libertador) dengan set move dan properti sendiri."
+        }
+      },
+      "long": "Stance characters transition into stances from other moves. Each stance has unique moves, and often evasive or crushing properties. Notation uses abbreviations like HMS, LFF, LIB.",
+      "related": [
+        "back-turned",
+        "notation"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "back-turned",
+      "term": "Back Turned (BT)",
+      "category": "offense",
+      "aliases": [
+        "back turned",
+        "back turn",
+        "bt",
+        "backturned"
+      ],
+      "short": "Facing away from the opponent. Some characters (Lili, Raven, Xiaoyu) have strong BT move sets.",
+      "i18n": {
+        "id": {
+          "short": "Membelakangi lawan. Beberapa karakter (Lili, Raven, Xiaoyu) punya set move BT yang kuat."
+        }
+      },
+      "long": "A BT opponent can't block properly; being hit from the back is usually very bad. Some moves force the opponent BT.",
+      "related": [
+        "stance"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "while-standing",
+      "term": "While Standing (WS)",
+      "category": "notation",
+      "aliases": [
+        "while standing",
+        "ws",
+        "w s",
+        "while rising"
+      ],
+      "short": "Moves done while rising from a crouch (WS). Common punishers after blocking a low.",
+      "i18n": {
+        "id": {
+          "short": "Move yang dilakukan saat bangkit dari jongkok (WS). Punisher umum setelah memblok low."
+        }
+      },
+      "long": "Example: ws4 (fast mid knee) and ws2 / ws1+2 launchers used to punish blocked lows.",
+      "related": [
+        "duck",
+        "punish",
+        "notation"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "while-running",
+      "term": "While Running (WR)",
+      "category": "notation",
+      "aliases": [
+        "while running",
+        "wr",
+        "w r"
+      ],
+      "short": "Attacks done after running forward (WR), often big committal moves.",
+      "i18n": {
+        "id": {
+          "short": "Serangan setelah lari maju (WR), biasanya move besar yang berisiko."
+        }
+      },
+      "long": "Requires a running start (f,f,f). Some characters have strong wr moves.",
+      "related": [
+        "dash",
+        "notation"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "full-crouch",
+      "term": "Full Crouch (FC)",
+      "category": "notation",
+      "aliases": [
+        "full crouch",
+        "fc",
+        "f c"
+      ],
+      "short": "Fully crouched state (FC). Some moves can only be done from FC.",
+      "i18n": {
+        "id": {
+          "short": "Posisi jongkok penuh (FC). Beberapa move hanya bisa dilakukan dari FC."
+        }
+      },
+      "long": "FC df+... moves and crouching jabs come from here. Notated FC or d/b hold.",
+      "related": [
+        "duck",
+        "while-standing"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "notation",
+      "term": "Tekken Notation",
+      "category": "notation",
+      "aliases": [
+        "notation",
+        "inputs",
+        "input notation",
+        "notasi"
+      ],
+      "short": "1/2/3/4 = left punch, right punch, left kick, right kick. f,b,u,d = directions (capital = hold).",
+      "i18n": {
+        "id": {
+          "short": "1/2/3/4 = pukulan kiri, pukulan kanan, tendangan kiri, tendangan kanan. f,b,u,d = arah (huruf kapital = tahan)."
+        }
+      },
+      "long": "See knowledge/tekken8/02-notation.md. Commas separate inputs, + means simultaneous, ~ means immediately after, : means just frame.",
+      "related": [
+        "just-frame",
+        "while-standing"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "special-style",
+      "term": "Special Style",
+      "category": "system",
+      "aliases": [
+        "special style",
+        "assist mode",
+        "simplified controls"
+      ],
+      "short": "Simplified control mode: single buttons perform combos and signature moves. Toggled any time.",
+      "i18n": {
+        "id": {
+          "short": "Mode kontrol simpel: satu tombol langsung mengeluarkan combo dan signature move. Bisa diganti kapan saja."
+        }
+      },
+      "long": "Designed for newcomers. Each button maps to curated attacks; Heat and Rage Arts are easy to perform. Can be toggled on and off mid-match.",
+      "related": [
+        "notation"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "practice-mode",
+      "term": "Practice Mode",
+      "category": "modes",
+      "aliases": [
+        "training mode",
+        "practice mode",
+        "punishment training",
+        "frame data display",
+        "mode latihan",
+        "mode practice"
+      ],
+      "short": "Training mode with frame-data display, recording/playback and Punishment Training.",
+      "i18n": {
+        "id": {
+          "short": "Mode latihan dengan tampilan frame data, record/playback, dan Punishment Training."
+        }
+      },
+      "long": "Used to lab punishes and combos. Punishment Training drills punishing blocked moves.",
+      "related": [
+        "frame-data"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "replay-tips",
+      "term": "Replay & Tips",
+      "category": "modes",
+      "aliases": [
+        "replay and tips",
+        "replays and tips",
+        "replay tips",
+        "my replays"
+      ],
+      "short": "Replay viewer that pauses on key moments with suggestions, and lets you take control from any point.",
+      "i18n": {
+        "id": {
+          "short": "Penampil replay yang berhenti di momen penting dengan saran, dan bisa diambil alih dari titik mana pun."
+        }
+      },
+      "long": "Tekken 8's replay system highlights punish opportunities and alternative actions, and supports 'take over' practice from a replay situation.",
+      "related": [
+        "practice-mode"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "super-ghost",
+      "term": "Super Ghost Battle",
+      "category": "modes",
+      "aliases": [
+        "ghost battle",
+        "ghosts",
+        "super ghost battle",
+        "my ghost",
+        "ai ghost"
+      ],
+      "short": "Fight AI 'ghosts' trained on real players' habits, including your own.",
+      "i18n": {
+        "id": {
+          "short": "Lawan AI 'ghost' yang belajar dari kebiasaan pemain asli, termasuk dirimu sendiri."
+        }
+      },
+      "long": "Ghosts learn from matches. Players fight their own ghost or others' ghosts offline.",
+      "related": [],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "arcade-quest",
+      "term": "Arcade Quest",
+      "category": "modes",
+      "aliases": [
+        "arcade quest"
+      ],
+      "short": "Single-player story-style tutorial mode set in arcades, with avatars.",
+      "i18n": {
+        "id": {
+          "short": "Mode single-player bergaya cerita sekaligus tutorial, berlatar arcade, dengan avatar."
+        }
+      },
+      "long": "Teaches fundamentals and introduces online features.",
+      "related": [],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "tekken-ball",
+      "term": "Tekken Ball",
+      "category": "modes",
+      "aliases": [
+        "tekken ball"
+      ],
+      "short": "Returning party mode: hit a beach ball into the opponent to deal damage.",
+      "i18n": {
+        "id": {
+          "short": "Mode party yang kembali hadir: pukul bola pantai ke arah lawan untuk memberi damage."
+        }
+      },
+      "long": "A casual mode originally from Tekken 3.",
+      "related": [],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "fight-lounge",
+      "term": "Fight Lounge",
+      "category": "modes",
+      "aliases": [
+        "tekken fight lounge",
+        "fight lounge",
+        "lounge"
+      ],
+      "short": "Online avatar hub with arcade cabinets for matches and events.",
+      "i18n": {
+        "id": {
+          "short": "Hub avatar online dengan mesin arcade untuk match dan event."
+        }
+      },
+      "long": "The social lobby for online play.",
+      "related": [],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "ranked",
+      "term": "Ranked Match",
+      "category": "ranked",
+      "aliases": [
+        "ranked",
+        "ranked match",
+        "ranked matches",
+        "rank up",
+        "promotion",
+        "demotion",
+        "promotion match",
+        "demotion match"
+      ],
+      "short": "Competitive online mode with ranks from Beginner up to God of Destruction. Ranks are per character.",
+      "i18n": {
+        "id": {
+          "short": "Mode online kompetitif dengan rank dari Beginner sampai God of Destruction. Rank berlaku per karakter."
+        }
+      },
+      "long": "Season 3 (v3.00) reworked ranked: rank resets based on Season 2 highs, sub-characters ranked separately, stricter demotion (two consecutive losses below the threshold), a Revenge Bonus for winning rematches, and matchmaking by the rank of the character in use.",
+      "related": [
+        "god-of-destruction",
+        "tekken-prowess"
+      ],
+      "asrHint": true,
+      "autoDraft": false
+    },
+    {
+      "id": "god-of-destruction",
+      "term": "God of Destruction",
+      "category": "ranked",
+      "aliases": [
+        "god of destruction",
+        "god of destruction rank",
+        "god of destro",
+        "god rank",
+        "god of d",
+        "god of destruction infinity"
+      ],
+      "short": "The highest rank tier in Tekken 8 ranked (expanded into numbered tiers since Season 2).",
+      "i18n": {
+        "id": {
+          "short": "Tier rank tertinggi di ranked Tekken 8 (dipecah jadi tier bernomor sejak Season 2)."
+        }
+      },
+      "long": "Above Tekken King, Tekken Emperor, Tekken God and Tekken God Supreme. Season 2 added numbered God of Destruction tiers (I and up, plus an infinity tier).",
+      "related": [
+        "ranked"
+      ],
+      "asrHint": true,
+      "autoDraft": true
+    },
+    {
+      "id": "tekken-prowess",
+      "term": "Tekken Prowess",
+      "category": "ranked",
+      "aliases": [
+        "prowess",
+        "tekken prowess"
+      ],
+      "short": "A score reflecting overall play volume and skill across modes, separate from rank.",
+      "i18n": {
+        "id": {
+          "short": "Skor yang menggambarkan jumlah main dan skill di semua mode, terpisah dari rank."
+        }
+      },
+      "long": "Grows with matches and performance; displayed on player cards.",
+      "related": [
+        "ranked"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "rage-quit",
+      "term": "Disconnect / Rage Quit",
+      "category": "community",
+      "aliases": [
+        "rage quit",
+        "rage quitter",
+        "disconnected",
+        "disconnect",
+        "dc"
+      ],
+      "short": "Leaving an online match early. Penalized in ranked.",
+      "i18n": {
+        "id": {
+          "short": "Keluar dari match online sebelum selesai. Kena penalti di ranked."
+        }
+      },
+      "long": "Common in commentary; not a mechanic.",
+      "related": [],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "lab",
+      "term": "Labbing",
+      "category": "community",
+      "aliases": [
+        "lab",
+        "labbing",
+        "labbed",
+        "go to the lab",
+        "lab it"
+      ],
+      "short": "Practicing a situation in Practice mode to find the best answer (e.g. a punish or a counter to a mixup).",
+      "i18n": {
+        "id": {
+          "short": "Latihan situasi tertentu di Practice mode untuk mencari jawaban terbaik (misal punish atau counter mixup)."
+        }
+      },
+      "long": "From 'laboratory'. Players record the opponent's options and test responses.",
+      "related": [
+        "practice-mode"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "matchup",
+      "term": "Matchup",
+      "category": "community",
+      "aliases": [
+        "match up",
+        "matchups",
+        "mu",
+        "match-up",
+        "matchup knowledge"
+      ],
+      "short": "Character-vs-character knowledge: which moves to punish, step, or respect.",
+      "i18n": {
+        "id": {
+          "short": "Pengetahuan karakter-vs-karakter: move mana yang di-punish, di-step, atau harus dihormati."
+        }
+      },
+      "long": "Tekken has a large roster, so matchup knowledge (MU) is a major skill factor.",
+      "related": [
+        "lab"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "turtle",
+      "term": "Turtling",
+      "category": "community",
+      "aliases": [
+        "turtle",
+        "turtling",
+        "turtled"
+      ],
+      "short": "Playing very defensively, blocking and waiting. Tekken 8's Heat and recoverable health discourage it.",
+      "i18n": {
+        "id": {
+          "short": "Main sangat defensif, block dan menunggu. Heat dan recoverable health di Tekken 8 membuat gaya ini kurang efektif."
+        }
+      },
+      "long": "Chip damage in Heat and the recoverable health system were designed to make passive play riskier.",
+      "related": [
+        "recoverable-health",
+        "chip-damage"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "mash",
+      "term": "Mashing",
+      "category": "community",
+      "aliases": [
+        "mash",
+        "mashing",
+        "mashed",
+        "masher",
+        "button mash",
+        "spam tombol",
+        "asal pencet",
+        "pencet pencet"
+      ],
+      "short": "Pressing buttons rapidly, often to interrupt pressure. Beaten by frame traps and blocking.",
+      "i18n": {
+        "id": {
+          "short": "Menekan tombol berkali-kali dengan cepat, biasanya untuk interupsi tekanan. Kalah oleh frame trap dan block."
+        }
+      },
+      "long": "In commentary, 'mashing jab' usually refers to trying to interrupt a frame-trap or a minus situation.",
+      "related": [
+        "frame-trap",
+        "jab"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "panic-button",
+      "term": "Panic Option",
+      "category": "community",
+      "aliases": [
+        "panic button",
+        "panic",
+        "get off me button",
+        "get off me move"
+      ],
+      "short": "A move used to escape pressure under stress (e.g. Rage Art, Heat Burst, power crush).",
+      "i18n": {
+        "id": {
+          "short": "Move untuk kabur dari tekanan saat panik (misal Rage Art, Heat Burst, Power Crush)."
+        }
+      },
+      "long": "Commentators call out panic options when a player is cornered or low on health.",
+      "related": [
+        "power-crush",
+        "rage-art",
+        "heat-burst"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "string-check",
+      "term": "Interrupt",
+      "category": "community",
+      "aliases": [
+        "interrupt",
+        "interrupts",
+        "interrupted",
+        "check",
+        "jab check",
+        "string check"
+      ],
+      "short": "Hitting the opponent in a gap of their string or pressure before the next hit lands.",
+      "i18n": {
+        "id": {
+          "short": "Memukul lawan di celah string atau tekanannya sebelum hit berikutnya masuk."
+        }
+      },
+      "long": "Interrupts work against strings with gaps; they lose to frame traps and delays.",
+      "related": [
+        "string",
+        "frame-trap"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "wall-pressure",
+      "term": "Wall Pressure",
+      "category": "stage",
+      "aliases": [
+        "at the wall",
+        "near the wall",
+        "wall pressure",
+        "against the wall",
+        "cornered",
+        "dekat tembok",
+        "mepet tembok",
+        "di pojok",
+        "kepojok"
+      ],
+      "short": "Offense near a wall, where most hits lead to wall splats and big damage.",
+      "i18n": {
+        "id": {
+          "short": "Menyerang di dekat tembok, di mana kebanyakan hit berujung wall splat dan damage besar."
+        }
+      },
+      "long": "Backing someone into a wall limits their movement (no backdash) and increases the reward of each hit.",
+      "related": [
+        "wall-splat",
+        "wall-combo"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "infinite-stage",
+      "term": "Infinite Stage",
+      "category": "stage",
+      "aliases": [
+        "infinite stage",
+        "no walls",
+        "open stage",
+        "stage tanpa tembok"
+      ],
+      "short": "A stage without walls (or with very distant walls), so no wall splats or wall pressure.",
+      "i18n": {
+        "id": {
+          "short": "Stage tanpa tembok (atau temboknya sangat jauh), jadi tidak ada wall splat atau wall pressure."
+        }
+      },
+      "long": "Stage selection changes damage and strategies.",
+      "related": [
+        "wall-splat"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "round",
+      "term": "Round / Match",
+      "category": "system",
+      "aliases": [
+        "round",
+        "rounds",
+        "best of",
+        "first to",
+        "ronde"
+      ],
+      "short": "A match is usually best of 3 or 5 rounds; Heat and Rage reset every round.",
+      "i18n": {
+        "id": {
+          "short": "Satu match biasanya best of 3 atau 5 ronde; Heat dan Rage reset setiap ronde."
+        }
+      },
+      "long": "Online ranked is usually first to 3 rounds; tournaments use first-to-3 rounds per game and multiple games per set.",
+      "related": [
+        "heat"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "time-out",
+      "term": "Time Out",
+      "category": "system",
+      "aliases": [
+        "time out",
+        "timeout",
+        "timed out",
+        "time over",
+        "waktu habis"
+      ],
+      "short": "When the round timer hits zero, the player with more health wins the round.",
+      "i18n": {
+        "id": {
+          "short": "Saat timer ronde habis, pemain dengan health lebih banyak memenangkan ronde."
+        }
+      },
+      "long": "Rounds last 60 seconds by default online.",
+      "related": [
+        "round"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "perfect",
+      "term": "Perfect",
+      "category": "system",
+      "aliases": [
+        "perfect round",
+        "perfect",
+        "flawless"
+      ],
+      "short": "Winning a round without taking any damage.",
+      "i18n": {
+        "id": {
+          "short": "Menang satu ronde tanpa menerima damage sama sekali."
+        }
+      },
+      "long": "Announced as 'Perfect' on screen.",
+      "related": [],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "great",
+      "term": "Great / Close Call",
+      "category": "system",
+      "aliases": [
+        "great",
+        "close call"
+      ],
+      "short": "Round end callouts: 'Great' for a strong win, 'Close call' when the winner had very little health.",
+      "i18n": {
+        "id": {
+          "short": "Callout akhir ronde: 'Great' untuk kemenangan telak, 'Close call' saat pemenang hampir kalah."
+        }
+      },
+      "long": "Cosmetic announcer callouts.",
+      "related": [],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "ki-charge",
+      "term": "Ki Charge",
+      "category": "system",
+      "aliases": [
+        "ki charge",
+        "kicharge"
+      ],
+      "short": "Older Tekken mechanic (1+2+3+4) that makes the next hit a guaranteed counter hit; check availability in Tekken 8.",
+      "i18n": {
+        "id": {
+          "short": "Mekanik Tekken lama (1+2+3+4) yang membuat hit berikutnya pasti counter hit; cek ketersediaannya di Tekken 8."
+        }
+      },
+      "long": "Present in older titles. If commentary mentions it, confirm in the current command list before adding a card.",
+      "related": [
+        "counter-hit"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "tekken-world-tour",
+      "term": "Tekken World Tour",
+      "category": "community",
+      "aliases": [
+        "tekken world tour",
+        "twt",
+        "twt finals",
+        "evo",
+        "evo japan",
+        "tournament"
+      ],
+      "short": "The official Tekken competitive circuit; EVO and EVO Japan are among its biggest events.",
+      "i18n": {
+        "id": {
+          "short": "Sirkuit kompetitif resmi Tekken; EVO dan EVO Japan termasuk event terbesarnya."
+        }
+      },
+      "long": "Tournament context for VOD reviews.",
+      "related": [],
+      "asrHint": true,
+      "autoDraft": false
+    },
+    {
+      "id": "tier-list",
+      "term": "Tier List",
+      "category": "community",
+      "aliases": [
+        "tier list",
+        "top tier",
+        "low tier",
+        "s tier",
+        "broken",
+        "busted",
+        "op"
+      ],
+      "short": "Community ranking of character strength for the current patch.",
+      "i18n": {
+        "id": {
+          "short": "Peringkat kekuatan karakter versi komunitas untuk patch saat ini."
+        }
+      },
+      "long": "Tier lists change with each balance patch.",
+      "related": [
+        "patch"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "patch",
+      "term": "Balance Patch",
+      "category": "system",
+      "aliases": [
+        "patch",
+        "patches",
+        "balance patch",
+        "nerf",
+        "nerfed",
+        "buff",
+        "buffed",
+        "patch notes"
+      ],
+      "short": "Updates that change move properties, damage and systems. Tekken 8 receives seasonal and mid-season patches.",
+      "i18n": {
+        "id": {
+          "short": "Update yang mengubah properti move, damage, dan sistem. Tekken 8 dapat patch per season dan pertengahan season."
+        }
+      },
+      "long": "See knowledge/tekken8/11-patch-history.md for the system-level changes by season.",
+      "related": [
+        "tier-list"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "side-switch",
+      "term": "Side Switch",
+      "category": "movement",
+      "aliases": [
+        "side switch",
+        "switch sides",
+        "side swap",
+        "swap sides"
+      ],
+      "short": "Moves or throws that swap positions, often to put the opponent's back to the wall.",
+      "i18n": {
+        "id": {
+          "short": "Move atau throw yang menukar posisi, sering untuk membuat punggung lawan menghadap tembok."
+        }
+      },
+      "long": "Throws and certain moves switch sides; useful to steal wall position.",
+      "related": [
+        "wall-pressure",
+        "throw"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "jump",
+      "term": "Jump",
+      "category": "movement",
+      "aliases": [
+        "jump",
+        "jumping",
+        "jumped",
+        "neutral jump",
+        "uf jump",
+        "lompat",
+        "loncat",
+        "lompatan"
+      ],
+      "short": "Up inputs jump; jumping attacks go over lows but are slow and easy to punish on the way down.",
+      "i18n": {
+        "id": {
+          "short": "Input atas untuk lompat; serangan lompat melewati low tapi lambat dan mudah di-punish saat mendarat."
+        }
+      },
+      "long": "Jumping is a rare movement option in Tekken compared to 2D fighters; most jumping attacks are committal.",
+      "related": [
+        "low-crush",
+        "hopkick"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    },
+    {
+      "id": "unblockable",
+      "term": "Unblockable",
+      "category": "offense",
+      "aliases": [
+        "unblockable",
+        "unblockables",
+        "gak bisa diblok",
+        "nggak bisa diblok",
+        "tidak bisa diblok"
+      ],
+      "short": "A slow attack that cannot be blocked, only avoided or interrupted.",
+      "i18n": {
+        "id": {
+          "short": "Serangan lambat yang tidak bisa diblok, hanya bisa dihindari atau diinterupsi."
+        }
+      },
+      "long": "Usually very slow and telegraphed; mostly used on knocked-down or stunned opponents.",
+      "related": [
+        "throw"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "guard-break",
+      "term": "Guard Break",
+      "category": "offense",
+      "aliases": [
+        "guard break",
+        "guard breaks",
+        "guard crush"
+      ],
+      "short": "A blocked attack that knocks the guard open, leaving the defender at a big disadvantage.",
+      "i18n": {
+        "id": {
+          "short": "Serangan yang diblok tapi membuka guard lawan, membuat yang bertahan sangat rugi frame."
+        }
+      },
+      "long": "Certain moves (often charged attacks) cause a guard break on block.",
+      "related": [
+        "block"
+      ],
+      "asrHint": false,
+      "autoDraft": true
+    },
+    {
+      "id": "charge-move",
+      "term": "Charge / Hold Move",
+      "category": "notation",
+      "aliases": [
+        "charge",
+        "charged",
+        "hold it",
+        "held",
+        "fully charged"
+      ],
+      "short": "Holding a button or direction to power up a move (notated with * or 'hold').",
+      "i18n": {
+        "id": {
+          "short": "Menahan tombol atau arah untuk memperkuat move (dinotasikan dengan * atau 'hold')."
+        }
+      },
+      "long": "Example: some unblockables and guard breaks require holding the button.",
+      "related": [
+        "unblockable",
+        "guard-break"
+      ],
+      "asrHint": false,
+      "autoDraft": false
+    }
+  ]
+}

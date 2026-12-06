@@ -1,0 +1,28 @@
+{
+  "label": "Minimal Clean",
+  "description": "Low-key translucent dark cards, thin accent line, sentence-case text. Stays out of the way of the gameplay.",
+  "bestFor": "Long-form coaching, replay reviews, videos with many overlays.",
+  "fonts": {
+    "heading": { "family": ["Inter", "Segoe UI"], "weight": 700 },
+    "title": { "family": ["Inter", "Segoe UI"], "weight": 800 },
+    "body": { "family": ["Inter", "Segoe UI"], "weight": 400 },
+    "bodyBold": { "family": ["Inter", "Segoe UI"], "weight": 600 },
+    "label": { "family": ["Inter", "Segoe UI"], "weight": 700 },
+    "mono": { "family": ["Inter", "Consolas"], "weight": 700 }
+  },
+  "text": { "headingTransform": "none" },
+  "sizes": { "heading": 32, "body": 25, "label": 15, "chipHeight": 26, "title": 58, "textboxTitle": 28, "gridValue": 30 },
+  "card": {
+    "shape": "rounded",
+    "radius": 10,
+    "padding": [18, 22],
+    "background": "rgba(10,10,12,0.72)",
+    "border": null,
+    "shadow": { "blur": 16, "color": "rgba(0,0,0,0.35)", "x": 0, "y": 4 },
+    "accentBar": { "side": "left", "width": 3, "color": "accent" }
+  },
+  "colors": { "accent": "#F5F5F5", "highlight": "#FFD166", "muted": "#A9ADB5", "chipText": "#101010" },
+  "categories": { "heat": "#FF8A4C", "rage": "#FF6B6B", "offense": "#FFD166", "defense": "#74C0FC", "movement": "#8CE99A", "frame-data": "#C0EB75", "notation": "#D0BFFF", "system": "#DEE2E6", "combo": "#FFC078", "community": "#FFE066" },
+  "notation": { "heldBg": "#FFD166", "heldRing": "#FFD166", "btnDotOn": "#FFD166", "sepColor": "#A9ADB5", "opColor": "#FFD166" },
+  "animation": { "default": "fade", "in": 0.3, "out": 0.3 }
+}

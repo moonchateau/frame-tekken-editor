@@ -1,0 +1,42 @@
+{
+  "label": "Manga Ink",
+  "description": "White comic panels, thick black ink outlines, hard offset shadow, halftone dots and a punchy comic font. Fun, high contrast.",
+  "bestFor": "Funny moments, beginner explainers, character spotlights, shorts.",
+  "fonts": {
+    "heading": { "family": ["Bangers", "Impact"], "weight": 400 },
+    "title": { "family": ["Bangers", "Impact"], "weight": 400 },
+    "body": { "family": ["Comic Neue", "Barlow", "Segoe UI"], "weight": 700 },
+    "bodyBold": { "family": ["Comic Neue", "Barlow", "Segoe UI"], "weight": 700 },
+    "label": { "family": ["Bangers", "Impact"], "weight": 400 },
+    "mono": { "family": ["Bangers", "Impact"], "weight": 400 }
+  },
+  "text": { "headingTransform": "uppercase", "headingLineHeight": 1.05 },
+  "sizes": { "heading": 46, "body": 27, "label": 20, "title": 84, "gridValue": 38, "textboxTitle": 38 },
+  "card": {
+    "shape": "comic",
+    "padding": [18, 24],
+    "background": "#FFFFFF",
+    "border": { "width": 5, "color": "#111111" },
+    "shadow": null,
+    "hardShadow": { "x": 9, "y": 9, "color": "#111111" },
+    "accentBar": { "side": "left", "width": 0 },
+    "pattern": "halftone",
+    "patternColor": "rgba(0,0,0,0.10)"
+  },
+  "chip": { "radius": 2, "border": { "width": 3, "color": "#111111" } },
+  "colors": {
+    "text": "#111111", "heading": "#111111", "muted": "#444444", "accent": "#FFD400", "highlight": "#E8283E",
+    "chipText": "#111111", "positive": "#2B8A3E", "neutral": "#333333", "warn": "#E67700", "negative": "#E8283E"
+  },
+  "categories": { "heat": "#FF8C00", "rage": "#FF4D6D", "offense": "#FFD400", "defense": "#4DABF7", "movement": "#69DB7C", "frame-data": "#A9E34B", "notation": "#B197FC", "system": "#CED4DA", "combo": "#FFA94D", "community": "#FFD400", "stage": "#FF8787", "character": "#F783AC" },
+  "notation": {
+    "dirBg": "#FFFFFF", "dirRing": "#111111", "dirFg": "#111111",
+    "heldBg": "#FFD400", "heldRing": "#111111", "heldFg": "#111111",
+    "btnBg": "#FFFFFF", "btnRing": "#111111", "btnDotOn": "#E8283E", "btnDotOff": "rgba(0,0,0,0.18)",
+    "sepColor": "#111111", "plusColor": "#111111", "opColor": "#E8283E", "chipBg": "#111111", "chipFg": "#FFFFFF"
+  },
+  "grid": { "cellBg": "rgba(0,0,0,0.06)", "radius": 2 },
+  "title": { "chapter": { "style": { "card": { "background": "#FFD400" } } } },
+  "highlight": { "color": "#E8283E", "glow": 0, "width": 6 },
+  "animation": { "default": "pop", "in": 0.18, "popDistance": 30 }
+}

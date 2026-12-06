@@ -1,0 +1,24 @@
+{
+  "label": "Heat Ember",
+  "description": "Dark smoked-glass cards with an ember-orange to crimson accent. Matches the fiery look of Tekken 8's Heat system without copying official UI.",
+  "bestFor": "Mechanics explainers, guides, ranked commentary (the previous default).",
+  "fonts": {
+    "heading": { "family": ["Oswald", "Bahnschrift", "Impact"], "weight": 700 },
+    "title": { "family": ["Oswald", "Bahnschrift", "Impact"], "weight": 700 }
+  },
+  "text": { "headingTransform": "uppercase" },
+  "card": {
+    "shape": "angled",
+    "cut": 16,
+    "background": { "gradient": ["rgba(28,18,16,0.92)", "rgba(12,12,16,0.90)"], "angle": 120 },
+    "border": { "width": 1.5, "color": "rgba(255,140,60,0.35)" },
+    "accentBar": { "side": "left", "width": 7, "color": { "gradient": ["#FFB347", "#FF6A1A", "#D7263D"], "angle": 90 } },
+    "accentFromCategory": false,
+    "sheen": "rgba(255,120,40,0.10)"
+  },
+  "colors": { "accent": "#FF6A1A", "highlight": "#FFB347", "ruleFill": { "gradient": ["#FFB347", "#D7263D"], "angle": 0 } },
+  "title": {
+    "chapter": { "style": { "card": { "background": { "gradient": ["rgba(40,14,10,0.92)", "rgba(10,10,14,0.92)"], "angle": 90 }, "accentBar": { "side": "bottom", "width": 6 } } } }
+  },
+  "animation": { "default": "slide" }
+}

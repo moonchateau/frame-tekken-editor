@@ -1,0 +1,80 @@
+{
+  "_comment": "Base style. Every preset in styles/*.json is deep-merged over this file. Sizes are px at 1080p (scaled automatically for other resolutions). Font families are fallback lists: first installed wins (assets/fonts/* are registered automatically).",
+  "label": "Base",
+  "description": "Defaults shared by all presets.",
+  "fonts": {
+    "heading": { "family": ["Oswald", "Bahnschrift", "Impact", "Segoe UI"], "weight": 700 },
+    "title": { "family": ["Oswald", "Bahnschrift", "Impact"], "weight": 700 },
+    "body": { "family": ["Barlow", "Inter", "Segoe UI"], "weight": 500 },
+    "bodyBold": { "family": ["Barlow", "Inter", "Segoe UI"], "weight": 700 },
+    "label": { "family": ["Barlow Condensed", "Bahnschrift", "Segoe UI"], "weight": 700 },
+    "mono": { "family": ["Rajdhani", "Bahnschrift", "Consolas"], "weight": 700 }
+  },
+  "text": { "headingTransform": "none", "labelTransform": "uppercase", "lineHeight": 1.3, "headingLineHeight": 1.12 },
+  "sizes": {
+    "heading": 40, "textboxTitle": 34, "body": 27, "label": 18, "chipHeight": 30, "chipTrailing": 26,
+    "footer": 19, "caption": 22, "notation": 54, "termNotation": 40, "notationLabel": 28, "inlineIcon": 1.15,
+    "title": 72, "titleSub": 30, "banner": 44, "lowerThird": 46,
+    "gridLabel": 16, "gridValue": 34, "blockGap": 10, "rule": 4, "ruleLength": 140
+  },
+  "widths": { "term": 600, "note": 520, "textbox": 640, "framedata": 660, "title": 1100, "lowerthird": 820 },
+  "card": {
+    "shape": "rounded",
+    "radius": 14,
+    "cut": 18,
+    "padding": [20, 26],
+    "background": "rgba(16,16,20,0.86)",
+    "border": { "width": 1.5, "color": "rgba(255,255,255,0.14)" },
+    "shadow": { "blur": 22, "color": "rgba(0,0,0,0.55)", "x": 0, "y": 8 },
+    "accentBar": { "side": "left", "width": 6, "color": "accent" },
+    "accentFromCategory": true,
+    "sheen": null,
+    "glow": null,
+    "hardShadow": null,
+    "pattern": null
+  },
+  "chip": { "radius": null, "border": null },
+  "grid": { "cellBg": "rgba(255,255,255,0.06)", "radius": 8 },
+  "colors": {
+    "text": "#F2F2F2",
+    "heading": "#FFFFFF",
+    "muted": "#B8BCC6",
+    "accent": "#FF6A1A",
+    "highlight": "#FFB347",
+    "chipText": "#111111",
+    "positive": "#3DDC84",
+    "neutral": "#E0E0E0",
+    "warn": "#FFB020",
+    "negative": "#FF4D4D"
+  },
+  "levelColors": { "h": "#FFD43B", "m": "#FF6B6B", "l": "#4DABF7", "sm": "#B197FC", "sl": "#74C0FC", "t": "#63E6BE", "!": "#FFFFFF", "ub": "#FFFFFF" },
+  "categories": {
+    "heat": "#FF5A1F", "rage": "#E8283E", "offense": "#FFB020", "defense": "#3AA0FF", "movement": "#38D9A9",
+    "frame-data": "#94D82D", "notation": "#B197FC", "combo": "#FF922B", "stage": "#FF8787", "system": "#ADB5BD",
+    "character": "#F783AC", "community": "#FFD43B", "modes": "#66D9E8", "ranked": "#E599F7", "throw": "#63E6BE"
+  },
+  "_notesComment": "Note chip labels come from src/lib/i18n.js (per locale). A style may still set notes.<variant>.label as a fallback.",
+  "notes": {
+    "tip": { "color": "#3DDC84" },
+    "info": { "color": "#3AA0FF" },
+    "warning": { "color": "#FFB020" },
+    "fact": { "color": "#B197FC" },
+    "question": { "color": "#66D9E8" },
+    "correction": { "color": "#FF4D4D" }
+  },
+  "notation": {
+    "gap": 0.1, "separator": "space",
+    "dirBg": "rgba(255,255,255,0.10)", "dirRing": "rgba(255,255,255,0.55)", "dirFg": "#FFFFFF",
+    "heldBg": "#FF6A1A", "heldRing": "#FFB347", "heldFg": "#111111",
+    "btnBg": "rgba(255,255,255,0.08)", "btnRing": "rgba(255,255,255,0.55)", "btnDotOn": "#FF6A1A", "btnDotOff": "rgba(255,255,255,0.22)",
+    "sepColor": "#FFB347", "plusColor": "#FFFFFF", "opColor": "#FFB347",
+    "chipBg": "rgba(255,255,255,0.16)", "chipFg": "#FFFFFF"
+  },
+  "highlight": { "color": null, "width": 4, "glow": 14, "shape": "brackets" },
+  "title": {
+    "chapter": {},
+    "lowerthird": {},
+    "banner": {}
+  },
+  "animation": { "default": "slide", "in": 0.28, "out": 0.22, "slideDistance": 60, "popDistance": 24 }
+}

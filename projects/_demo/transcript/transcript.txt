@@ -1,0 +1,7 @@
+# Transcript (faster-whisper small.en) — 4 segments
+# Format: [start → end] text   (times are m:ss.s from the start of the footage)
+
+[0:00.0 → 0:14.3] Welcome back. Today we are looking at Jin vs Kazuya in Ranked. First, notice how Jin uses Heat Burst to break the pressure. Heat Burst is 2 plus 3, and it absorbs attacks like a Power Crush.
+[0:15.4 → 0:22.0] Now Kazuya is doing a Wavedash into the Hellsweep. If you block the Hellsweep, it is Launch Punishable.
+[0:22.9 → 0:31.7] Jin punishes with Down Forward 1 too. Then he goes for a Heat Engager into Heat Dash, and carries Kazuya to the wall for a Wall Splat.
+[0:32.8 → 0:42.1] Finally, watch the Korean Backdash here, he makes Kazuya whiff and gets a whiff punish. That electric was minus 12 on block, by the way.

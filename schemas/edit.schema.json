@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "frame-editor/edit.schema.json",
+  "title": "frame-editor edit timeline (projects/<slug>/edit.json)",
+  "type": "object",
+  "required": ["version", "overlays"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "style": { "type": "string", "description": "Style preset name from styles/ (fe styles)." },
+    "locale": { "enum": ["id", "en"], "description": "On-screen language for glossary text and built-in labels. Default: config locale (id = Bahasa Indonesia)." },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "animation": { "$ref": "#/definitions/animation" },
+        "anchors": { "type": "object", "description": "Default anchor per overlay type, e.g. {\"term\":\"mid-left\",\"title\":{\"chapter\":\"center\"}}" }
+      }
+    },
+    "notes": { "type": "string", "description": "Free text for the editor agent. Not rendered." },
+    "protect": {
+      "type": "array",
+      "description": "Screen areas cards must keep clear of for a time span: the character being shown, or a practice-mode panel (frame data, input history, combo counter) while the narrator talks about it. Frame fractions, like highlight rects.",
+      "items": {
+        "type": "object",
+        "required": ["x", "y", "w", "h", "start", "end"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "x": { "type": "number", "minimum": 0, "maximum": 1 },
+          "y": { "type": "number", "minimum": 0, "maximum": 1 },
+          "w": { "type": "number", "minimum": 0, "maximum": 1 },
+          "h": { "type": "number", "minimum": 0, "maximum": 1 },
+          "start": { "$ref": "#/definitions/time" },
+          "end": { "$ref": "#/definitions/time" }
+        }
+      }
+    },
+    "overlays": { "type": "array", "items": { "$ref": "#/definitions/overlay" } }
+  },
+  "definitions": {
+    "time": {
+      "description": "Seconds (number) or \"[hh:]mm:ss[.ms]\" string.",
+      "oneOf": [
+        { "type": "number", "minimum": 0 },
+        { "type": "string", "pattern": "^(\\d+(\\.\\d+)?|(\\d+:)?\\d{1,2}:\\d{1,2}([.,]\\d+)?)$" }
+      ]
+    },
+    "animation": { "enum": ["none", "fade", "slide", "pop"] },
+    "anchor": {
+      "oneOf": [
+        { "enum": ["top-left", "top-center", "top-right", "mid-left", "center", "mid-right", "bottom-left", "bottom-center", "bottom-right"] },
+        {
+          "type": "object", "required": ["x", "y"], "additionalProperties": false,
+          "description": "Top-left corner of the card as fractions of the frame (0..1).",
+          "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } }
+        }
+      ]
+    },
+    "rect": {
+      "type": "object", "required": ["x", "y", "w", "h"], "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "w": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }, "h": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "required": ["id", "type", "start"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["term", "note", "textbox", "notation", "framedata", "title", "highlight"] },
+        "start": { "$ref": "#/definitions/time" },
+        "end": { "$ref": "#/definitions/time" },
+        "duration": { "$ref": "#/definitions/time" },
+        "anchor": { "$ref": "#/definitions/anchor" },
+        "animation": { "$ref": "#/definitions/animation" },
+        "width": { "type": "number", "minimum": 120, "maximum": 1800, "description": "Max card width in px at 1080p." },
+        "accent": { "type": "string", "description": "Accent color override, e.g. #ff6a1a" },
+        "styleOverride": { "type": "object" },
+        "allowHud": { "type": "boolean" },
+        "disabled": { "type": "boolean" },
+        "review": { "type": "boolean", "description": "true = drafted automatically, needs an editor's check." },
+        "source": { "enum": ["auto", "agent", "manual"] },
+        "quote": { "type": "string", "description": "Transcript words that justify this overlay." },
+        "meta": { "type": "object" },
+
+        "termId": { "type": "string" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "label": { "type": "string" },
+        "category": { "type": "string" },
+        "input": { "type": ["string", "null"] },
+        "showRelated": { "type": "boolean" },
+        "variant": { "type": "string" },
+        "bullets": { "type": "array", "items": { "type": "string" } },
+        "caption": { "type": "string" },
+        "iconSize": { "type": "number" },
+        "move": { "type": "string" },
+        "character": { "type": "string" },
+        "startup": { "type": ["string", "number"] },
+        "block": { "type": ["string", "number"] },
+        "hit": { "type": ["string", "number"] },
+        "ch": { "type": ["string", "number"] },
+        "level": { "type": "string" },
+        "extra": { "type": "array", "items": { "type": "object", "required": ["label", "value"], "properties": { "label": { "type": "string" }, "value": { "type": ["string", "number"] } } } },
+        "notes": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "kicker": { "type": "string" },
+        "rect": { "$ref": "#/definitions/rect" },
+        "shape": { "enum": ["brackets", "box", "ellipse"] },
+        "color": { "type": "string" }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "term" } } }, "then": { "anyOf": [{ "required": ["termId"] }, { "required": ["title", "text"] }] } },
+        { "if": { "properties": { "type": { "const": "note" } } }, "then": { "required": ["text"], "properties": { "variant": { "enum": ["tip", "info", "warning", "fact", "question", "correction"] } } } },
+        { "if": { "properties": { "type": { "const": "textbox" } } }, "then": { "anyOf": [{ "required": ["text"] }, { "required": ["bullets"] }, { "required": ["title"] }] } },
+        { "if": { "properties": { "type": { "const": "notation" } } }, "then": { "required": ["input"] } },
+        { "if": { "properties": { "type": { "const": "framedata" } } }, "then": { "anyOf": [{ "required": ["move"] }, { "required": ["input"] }] } },
+        { "if": { "properties": { "type": { "const": "title" } } }, "then": { "required": ["text"], "properties": { "variant": { "enum": ["chapter", "lowerthird", "banner"] } } } },
+        { "if": { "properties": { "type": { "const": "highlight" } } }, "then": { "required": ["rect"] } }
+      ]
+    }
+  }
+}

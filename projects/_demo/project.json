@@ -1,0 +1,31 @@
+{
+  "title": "Demo - Jin vs Kazuya (synthetic)",
+  "topic": "Tekken 8",
+  "characters": [
+    "jin",
+    "kazuya"
+  ],
+  "createdAt": "2026-12-05T13:38:04.978Z",
+  "layout": {},
+  "media": {
+    "duration": 42.933333,
+    "width": 1920,
+    "height": 1080,
+    "fps": 60,
+    "fpsRational": "60/1",
+    "videoCodec": "h264",
+    "pixFmt": "yuv420p",
+    "audioCodec": "aac",
+    "audioSampleRate": 22050,
+    "audioChannels": 1,
+    "hasAudio": true,
+    "bitrate": 1287427,
+    "sizeBytes": 6909196,
+    "container": "mov,mp4,m4a,3gp,3g2,mj2",
+    "rotation": 0,
+    "_source": "footage/raw_test.mp4",
+    "_sourceSize": 6909196
+  },
+  "source": "footage/raw_test.mp4",
+  "notes": "Synthetic footage: generated test pattern + Windows text-to-speech commentary. Used to test the pipeline end-to-end."
+}

@@ -1,0 +1,37 @@
+{
+  "label": "Neon Arcade",
+  "description": "Near-black panels with glowing cyan/magenta outlines, scanlines and a techno display font. Loud and energetic.",
+  "bestFor": "Highlight reels, combo showcases, hype moments, shorts.",
+  "fonts": {
+    "heading": { "family": ["Orbitron", "Bahnschrift", "Segoe UI"], "weight": 800 },
+    "title": { "family": ["Orbitron", "Bahnschrift"], "weight": 900 },
+    "body": { "family": ["Rajdhani", "Barlow", "Segoe UI"], "weight": 600 },
+    "bodyBold": { "family": ["Rajdhani", "Barlow", "Segoe UI"], "weight": 700 },
+    "label": { "family": ["Rajdhani", "Bahnschrift"], "weight": 700 },
+    "mono": { "family": ["Orbitron", "Consolas"], "weight": 700 }
+  },
+  "text": { "headingTransform": "uppercase" },
+  "sizes": { "heading": 34, "body": 29, "title": 60, "textboxTitle": 30, "gridValue": 30 },
+  "card": {
+    "shape": "angled",
+    "cut": 22,
+    "background": "rgba(6,6,14,0.88)",
+    "border": { "width": 2, "color": "accent" },
+    "shadow": null,
+    "glow": { "color": "accent", "blur": 22, "width": 2 },
+    "accentBar": { "side": "left", "width": 0 },
+    "pattern": "scanlines",
+    "patternColor": "rgba(0,255,255,0.045)"
+  },
+  "colors": { "accent": "#00F0FF", "highlight": "#FF3CAC", "heading": "#FFFFFF", "text": "#DDF8FF", "muted": "#8FB3C9", "chipText": "#05050A" },
+  "categories": { "heat": "#FF3CAC", "rage": "#FF2E63", "offense": "#FFE600", "defense": "#00F0FF", "movement": "#39FF14", "frame-data": "#39FF14", "notation": "#C77DFF", "system": "#7DF9FF", "combo": "#FF9E00", "community": "#FFE600" },
+  "notation": {
+    "dirBg": "rgba(0,240,255,0.10)", "dirRing": "#00F0FF", "dirFg": "#E6FDFF",
+    "heldBg": "#FF3CAC", "heldRing": "#FF8AD8", "heldFg": "#05050A",
+    "btnBg": "rgba(0,0,0,0.4)", "btnRing": "#00F0FF", "btnDotOn": "#FF3CAC", "btnDotOff": "rgba(0,240,255,0.25)",
+    "sepColor": "#FF3CAC", "opColor": "#FF3CAC", "chipBg": "rgba(0,240,255,0.18)", "chipFg": "#E6FDFF"
+  },
+  "grid": { "cellBg": "rgba(0,240,255,0.07)" },
+  "highlight": { "color": "#00F0FF", "glow": 22 },
+  "animation": { "default": "pop", "in": 0.2 }
+}

@@ -1,0 +1,83 @@
+{
+  "label": "Frame Tekken",
+  "description": "The channel's main brand style. Solid #333333 cards, white #FFFFFF text, #E20049 tint for accent bars, chips and notation. Headings in Inter (primary font), body text in DM Sans (free look-alike of Canva Sans). Clean, modern and consistent across every video.",
+  "bestFor": "Default / main style. Every video type: mechanic explainers, guides, ranked, match analysis.",
+  "brand": {
+    "_comment": "Brand palette. Every color below is derived from these three. tintLight is a lighter tint used only for text on #333333, because #E20049 text on #333333 is too low-contrast to read.",
+    "primary": "#333333",
+    "secondary": "#FFFFFF",
+    "tint": "#E20049",
+    "tintLight": "#FF6B9A",
+    "fontPrimary": "Inter",
+    "fontSecondary": "DM Sans (free look-alike of Canva Sans; replace the family name if you install Canva Sans)"
+  },
+  "fonts": {
+    "heading": { "family": ["Inter", "Segoe UI"], "weight": 800 },
+    "title": { "family": ["Inter", "Segoe UI"], "weight": 800 },
+    "body": { "family": ["DM Sans", "Inter", "Segoe UI"], "weight": 500 },
+    "bodyBold": { "family": ["DM Sans", "Inter", "Segoe UI"], "weight": 700 },
+    "label": { "family": ["Inter", "Segoe UI"], "weight": 700 },
+    "mono": { "family": ["Inter", "Segoe UI"], "weight": 800 }
+  },
+  "text": { "headingTransform": "none", "labelTransform": "uppercase", "lineHeight": 1.32, "headingLineHeight": 1.1 },
+  "sizes": { "heading": 40, "body": 27, "label": 17, "title": 76 },
+  "card": {
+    "shape": "rounded",
+    "radius": 12,
+    "padding": [20, 26],
+    "background": "rgba(51,51,51,0.95)",
+    "border": { "width": 1, "color": "rgba(255,255,255,0.08)" },
+    "shadow": { "blur": 20, "color": "rgba(0,0,0,0.45)", "x": 0, "y": 6 },
+    "accentBar": { "side": "left", "width": 6, "color": "accent" },
+    "accentFromCategory": false
+  },
+  "chip": { "radius": 6 },
+  "grid": { "cellBg": "rgba(255,255,255,0.07)", "radius": 8 },
+  "colors": {
+    "text": "#FFFFFF",
+    "heading": "#FFFFFF",
+    "muted": "#C9C9C9",
+    "accent": "#E20049",
+    "highlight": "#FF6B9A",
+    "ruleFill": "#E20049",
+    "chipText": "#FFFFFF",
+    "positive": "#FFFFFF",
+    "neutral": "#C9C9C9",
+    "warn": "#FF6B9A",
+    "negative": "#FF6B9A"
+  },
+  "categories": {
+    "heat": "#E20049", "rage": "#E20049", "offense": "#E20049", "defense": "#E20049", "movement": "#E20049",
+    "frame-data": "#E20049", "notation": "#E20049", "combo": "#E20049", "stage": "#E20049", "system": "#E20049",
+    "character": "#E20049", "community": "#E20049", "modes": "#E20049", "ranked": "#E20049", "throw": "#E20049"
+  },
+  "levelColors": { "h": "#E20049", "m": "#A30035", "l": "#5C5C5C", "sm": "#A30035", "sl": "#5C5C5C", "t": "#5C5C5C", "!": "#E20049", "ub": "#5C5C5C" },
+  "notes": {
+    "tip": { "color": "#E20049" },
+    "info": { "color": "#E20049" },
+    "warning": { "color": "#E20049" },
+    "fact": { "color": "#E20049" },
+    "question": { "color": "#E20049" },
+    "correction": { "color": "#E20049" }
+  },
+  "notation": {
+    "dirBg": "#FFFFFF", "dirRing": "#FFFFFF", "dirFg": "#333333",
+    "heldBg": "#E20049", "heldRing": "#E20049", "heldFg": "#FFFFFF",
+    "btnBg": "#FFFFFF", "btnRing": "#FFFFFF", "btnDotOn": "#E20049", "btnDotOff": "rgba(51,51,51,0.22)",
+    "sepColor": "#FF6B9A", "plusColor": "#FFFFFF", "opColor": "#FF6B9A",
+    "chipBg": "#E20049", "chipFg": "#FFFFFF"
+  },
+  "highlight": { "color": "#E20049" },
+  "title": {
+    "chapter": { "style": {
+      "card": { "background": "rgba(255,255,255,0.97)", "border": null, "accentBar": { "side": "bottom", "width": 8 } },
+      "colors": { "heading": "#333333", "text": "#333333", "muted": "#5C5C5C", "highlight": "#E20049" }
+    } },
+    "lowerthird": { "style": { "card": { "accentBar": { "side": "left", "width": 10 } } } },
+    "banner": { "style": {
+      "card": { "background": "rgba(226,0,73,0.96)", "border": null, "accentBar": { "side": "bottom", "width": 6, "color": "#FFFFFF" } },
+      "colors": { "heading": "#FFFFFF", "text": "#FFFFFF", "muted": "#FFE3EC", "highlight": "#333333" }
+    } }
+  },
+  "animation": { "default": "slide", "in": 0.26, "out": 0.2 }
+}

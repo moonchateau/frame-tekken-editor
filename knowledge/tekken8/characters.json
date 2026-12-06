@@ -1,0 +1,931 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "_comment": "Tekken 8 roster. aliases = names/nicknames/likely speech-to-text spellings used for transcript matching. Stance abbreviations follow community notation (Wavu Wiki / TekkenDocs style) and are for context; confirm exact move names and inputs in the in-game command list before showing them on screen. 'verify' flags facts that came from secondary sources.",
+  "characters": [
+    {
+      "id": "alisa",
+      "name": "Alisa Bosconovitch",
+      "short": "Alisa",
+      "aliases": [
+        "alisa",
+        "alissa",
+        "elisa"
+      ],
+      "origin": "Russia",
+      "style": "Android combat (chainsaws, boosters, detachable head)",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "DES",
+          "name": "Destructive Form (chainsaws)"
+        },
+        {
+          "abbr": "DBT",
+          "name": "Dual Boot"
+        }
+      ],
+      "playstyle": "Tricky mid-range pressure, flight/boost moves, chainsaw stance."
+    },
+    {
+      "id": "asuka",
+      "name": "Asuka Kazama",
+      "short": "Asuka",
+      "aliases": [
+        "asuka",
+        "asuka kazama"
+      ],
+      "origin": "Japan",
+      "style": "Kazama-style traditional martial arts",
+      "roster": "base",
+      "stances": [],
+      "playstyle": "Defensive, parries and reversals, strong whiff punishment and chip pressure."
+    },
+    {
+      "id": "azucena",
+      "name": "Azucena Milagros Ortiz Castillo",
+      "short": "Azucena",
+      "aliases": [
+        "azucena",
+        "azu",
+        "asucena",
+        "azusena"
+      ],
+      "origin": "Peru",
+      "style": "Mixed martial arts",
+      "roster": "base (new in Tekken 8)",
+      "stances": [
+        {
+          "abbr": "LIB",
+          "name": "Libertador (evasive stance)"
+        }
+      ],
+      "playstyle": "Aggressive, evasive Libertador stance that ducks highs; coffee-themed character."
+    },
+    {
+      "id": "bryan",
+      "name": "Bryan Fury",
+      "short": "Bryan",
+      "aliases": [
+        "bryan",
+        "brian",
+        "bryan fury"
+      ],
+      "origin": "USA",
+      "style": "Kickboxing",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "SNE",
+          "name": "Snake Eyes / Slither step (verify)"
+        }
+      ],
+      "playstyle": "Counter-hit monster with heavy punishes (Mach Breaker, Snake Edge low), taunts."
+    },
+    {
+      "id": "claudio",
+      "name": "Claudio Serafino",
+      "short": "Claudio",
+      "aliases": [
+        "claudio"
+      ],
+      "origin": "Italy",
+      "style": "Sirius-style exorcism arts",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "STB",
+          "name": "Starburst (power-up state)"
+        }
+      ],
+      "playstyle": "Straightforward mid pressure; Starburst powers up key moves. Since Season 3, power-up states like Starburst end when Heat ends."
+    },
+    {
+      "id": "devil-jin",
+      "name": "Devil Jin",
+      "short": "Devil Jin",
+      "aliases": [
+        "devil jin",
+        "dj",
+        "d jin"
+      ],
+      "origin": "Japan",
+      "style": "Mishima-style fighting karate + Devil powers",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "FLY",
+          "name": "Flight"
+        }
+      ],
+      "playstyle": "Mishima tools (electric, crouch-dash mixup), lasers and flight."
+    },
+    {
+      "id": "dragunov",
+      "name": "Sergei Dragunov",
+      "short": "Dragunov",
+      "aliases": [
+        "dragunov",
+        "dragunav",
+        "dragonov",
+        "sergei"
+      ],
+      "origin": "Russia",
+      "style": "Commando sambo",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "SNK",
+          "name": "Sneak (verify)"
+        }
+      ],
+      "playstyle": "Relentless frame-advantage pressure, strong throws and lows."
+    },
+    {
+      "id": "feng",
+      "name": "Feng Wei",
+      "short": "Feng",
+      "aliases": [
+        "feng",
+        "feng wei",
+        "fung"
+      ],
+      "origin": "China",
+      "style": "God Fist kenpo",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "SHT",
+          "name": "Shifting Clouds"
+        },
+        {
+          "abbr": "KNP",
+          "name": "Kenpo / Deceptive Step (verify)"
+        }
+      ],
+      "playstyle": "Evasive stances, strong counter-hit tools and lows."
+    },
+    {
+      "id": "hwoarang",
+      "name": "Hwoarang",
+      "short": "Hwoarang",
+      "aliases": [
+        "hwoarang",
+        "hwo",
+        "warang",
+        "hwarang",
+        "whoarang",
+        "woarang"
+      ],
+      "origin": "South Korea",
+      "style": "Taekwondo",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "LFF",
+          "name": "Left Flamingo"
+        },
+        {
+          "abbr": "RFF",
+          "name": "Right Flamingo"
+        },
+        {
+          "abbr": "LFS",
+          "name": "Left Stance"
+        },
+        {
+          "abbr": "RFS",
+          "name": "Right Stance"
+        }
+      ],
+      "playstyle": "Fast kicks, stance-switching pressure, lots of plus frames."
+    },
+    {
+      "id": "jack-8",
+      "name": "Jack-8",
+      "short": "Jack",
+      "aliases": [
+        "jack",
+        "jack 8",
+        "jack eight",
+        "jack-8",
+        "jack8"
+      ],
+      "origin": "Russia (robot)",
+      "style": "Brute force",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "SIT",
+          "name": "Sit-down / Gamma Howl (verify)"
+        }
+      ],
+      "playstyle": "Huge range and damage, slow but powerful; big Heat Smash."
+    },
+    {
+      "id": "jin",
+      "name": "Jin Kazama",
+      "short": "Jin",
+      "aliases": [
+        "jin",
+        "jin kazama",
+        "jinn"
+      ],
+      "origin": "Japan",
+      "style": "Mishima-style karate / Kazama style + Devil power",
+      "roster": "base (protagonist)",
+      "stances": [
+        {
+          "abbr": "ZEN",
+          "name": "Zanshin"
+        }
+      ],
+      "playstyle": "All-rounder with electrics, strong punishes and Zanshin follow-ups; Heat unlocks Devil-powered moves."
+    },
+    {
+      "id": "jun",
+      "name": "Jun Kazama",
+      "short": "Jun",
+      "aliases": [
+        "jun",
+        "jun kazama"
+      ],
+      "origin": "Japan",
+      "style": "Kazama-style self-defense",
+      "roster": "base (returning after a long absence)",
+      "stances": [],
+      "playstyle": "Fluid offense with stance flow and health-related Heat interactions (verify specifics)."
+    },
+    {
+      "id": "kazuya",
+      "name": "Kazuya Mishima",
+      "short": "Kazuya",
+      "aliases": [
+        "kazuya",
+        "kaz",
+        "kazuya mishima",
+        "kazooya"
+      ],
+      "origin": "Japan",
+      "style": "Mishima-style fighting karate",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "DVK",
+          "name": "Devil form (during Heat)"
+        }
+      ],
+      "playstyle": "Classic Mishima: wavedash, electric, hellsweep, big punishes; transforms into Devil Kazuya in Heat."
+    },
+    {
+      "id": "king",
+      "name": "King",
+      "short": "King",
+      "aliases": [
+        "king"
+      ],
+      "origin": "Mexico",
+      "style": "Professional wrestling",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "JGS",
+          "name": "Jaguar Step"
+        }
+      ],
+      "playstyle": "Grappler: command throws, chain throws, Jaguar Step mixups."
+    },
+    {
+      "id": "kuma",
+      "name": "Kuma",
+      "short": "Kuma",
+      "aliases": [
+        "kuma"
+      ],
+      "origin": "Japan (bear)",
+      "style": "Kuma shinken",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "HBS",
+          "name": "Hunting (bear sit)"
+        },
+        {
+          "abbr": "ROLL",
+          "name": "Bear Roll"
+        }
+      ],
+      "playstyle": "Big body, long range, Hunting stance tricks."
+    },
+    {
+      "id": "lars",
+      "name": "Lars Alexandersson",
+      "short": "Lars",
+      "aliases": [
+        "lars",
+        "lars alexandersson",
+        "lars alexanderson"
+      ],
+      "origin": "Sweden",
+      "style": "Tekken Force martial arts",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "DEN",
+          "name": "Dynamic Entry"
+        },
+        {
+          "abbr": "SEN",
+          "name": "Silent Entry"
+        },
+        {
+          "abbr": "LEN",
+          "name": "Limited Entry"
+        }
+      ],
+      "playstyle": "Fast movement and stance pressure (Entries)."
+    },
+    {
+      "id": "law",
+      "name": "Marshall Law",
+      "short": "Law",
+      "aliases": [
+        "law",
+        "marshall law",
+        "marshal law"
+      ],
+      "origin": "USA",
+      "style": "Martial arts (Jeet Kune Do inspired)",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "DSS",
+          "name": "Dragon Sign Stance (verify)"
+        }
+      ],
+      "playstyle": "Fast strings, somersault kicks, frame traps."
+    },
+    {
+      "id": "lee",
+      "name": "Lee Chaolan",
+      "short": "Lee",
+      "aliases": [
+        "lee",
+        "lee chaolan",
+        "violet",
+        "lee chow lan"
+      ],
+      "origin": "Philippines (verify)",
+      "style": "Martial arts",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "HMS",
+          "name": "Hitman stance"
+        },
+        {
+          "abbr": "MST",
+          "name": "Mist Step"
+        }
+      ],
+      "playstyle": "Fast kicks, Hitman stance, Mist Step, flashy juggles (Acid Rain)."
+    },
+    {
+      "id": "leo",
+      "name": "Leo Kliesen",
+      "short": "Leo",
+      "aliases": [
+        "leo",
+        "leo kliesen"
+      ],
+      "origin": "Germany",
+      "style": "Bajiquan",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "KNK",
+          "name": "Jin Ji Du Li (verify abbreviation)"
+        },
+        {
+          "abbr": "FOB",
+          "name": "Fo Bu"
+        }
+      ],
+      "playstyle": "Solid fundamentals, strong punishment, stance mixups."
+    },
+    {
+      "id": "leroy",
+      "name": "Leroy Smith",
+      "short": "Leroy",
+      "aliases": [
+        "leroy",
+        "leroy smith"
+      ],
+      "origin": "USA",
+      "style": "Wing Chun",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "HRM",
+          "name": "Hermit"
+        }
+      ],
+      "playstyle": "Parries, Hermit stance, strong close-range offense."
+    },
+    {
+      "id": "lili",
+      "name": "Lili (Emilie De Rochefort)",
+      "short": "Lili",
+      "aliases": [
+        "lili",
+        "lily",
+        "lilly",
+        "emilie"
+      ],
+      "origin": "Monaco",
+      "style": "Street fighting (fencing/ballet-inspired)",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "DEW",
+          "name": "Dew Glide"
+        },
+        {
+          "abbr": "BT",
+          "name": "Back Turned"
+        }
+      ],
+      "playstyle": "Evasive, strong backturned game, long-range launchers."
+    },
+    {
+      "id": "nina",
+      "name": "Nina Williams",
+      "short": "Nina",
+      "aliases": [
+        "nina",
+        "nina williams"
+      ],
+      "origin": "Ireland",
+      "style": "Assassination arts (koppojutsu, aikido based)",
+      "roster": "base",
+      "stances": [],
+      "playstyle": "Fast pokes, chain throws, high-damage punishes."
+    },
+    {
+      "id": "panda",
+      "name": "Panda",
+      "short": "Panda",
+      "aliases": [
+        "panda"
+      ],
+      "origin": "China (panda)",
+      "style": "Kuma shinken",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "HBS",
+          "name": "Hunting (bear sit)"
+        }
+      ],
+      "playstyle": "Kuma's counterpart with some unique moves."
+    },
+    {
+      "id": "paul",
+      "name": "Paul Phoenix",
+      "short": "Paul",
+      "aliases": [
+        "paul",
+        "paul phoenix"
+      ],
+      "origin": "USA",
+      "style": "Judo-based martial arts",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "CMT",
+          "name": "Cormorant Step (sway)"
+        }
+      ],
+      "playstyle": "Huge damage, the famous Deathfist (qcf+2), powerful lows."
+    },
+    {
+      "id": "raven",
+      "name": "Raven",
+      "short": "Raven",
+      "aliases": [
+        "raven"
+      ],
+      "origin": "USA (unknown)",
+      "style": "Ninjutsu",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "BT",
+          "name": "Back Turned"
+        },
+        {
+          "abbr": "SZN",
+          "name": "Soulzone (verify)"
+        }
+      ],
+      "playstyle": "Tricky backturned mixups, teleports and clone moves."
+    },
+    {
+      "id": "reina",
+      "name": "Reina",
+      "short": "Reina",
+      "aliases": [
+        "reina",
+        "rayna",
+        "raina"
+      ],
+      "origin": "Japan",
+      "style": "Mishima-style karate + Heaven's power (new in Tekken 8)",
+      "roster": "base (new in Tekken 8)",
+      "stances": [
+        {
+          "abbr": "SEN",
+          "name": "Sentai"
+        },
+        {
+          "abbr": "WRA",
+          "name": "Heaven's Wrath"
+        }
+      ],
+      "playstyle": "Mishima-like electrics and mixups, Sentai stance pressure."
+    },
+    {
+      "id": "shaheen",
+      "name": "Shaheen",
+      "short": "Shaheen",
+      "aliases": [
+        "shaheen",
+        "shahin"
+      ],
+      "origin": "Saudi Arabia",
+      "style": "Military martial arts",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "SNE",
+          "name": "Stealth Step"
+        }
+      ],
+      "playstyle": "Solid mids, Stealth Step evasion, strong wall game."
+    },
+    {
+      "id": "steve",
+      "name": "Steve Fox",
+      "short": "Steve",
+      "aliases": [
+        "steve",
+        "steve fox"
+      ],
+      "origin": "United Kingdom",
+      "style": "Boxing",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "FLK",
+          "name": "Flicker"
+        },
+        {
+          "abbr": "PAB",
+          "name": "Peekaboo"
+        },
+        {
+          "abbr": "DCK",
+          "name": "Ducking"
+        },
+        {
+          "abbr": "SWAY",
+          "name": "Sway"
+        },
+        {
+          "abbr": "LNH",
+          "name": "Lion Heart (verify)"
+        }
+      ],
+      "playstyle": "Punch-only offense, ducking and swaying to evade highs."
+    },
+    {
+      "id": "victor",
+      "name": "Victor Chevalier",
+      "short": "Victor",
+      "aliases": [
+        "victor",
+        "victor chevalier"
+      ],
+      "origin": "France",
+      "style": "CQC (special forces)",
+      "roster": "base (new in Tekken 8)",
+      "stances": [
+        {
+          "abbr": "PRF",
+          "name": "Perfumer"
+        },
+        {
+          "abbr": "IAI",
+          "name": "Iai stance"
+        }
+      ],
+      "playstyle": "Gadgets (katana, gun), teleports, Perfumer stance."
+    },
+    {
+      "id": "xiaoyu",
+      "name": "Ling Xiaoyu",
+      "short": "Xiaoyu",
+      "aliases": [
+        "xiaoyu",
+        "ling",
+        "ling xiaoyu",
+        "shaoyu",
+        "xiao yu",
+        "shayu"
+      ],
+      "origin": "China",
+      "style": "Baguazhang / Piguaquan (Hakke Sho)",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "AOP",
+          "name": "Art of Phoenix"
+        },
+        {
+          "abbr": "HYP",
+          "name": "Hypnotist"
+        },
+        {
+          "abbr": "RDS",
+          "name": "Rain Dance (back turned)"
+        }
+      ],
+      "playstyle": "Extremely evasive stances (AOP ducks highs), backturned tricks."
+    },
+    {
+      "id": "yoshimitsu",
+      "name": "Yoshimitsu",
+      "short": "Yoshimitsu",
+      "aliases": [
+        "yoshimitsu",
+        "yoshi",
+        "yoshimitzu"
+      ],
+      "origin": "Japan",
+      "style": "Advanced Manji ninjutsu",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "MED",
+          "name": "Meditation"
+        },
+        {
+          "abbr": "IND",
+          "name": "Indian Stance"
+        },
+        {
+          "abbr": "FLE",
+          "name": "Flea"
+        },
+        {
+          "abbr": "DGF",
+          "name": "Manji Dragonfly"
+        },
+        {
+          "abbr": "NSS",
+          "name": "No Sword Stance"
+        }
+      ],
+      "playstyle": "Unorthodox: self-damaging moves, sword stances, heal/teleport tricks."
+    },
+    {
+      "id": "zafina",
+      "name": "Zafina",
+      "short": "Zafina",
+      "aliases": [
+        "zafina",
+        "zafeena",
+        "safina"
+      ],
+      "origin": "Egypt",
+      "style": "Ancient assassination arts",
+      "roster": "base",
+      "stances": [
+        {
+          "abbr": "TRT",
+          "name": "Tarantula"
+        },
+        {
+          "abbr": "SCR",
+          "name": "Scarecrow"
+        },
+        {
+          "abbr": "MNT",
+          "name": "Mantis"
+        }
+      ],
+      "playstyle": "Low, crawling stances and odd angles. Reworked in Season 2."
+    },
+    {
+      "id": "eddy",
+      "name": "Eddy Gordo",
+      "short": "Eddy",
+      "aliases": [
+        "eddy",
+        "eddie",
+        "eddy gordo",
+        "eddie gordo"
+      ],
+      "origin": "Brazil",
+      "style": "Capoeira",
+      "roster": "DLC Season 1 (April 2024)",
+      "stances": [
+        {
+          "abbr": "RLX",
+          "name": "Relaxed (Negativa)"
+        },
+        {
+          "abbr": "HSP",
+          "name": "Handstand"
+        }
+      ],
+      "playstyle": "Fluid stance flow, lots of kicks and mixups from Relaxed/Handstand."
+    },
+    {
+      "id": "lidia",
+      "name": "Lidia Sobieska",
+      "short": "Lidia",
+      "aliases": [
+        "lidia",
+        "lydia",
+        "lidia sobieska"
+      ],
+      "origin": "Poland",
+      "style": "Traditional karate",
+      "roster": "DLC Season 1 (July 2024)",
+      "stances": [
+        {
+          "abbr": "HAE",
+          "name": "Heaven and Earth (verify)"
+        },
+        {
+          "abbr": "HRS",
+          "name": "Horse stance (verify)"
+        }
+      ],
+      "playstyle": "Karate pressure with stance follow-ups. Prime Minister of Poland in the story."
+    },
+    {
+      "id": "clive",
+      "name": "Clive Rosfield",
+      "short": "Clive",
+      "aliases": [
+        "clive",
+        "clive rosfield"
+      ],
+      "origin": "Final Fantasy XVI (guest)",
+      "style": "Swordsmanship + Eikon abilities",
+      "roster": "DLC Season 1 guest (2024)",
+      "stances": [],
+      "playstyle": "Sword range and Eikonic abilities; guest character from Final Fantasy XVI."
+    },
+    {
+      "id": "heihachi",
+      "name": "Heihachi Mishima",
+      "short": "Heihachi",
+      "aliases": [
+        "heihachi",
+        "hei",
+        "heihachi mishima",
+        "hayhachi"
+      ],
+      "origin": "Japan",
+      "style": "Mishima-style fighting karate",
+      "roster": "DLC Season 1 (autumn 2024)",
+      "stances": [],
+      "playstyle": "Mishima tools (EWHF electric, hellsweep into Spinning Demon), huge damage."
+    },
+    {
+      "id": "anna",
+      "name": "Anna Williams",
+      "short": "Anna",
+      "aliases": [
+        "anna",
+        "anna williams"
+      ],
+      "origin": "Ireland",
+      "style": "Assassination arts (aikido / koppojutsu based)",
+      "roster": "DLC Season 2 (April 2025)",
+      "stances": [
+        {
+          "abbr": "CJM",
+          "name": "Chaos Judgment (verify)"
+        }
+      ],
+      "playstyle": "Season 2 launch character; strong offense and stance pressure."
+    },
+    {
+      "id": "fahkumram",
+      "name": "Fahkumram",
+      "short": "Fahkumram",
+      "aliases": [
+        "fahkumram",
+        "fahk",
+        "fakumram",
+        "fakum ram"
+      ],
+      "origin": "Thailand",
+      "style": "Muay Thai / Muay Boran",
+      "roster": "DLC Season 2 (July 2025)",
+      "stances": [],
+      "playstyle": "Long limbs, knees and elbows, strong range."
+    },
+    {
+      "id": "armor-king",
+      "name": "Armor King",
+      "short": "Armor King",
+      "aliases": [
+        "armor king",
+        "armour king"
+      ],
+      "origin": "Mexico",
+      "style": "Professional wrestling",
+      "roster": "DLC Season 2 (October 2025)",
+      "stances": [],
+      "playstyle": "Grappler and striker: command throws, dark-themed strikes."
+    },
+    {
+      "id": "miary-zo",
+      "name": "Miary Zo",
+      "short": "Miary Zo",
+      "aliases": [
+        "miary zo",
+        "miary",
+        "mary zo",
+        "miri zo",
+        "miarizo"
+      ],
+      "origin": "Madagascar",
+      "style": "Moraingy-based fighting (verify)",
+      "roster": "DLC Season 2 (December 2025)",
+      "stances": [],
+      "playstyle": "New character, first African fighter in the series. Check the command list for stances.",
+      "verify": true
+    },
+    {
+      "id": "kunimitsu",
+      "name": "Kunimitsu",
+      "short": "Kunimitsu",
+      "aliases": [
+        "kunimitsu",
+        "kuni",
+        "kunimitzu"
+      ],
+      "origin": "Japan",
+      "style": "Manji ninjutsu-based",
+      "roster": "DLC Season 3 (late May / June 2026)",
+      "stances": [],
+      "playstyle": "Fast ninja offense with kunai, teleports and tricky movement.",
+      "verify": true
+    },
+    {
+      "id": "bob",
+      "name": "Bob (Robert Richards)",
+      "short": "Bob",
+      "aliases": [
+        "bob",
+        "robert richards"
+      ],
+      "origin": "USA",
+      "style": "Freestyle karate",
+      "roster": "DLC Season 3 (August 2026)",
+      "stances": [],
+      "playstyle": "Heavy but fast: mixes speed and weight.",
+      "verify": true
+    },
+    {
+      "id": "roger-jr",
+      "name": "Roger Jr.",
+      "short": "Roger Jr.",
+      "aliases": [
+        "roger",
+        "roger jr",
+        "roger junior",
+        "kangaroo"
+      ],
+      "origin": "Australia (kangaroo)",
+      "style": "Kangaroo boxing / kicks",
+      "roster": "DLC Season 3 (autumn 2026, verify release date)",
+      "stances": [],
+      "playstyle": "Joke-character legacy fighter with boxing and kicks.",
+      "verify": true
+    }
+  ],
+  "upcoming": [
+    {
+      "slot": "Season 3 character 4",
+      "window": "Winter 2027 (reported)",
+      "note": "Unconfirmed at time of writing. Some reports name a crossover guest; verify before mentioning on screen."
+    }
+  ]
+}

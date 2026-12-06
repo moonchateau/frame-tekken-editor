@@ -1,0 +1,34 @@
+{
+  "name": "frame-editor",
+  "version": "0.1.0",
+  "description": "Agent-driven video overlay editor for Tekken 8 commentary footage: transcript -> term detection -> styled text boxes, notes, term cards, notation strips -> ffmpeg render.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "fe": "bin/fe.js"
+  },
+  "main": "src/cli.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fe": "node bin/fe.js",
+    "doctor": "node bin/fe.js doctor",
+    "gallery": "node bin/fe.js gallery",
+    "styles": "node bin/fe.js styles",
+    "test": "node test/smoke.js"
+  },
+  "keywords": [
+    "ffmpeg",
+    "video-editing",
+    "agent",
+    "tekken",
+    "overlay"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "ajv": "^8.20.0",
+    "commander": "^15.1.0"
+  }
+}

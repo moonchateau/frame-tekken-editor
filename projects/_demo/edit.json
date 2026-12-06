@@ -1,0 +1,144 @@
+{
+  "$schema": "../../schemas/edit.schema.json",
+  "version": 1,
+  "style": "frame-tekken",
+  "notes": "Hand-curated demo showing every overlay type. Times match transcript/transcript.json. NOTE: the demo audio is synthetic ENGLISH speech (no Indonesian text-to-speech voice on the build PC), so the quotes are English; real footage is Bahasa Indonesia. All on-screen text follows the real rule: Bahasa Indonesia, Tekken terms in English.",
+  "overlays": [
+    {
+      "id": "lt-matchup",
+      "type": "title",
+      "variant": "lowerthird",
+      "start": 0.4,
+      "end": 4.6,
+      "text": "Jin vs Kazuya",
+      "subtitle": "Ranked · footage demo",
+      "source": "agent"
+    },
+    {
+      "id": "ch-heat",
+      "type": "title",
+      "variant": "chapter",
+      "start": 4.8,
+      "end": 7.4,
+      "kicker": "Bagian 1",
+      "text": "Keluar dari pressure",
+      "source": "agent"
+    },
+    {
+      "id": "term-heat-burst",
+      "type": "term",
+      "start": 7.4,
+      "end": 13.2,
+      "termId": "heat-burst",
+      "source": "agent",
+      "quote": "notice how Jin uses Heat Burst to break the pressure. Heat Burst is 2 plus 3"
+    },
+    {
+      "id": "hl-heat-gauge",
+      "type": "highlight",
+      "start": 8.2,
+      "end": 11.4,
+      "rect": {
+        "x": 0.055,
+        "y": 0.066,
+        "w": 0.21,
+        "h": 0.03
+      },
+      "label": "Heat Gauge",
+      "source": "agent"
+    },
+    {
+      "id": "term-power-crush",
+      "type": "term",
+      "start": 13.4,
+      "end": 19.2,
+      "termId": "power-crush",
+      "source": "agent",
+      "quote": "it absorbs attacks like a Power Crush"
+    },
+    {
+      "id": "term-wavedash",
+      "type": "term",
+      "start": 16.4,
+      "end": 21.8,
+      "termId": "wavedash",
+      "anchor": "mid-right",
+      "source": "agent",
+      "quote": "Kazuya is doing a Wavedash into the Hellsweep"
+    },
+    {
+      "id": "note-hellsweep-punish",
+      "type": "note",
+      "start": 21,
+      "end": 26.6,
+      "variant": "tip",
+      "title": "Launch punishable",
+      "text": "**Hellsweep** yang diblok itu launch punishable: balas pakai launcher [ws] seperti [ws2] untuk full combo.",
+      "source": "agent",
+      "quote": "If you block the Hellsweep, it is Launch Punishable."
+    },
+    {
+      "id": "n-jin-df12",
+      "type": "notation",
+      "start": 23.7,
+      "end": 28.4,
+      "input": "df1,2",
+      "label": "Punish Jin",
+      "caption": "Bawah-depan 1, lalu 2",
+      "anchor": "mid-right",
+      "source": "agent",
+      "quote": "Jin punishes with Down Forward 1 too."
+    },
+    {
+      "id": "term-heat-engager",
+      "type": "term",
+      "start": 26.8,
+      "end": 32.2,
+      "termId": "heat-engager",
+      "showRelated": true,
+      "source": "agent",
+      "quote": "Then he goes for a Heat Engager into Heat Dash"
+    },
+    {
+      "id": "term-wall-splat",
+      "type": "term",
+      "start": 30.6,
+      "end": 36.6,
+      "termId": "wall-splat",
+      "anchor": "mid-right",
+      "source": "agent",
+      "quote": "carries Kazuya to the wall for a Wall Splat"
+    },
+    {
+      "id": "term-kbd",
+      "type": "term",
+      "start": 33.6,
+      "end": 38.8,
+      "termId": "korean-backdash",
+      "source": "agent",
+      "quote": "watch the Korean Backdash here"
+    },
+    {
+      "id": "fd-electric",
+      "type": "framedata",
+      "start": 38.4,
+      "end": 42.9,
+      "character": "Kazuya",
+      "move": "Electric (sesuai komentar)",
+      "input": "f,n,d,df:2",
+      "block": "-12",
+      "notes": "Angka sesuai yang diucapkan di komentar",
+      "source": "agent",
+      "quote": "That electric was minus 12 on block"
+    },
+    {
+      "id": "note-electric-correction",
+      "type": "note",
+      "start": 39.4,
+      "end": 42.9,
+      "variant": "correction",
+      "text": "**Electric** yang bersih biasanya plus on block.",
+      "source": "agent"
+    }
+  ]
+}

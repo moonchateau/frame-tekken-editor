@@ -1,0 +1,44 @@
+{
+  "_comment": "Project-wide defaults. Override per machine in config/local.json (same shape, deep-merged). Override per video in projects/<slug>/project.json (layout) and edit.json (style).",
+  "projectsDir": "projects",
+  "cacheDir": ".cache",
+  "_localeComment": "On-screen language. id = Bahasa Indonesia (all card text, labels, chapters). Tekken terms always stay in English. Per video: \"locale\" in edit.json.",
+  "locale": "id",
+  "defaultStyle": "frame-tekken",
+  "render": {
+    "encoder": "auto",
+    "x264": { "preset": "medium", "crf": 18 },
+    "qsv": { "preset": "medium", "globalQuality": 21 },
+    "nvenc": { "preset": "p5", "cq": 21 },
+    "audio": "copy",
+    "previewHeight": 720
+  },
+  "transcribe": {
+    "engine": "auto",
+    "_comment": "Footage is Bahasa Indonesia with English Tekken terms. Use a MULTILINGUAL model (never *.en). medium = good accuracy for Indonesian/English code-switching; small = ~3x faster, less accurate; large-v3-turbo = most accurate, slowest on CPU.",
+    "model": "medium",
+    "language": "id",
+    "computeType": "int8",
+    "beamSize": 5,
+    "vad": true,
+    "ggmlModel": "ggml-small.bin"
+  },
+  "layout": {
+    "_comment": "All values are fractions of the frame (0..1). facecam = the streamer camera box at the bottom center. hudTop = height of the Tekken HUD band (health bars, timer, Heat gauge) that overlays must not cover.",
+    "facecam": { "x": 0.36, "y": 0.70, "w": 0.28, "h": 0.30 },
+    "hudTop": 0.16,
+    "margin": 0.025,
+    "gap": 0.012,
+    "maxConcurrent": 2,
+    "avoid": []
+  },
+  "draft": {
+    "lead": 0.25,
+    "minDuration": 3.5,
+    "maxDuration": 9,
+    "repeatAfterSec": 600,
+    "termAnchor": "mid-left",
+    "notationAnchor": "mid-right",
+    "maxCardsPerMinute": 6
+  }
+}
